@@ -356,7 +356,7 @@
   <div class="mobile-nav-bar"><h2>Application Wizard</h2><button class="mobile-menu-btn" onclick="toggleSidebar(this)"><span class="material-symbols-outlined">menu</span> Menu</button></div>
   <aside class="rail" id="mainRailWizard">
     <div class="crest"><div class="crest-mark"><img src="https://i.ibb.co/yBMRY8fy/MCF-LOGO.png" alt="MCF Logo" style="width:100%; height:100%; object-fit:contain;"></div><div class="crest-text"><p class="eyebrow">Application Wizard</p><h1>FIDE-Rated Event</h1></div></div>
-    <p class="rail-lede">Complete this dossier to request MCF endorsement. Click completed nodes to revisit earlier steps.</p>
+    <p class="rail-lede">Complete this dossier to request State Affiliate &amp; MCF endorsement (Guidelines eff. 1 Nov 2026).</p>
     <div class="board-progress"><p class="label"><span>Progress</span><span>Step <span id="stepNumLabel">1</span> of 8</span></p><div class="rank" id="rank"></div></div>
     <div class="dossier" id="dossier">
       <p class="tag">Live Draft Summary</p><h2 id="dEventName">Untitled event</h2>
@@ -379,8 +379,9 @@
           <div class="field-grid" style="display:flex; flex-direction:column; gap:16px;">
             <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkFideLaws" checked required><label for="chkFideLaws" style="font-size:13px; font-weight:500; cursor:pointer;">FIDE Laws to be followed *</label></div>
             <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkNatChampionship"><label for="chkNatChampionship" style="font-size:13px; font-weight:500; cursor:pointer;">National Championship 1.43a (Check if National Championship)</label></div>
-            <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkTitleNorms" onchange="toggleNormFields()"><label for="chkTitleNorms" style="font-size:13px; font-weight:500; cursor:pointer;">Title norms available (Intl. Open)</label></div>
+            <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkTitleNorms" onchange="toggleNormFields(); validateDates();"><label for="chkTitleNorms" style="font-size:13px; font-weight:500; cursor:pointer;">Title norms available (Intl. Open — Requires 30-day advance submission)</label></div>
             <div id="normAvailableWrap" class="field full" style="display:none; padding-left:28px;"><label>Norm type available</label><select id="normAvailable"><option value="GM/WGM">GM/WGM norm available</option><option value="IM/WIM">IM/WIM norm available</option></select></div>
+            <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkHighRated" onchange="validateDates()"><label for="chkHighRated" style="font-size:13px; font-weight:500; cursor:pointer;">Includes player rated &gt;2700 or female player rated &gt;2500 (Requires 45-day advance submission)</label></div>
             <div class="field full" style="background:var(--surface-hover); padding:16px 20px; border-radius:var(--radius); border:1px solid var(--border);">
               <label style="font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px; display:block; color:var(--text-muted);">Direct Title Event Categories</label>
               <div style="display:flex; flex-direction:column; gap:10px;">
@@ -403,17 +404,18 @@
               <div class="field"><label>Start date *</label><input type="date" id="dateStart" required onchange="validateDates(); updateDossier();"></div>
               <div class="field"><label>End date *</label><input type="date" id="dateEnd" required onchange="validateDates(); updateDossier();"></div>
             </div>
+            <div id="deadlineWarning" style="display:none; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:12px 14px; border-radius:var(--radius-sm); font-size:12px; font-weight:600; line-height:1.5;"></div>
           </div>
         </section>
 
         <section class="step" data-step="2">
-          <div class="step-head"><p class="step-eyebrow">Section B</p><h2>Format & Organizer Category</h2><p>Specify organizer classification, playing system, and round count.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section B</p><h2>Format & Organizer Category</h2><p>Specify organizer classification, playing system, prize fund, and round count.</p></div>
           <div class="field-grid">
             <div class="field full">
               <label>Organizer Category (Fee Schedule - Clause 3.3) *</label>
               <select id="orgCategory" required onchange="toggleAffiliateLetter(); updateDossier();">
                 <option value="Independent Organizer">Independent Organizer (Reg Fee: RM300)</option>
-                <option value="State Affiliate Organizer">State Affiliate Organizer (Verified State Admins)</option>
+                <option value="State Affiliate Organizer">State Affiliate Organizer (Verified State Admins: RM200)</option>
               </select>
             </div>
             <div class="field full" id="affiliateLetterField" style="display:none; background:var(--primary-light); padding:18px 20px; border-radius:var(--radius); border:1px solid var(--primary-border);">
@@ -423,7 +425,27 @@
             </div>
             <div class="field full">
               <label>Tournament System *</label>
-              <select id="system" required onchange="updateDossier()"><option value="">Select system…</option><option value="Swiss">Swiss</option><option value="Round Robin">Round Robin</option><option value="Double RR">Double RR</option><option value="Team League">Team League</option><option value="Partial League">Partial League</option><option value="Knock Out">Knock Out</option><option value="Match">Match</option><option value="Other">Other</option></select>
+              <select id="system" required onchange="updateDossier()">
+                <option value="">Select system…</option>
+                <option value="Swiss">Swiss</option>
+                <option value="Round Robin">Round Robin (Requires MCF Review)</option>
+                <option value="Double RR">Double RR (Requires MCF Review)</option>
+                <option value="Scheveningen">Scheveningen (Requires MCF Review)</option>
+                <option value="Schiller">Schiller (Requires MCF Review)</option>
+                <option value="Skalitza">Skalitza (Requires MCF Review)</option>
+                <option value="Team League">Team League</option>
+                <option value="Partial League">Partial League</option>
+                <option value="Knock Out">Knock Out</option>
+                <option value="Match">Match</option>
+                <option value="Other">Other</option>
+              </select>
+              <div id="nonSwissNotice" style="display:none; margin-top:6px; font-size:12px; color:#92400E; background:#FFFBEB; border:1px solid #FCD34D; padding:10px 12px; border-radius:var(--radius-xs);">
+                ⚠️ Clause 1.1.1 &amp; 3.3: Round Robin, Scheveningen, Schiller, and Skalitza tournaments require additional MCF review. Please contact MCF for applicable fees.
+              </div>
+            </div>
+            <div class="field full">
+              <label>Total Prize Fund (RM) *</label>
+              <input type="text" id="prizeFund" placeholder="e.g. RM 5,000" required>
             </div>
             <div class="field full">
               <label>State / Region *</label>
@@ -438,10 +460,11 @@
         </section>
 
         <section class="step" data-step="3">
-          <div class="step-head"><p class="step-eyebrow">Section C</p><h2>Officials & Arbiters (B.06.3 – 8.3)</h2><p>Provide licensed arbiters, chief organizer details, and tiebreak order.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section C</p><h2>Officials & Arbiters (Clause 2.3 &amp; 3.8)</h2><p>Provide licensed arbiters, chief organizer details, and tiebreak order.</p></div>
           <div class="field-grid" style="display:flex; flex-direction:column; gap:18px;">
-            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Chief Arbiter Name * (1 person, licensed)</label><input type="text" id="chiefArbiter" placeholder="Full Name" required oninput="updateDossier()"></div><div class="field"><label>FIDE ID *</label><input type="text" id="chiefArbiterFide" placeholder="FIDE ID" required></div></div>
-            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Deputy Chief Arbiter (Up to 2, licensed)</label><input type="text" id="deputyChiefArbiter" placeholder="Full Name"></div><div class="field"><label>FIDE ID</label><input type="text" id="deputyChiefArbiterFide" placeholder="FIDE ID"></div></div>
+            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Chief Arbiter Name * (FA / IA required unless approved by MCF)</label><input type="text" id="chiefArbiter" placeholder="Full Name" required oninput="updateDossier()"></div><div class="field"><label>FIDE ID *</label><input type="text" id="chiefArbiterFide" placeholder="FIDE ID" required></div></div>
+            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Deputy Chief Arbiter (Licensed NA / FA / IA)</label><input type="text" id="deputyChiefArbiter" placeholder="Full Name"></div><div class="field"><label>FIDE ID</label><input type="text" id="deputyChiefArbiterFide" placeholder="FIDE ID"></div></div>
+            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Pairing Arbiter * (NA / FA / IA, subject to MCF approval)</label><input type="text" id="pairingArbiter" placeholder="Full Name" required></div><div class="field"><label>FIDE ID *</label><input type="text" id="pairingArbiterFide" placeholder="FIDE ID" required></div></div>
             <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Chief Organizer Name *</label><input type="text" id="chiefOrg" placeholder="Full Name" required></div><div class="field"><label>FIDE ID *</label><input type="text" id="chiefOrgFide" placeholder="FIDE ID" required></div></div>
             <div class="field full"><label>1st Tiebreak Method *</label><input type="text" id="tb1" placeholder="e.g. Direct encounter" value="Direct encounter"></div>
             <div class="field full"><label>2nd Tiebreak Method</label><input type="text" id="tb2" placeholder="e.g. Buchholz"></div>
@@ -452,7 +475,7 @@
         <section class="step" data-step="4">
           <div class="step-head"><p class="step-eyebrow">Section D</p><h2>Time Control & Settings</h2><p>Specify clock settings, pairing engine, and player eligibility constraints.</p></div>
           <div class="field-grid" style="display:flex; flex-direction:column; gap:18px;">
-            <div class="field full combo"><label>Time Control Specification *</label><input type="text" id="tcInput" class="combo-input" placeholder="e.g. 90 mins + 30 sec increment..." oninput="updateDossier()"></div>
+            <div class="field full combo"><label>Time Control Specification *</label><input type="text" id="tcInput" class="combo-input" placeholder="e.g. 90 mins + 30 sec increment (Standard) or 15+10 (Rapid)..." oninput="validateDates(); updateDossier();"></div>
             <div class="field full"><label>Pairing Software *</label><select id="software"><option value="ChessManager">ChessManager</option><option value="Swiss Manager">Swiss Manager</option><option value="Vega">Vega</option><option value="Tornelo">Tornelo</option><option value="Other">Other</option></select></div>
             <div class="field full"><label>Max Rating Limit (optional)</label><input type="text" id="maxRatingCond" placeholder="No limit"></div>
             <div class="field full"><label>Age Limit (optional)</label><input type="text" id="ageLimit" placeholder="None"></div>
@@ -460,9 +483,9 @@
         </section>
 
         <section class="step" data-step="5">
-          <div class="step-head"><p class="step-eyebrow">Section E</p><h2>Payment & Fee</h2><p>Review the computed MCF registration deposit and upload proof of transfer.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section E</p><h2>Payment & Fee</h2><p>Review the computed MCF registration deposit (Swiss min. 32 pax) and upload proof of transfer.</p></div>
           <div class="fee-box" id="feeCalc">
-            <p class="fee-box-label">MCF Registration Fee Due (Clause 3.3)</p>
+            <p class="fee-box-label">MCF Registration Fee Due (Clause 3.2 – 3.3)</p>
             <div class="fee-row"><span>Base Registration fee</span><span id="feeBase">RM 0</span></div>
             <div class="fee-row"><span>Per-player Rating fee</span><span id="feePerPlayer">RM 0</span></div>
             <div class="fee-total"><span>Total due (Deposit)</span><span id="feeTotal">RM 0</span></div>
@@ -490,7 +513,7 @@
         </section>
 
         <section class="step" data-step="review">
-          <div class="step-head"><p class="step-eyebrow">Final Check</p><h2>Review your dossier</h2><p>Verify all key parameters before submitting to MCF.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Final Check</p><h2>Review your dossier</h2><p>Verify all key parameters before submitting to your State Affiliate &amp; MCF.</p></div>
           <div id="reviewOut"></div>
         </section>
 
@@ -936,10 +959,44 @@ document.getElementById('backBtn')?.addEventListener('click', () => {
 });
 
 function validateDates() {
-    const startInput = document.getElementById('dateStart'), endInput = document.getElementById('dateEnd');
+    const startInput = document.getElementById('dateStart');
+    const endInput = document.getElementById('dateEnd');
+    const warnBox = document.getElementById('deadlineWarning');
+
     if (startInput && endInput && startInput.value && endInput.value && endInput.value < startInput.value) {
         alert("End date cannot be earlier than the start date.");
         endInput.value = startInput.value;
+    }
+
+    if (!startInput || !startInput.value || !warnBox) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const startDate = new Date(startInput.value + "T00:00:00");
+    const diffDays = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
+
+    const tcText = (document.getElementById('tcInput')?.value || "").toLowerCase();
+    const isRapidBlitz = tcText.includes("rapid") || tcText.includes("blitz");
+    const isTitleNorm = document.getElementById('chkTitleNorms')?.checked;
+    const isHighRated = document.getElementById('chkHighRated')?.checked;
+
+    let minDays = isRapidBlitz ? 7 : 14;
+    let ruleLabel = isRapidBlitz ? "Rapid/Blitz (Clause 3.6)" : "Standard (Clause 3.5)";
+
+    if (isTitleNorm && minDays < 30) {
+        minDays = 30;
+        ruleLabel = "Title-Norm Tournament (Clause 3.5.1)";
+    }
+    if (isHighRated && minDays < 45) {
+        minDays = 45;
+        ruleLabel = "Player >2700 / Female >2500 (Clause 3.5.2)";
+    }
+
+    if (diffDays < minDays) {
+        warnBox.style.display = 'block';
+        warnBox.innerHTML = `⚠️ <b>Deadline Notice (${ruleLabel}):</b> Applications must be submitted at least <b>${minDays} days</b> before the start date. Your selected start date is only <b>${diffDays} day(s)</b> away.`;
+    } else {
+        warnBox.style.display = 'none';
     }
 }
 
@@ -953,12 +1010,15 @@ function selectVenue(cityName) { if (venueInput) venueInput.value = cityName; if
 function generateReviewSummary() {
     const reviewOut = document.getElementById('reviewOut');
     if (!reviewOut) return;
+    const feeObj = computeFee();
+    const feeText = feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total);
     reviewOut.innerHTML = `<div style="background:var(--surface-hover); padding:22px 24px; border-radius:var(--radius); font-size:13px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Event Name</span><b>${document.getElementById('eventName')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Venue</span><b>${document.getElementById('venue')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Expected Players</span><b>${document.getElementById('pax')?.value || 0} pax</b></div>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Total Prize Fund</span><b>${document.getElementById('prizeFund')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Dates</span><b>${formatLocalDate(document.getElementById('dateStart')?.value)} to ${formatLocalDate(document.getElementById('dateEnd')?.value)}</b></div>
-        <div style="display:flex; justify-content:space-between; padding-top:6px; align-items:baseline;"><span style="color:var(--text-main); font-weight:700;">Total Fee Due (Deposit)</span><b style="color:var(--primary); font-size:18px;">RM ${computeFee().total}</b></div>
+        <div style="display:flex; justify-content:space-between; padding-top:6px; align-items:baseline;"><span style="color:var(--text-main); font-weight:700;">Total Fee Due (Deposit)</span><b style="color:var(--primary); font-size:18px;">${feeText}</b></div>
     </div>`;
 }
 
@@ -970,20 +1030,37 @@ function updateDossier() {
     if (document.getElementById('dSystem')) document.getElementById('dSystem').textContent = document.getElementById('system')?.value || '—';
     if (document.getElementById('dTC')) document.getElementById('dTC').textContent = document.getElementById('tcInput')?.value || '—';
     if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = document.getElementById('chiefArbiter')?.value || '—';
+
     const feeObj = computeFee();
-    if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM ' + feeObj.total;
-    if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'RM ' + feeObj.base;
-    if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'RM ' + (feeObj.perPlayer * Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32));
-    if (document.getElementById('feeTotal')) document.getElementById('feeTotal').textContent = 'RM ' + feeObj.total;
+    if (feeObj.isCustom) {
+        if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'Contact MCF';
+        if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'Contact MCF';
+        if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'Contact MCF';
+        if (document.getElementById('feeTotal')) document.getElementById('feeTotal').textContent = 'Contact MCF';
+    } else {
+        if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM ' + feeObj.total;
+        if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'RM ' + feeObj.base;
+        if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'RM ' + (feeObj.perPlayer * Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32));
+        if (document.getElementById('feeTotal')) document.getElementById('feeTotal').textContent = 'RM ' + feeObj.total;
+    }
 }
 
 function computeFee() {
+    const sys = document.getElementById('system')?.value || "";
+    const notice = document.getElementById('nonSwissNotice');
+    const isNonSwissReview = ["Round Robin", "Double RR", "Scheveningen", "Schiller", "Skalitza"].includes(sys);
+    if (notice) notice.style.display = isNonSwissReview ? 'block' : 'none';
+
+    if (sys && sys !== "Swiss") {
+        return { base: 0, perPlayer: 0, total: 0, isCustom: true };
+    }
+
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
     const orgCat = document.getElementById('orgCategory')?.value || "";
     let base = (orgCat.includes("State Affiliate") && currentUserProfile.role === 'state_admin') ? 200 : 300;
     const tcText = (document.getElementById('tcInput')?.value || "").toLowerCase();
     let perPlayer = (tcText.includes("rapid") || tcText.includes("blitz")) ? 3 : 10;
-    return { base, perPlayer, total: base + (perPlayer * pax) };
+    return { base, perPlayer, total: base + (perPlayer * pax), isCustom: false };
 }
 
 document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
@@ -1010,12 +1087,14 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             natChampionship: document.getElementById('chkNatChampionship')?.checked ? 'Yes' : 'No',
             titleNorms: titleNormsChecked ? 'Yes' : 'No',
             normAvailable: titleNormsChecked ? (document.getElementById('normAvailable')?.value || '') : '',
+            highRatedPlayers: document.getElementById('chkHighRated')?.checked ? 'Yes' : 'No',
             directTitle: directTitles.length ? directTitles.join(', ') : 'None',
             tourneyType: document.getElementById('tourneyType')?.value || 'Over the Board',
             pax: Number(document.getElementById('pax')?.value || 0),
             startDate: document.getElementById('dateStart')?.value || '',
             endDate: document.getElementById('dateEnd')?.value || '',
             system: document.getElementById('system')?.value || '',
+            prizeFund: document.getElementById('prizeFund')?.value.trim() || '',
             rounds: document.getElementById('rounds')?.value || '7',
             multiRoundDays: document.getElementById('multiRoundDays')?.value || '1',
             timeControl: document.getElementById('tcInput')?.value.trim() || '',
@@ -1027,6 +1106,8 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             chiefArbiterFide: document.getElementById('chiefArbiterFide')?.value.trim() || '',
             deputyArbiter: document.getElementById('deputyChiefArbiter')?.value.trim() || '',
             deputyArbiterFide: document.getElementById('deputyChiefArbiterFide')?.value.trim() || '',
+            pairingArbiter: document.getElementById('pairingArbiter')?.value.trim() || '',
+            pairingArbiterFide: document.getElementById('pairingArbiterFide')?.value.trim() || '',
             chiefOrg: document.getElementById('chiefOrg')?.value.trim() || currentUserProfile.name || '',
             chiefOrgFide: document.getElementById('chiefOrgFide')?.value.trim() || currentUserProfile.mcfId || '',
             maxRating: document.getElementById('maxRatingCond')?.value.trim() || 'No limit',
@@ -1047,6 +1128,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
         if (result && result.status === 'success') {
             showToast("✓ Application successfully submitted!");
             document.getElementById('wizard')?.reset(); toggleNormFields(); toggleAffiliateLetter();
+            if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
             showView('organizer-dash'); fetchDossiers();
         } else { alert("Submission error: " + (result.message || 'Unknown error')); }
     } catch (err) { alert("Connection Error: " + err.message); }
@@ -1062,12 +1144,8 @@ document.getElementById('btnSendReset').addEventListener('click', async () => {
     catch (err) { alert(err.message); }
 });
 
-function isPendingStateStatus(status) {
-    return status === 'PENDING STATE APPROVAL' || status === 'PENDING STATE';
-}
-function isPendingMcfStatus(status) {
-    return status === 'PENDING MCF ADMIN APPROVAL' || status === 'PENDING ADMIN';
-}
+function isPendingStateStatus(status) { return status === 'PENDING STATE APPROVAL' || status === 'PENDING STATE'; }
+function isPendingMcfStatus(status) { return status === 'PENDING MCF ADMIN APPROVAL' || status === 'PENDING ADMIN'; }
 
 function getBadgeStyle(status) {
     if (isPendingStateStatus(status)) return 'background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;';
@@ -1088,10 +1166,10 @@ function renderStatusBadges(app) {
     if (app.status === 'APPROVED') {
         const tunStatus = app.tunStatus || 'PENDING';
         const hasTun = app.tunUrl && String(app.tunUrl).startsWith('http');
-        if (tunStatus === 'RECEIVED') html += `<span class="status-pill" style="background:#ECFDF5; color:#065F46; border:1px solid #6EE7B7; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">task_alt</span> .tun Verified</span>`;
-        else if (tunStatus === 'REJECTED') html += `<span class="status-pill" style="background:#FEF2F2; color:#991B1B; border:1px solid #FCA5A5; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">error</span> .tun Rejected</span>`;
-        else if (hasTun) html += `<span class="status-pill" style="background:#EFF6FF; color:#1E40AF; border:1px solid #93C5FD; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">pending</span> .tun Pending Review</span>`;
-        else html += `<span class="status-pill" style="background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">upload_file</span> Awaiting .tun</span>`;
+        if (tunStatus === 'RECEIVED') html += `<span class="status-pill" style="background:#ECFDF5; color:#065F46; border:1px solid #6EE7B7; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">task_alt</span> Report Verified</span>`;
+        else if (tunStatus === 'REJECTED') html += `<span class="status-pill" style="background:#FEF2F2; color:#991B1B; border:1px solid #FCA5A5; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">error</span> Report Rejected</span>`;
+        else if (hasTun) html += `<span class="status-pill" style="background:#EFF6FF; color:#1E40AF; border:1px solid #93C5FD; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">pending</span> Report Pending Review</span>`;
+        else html += `<span class="status-pill" style="background:#F1F5F9; color:#475569; border:1px solid #CBD5E1; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">upload_file</span> Awaiting .tun/.trf</span>`;
     }
 
     if (app.financeAction === 'TOPUP') {
@@ -1285,13 +1363,13 @@ window.openDrawer = function(id) {
     if (isApproved) {
         const tunStatus = t.tunStatus || 'PENDING';
         let statusBadge = tunStatus === 'RECEIVED'
-            ? `<span class="status-pill" style="background:#D1FAE5; color:#065F46; border:1px solid #34D399;"><span class="material-symbols-outlined" style="font-size:14px;">check_circle</span> .tun Received & Verified</span>`
+            ? `<span class="status-pill" style="background:#D1FAE5; color:#065F46; border:1px solid #34D399;"><span class="material-symbols-outlined" style="font-size:14px;">check_circle</span> Report Received & Verified</span>`
             : tunStatus === 'REJECTED'
-                ? `<span class="status-pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;"><span class="material-symbols-outlined" style="font-size:14px;">cancel</span> .tun Rejected</span>`
+                ? `<span class="status-pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;"><span class="material-symbols-outlined" style="font-size:14px;">cancel</span> Report Rejected</span>`
                 : `<span class="status-pill" style="background:#DBEAFE; color:#1E40AF; border:1px solid #93C5FD;"><span class="material-symbols-outlined" style="font-size:14px;">pending</span> Pending MCF Review</span>`;
 
         let tunActionHtml = (t.tunUrl && t.tunUrl.startsWith('http'))
-            ? `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px; background:white; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border);"><a href="${t.tunUrl}" target="_blank" class="btn btn-ghost" style="font-size:12px;"><span class="material-symbols-outlined">download</span> Download Report</a>${isMCFAdmin && tunStatus !== 'RECEIVED' ? `<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary" style="font-size:12px; background:linear-gradient(180deg, #10B981, #059669); border:none;" onclick="promptFinanceAdjustment('${t.id}')"><span class="material-symbols-outlined">check</span> Receive & Adjust Fees...</button><button class="btn btn-ghost" style="font-size:12px; color:var(--danger); border-color:#FECACA;" onclick="promptRejectTun('${t.id}')"><span class="material-symbols-outlined">close</span> Reject .tun</button></div>` : ''}</div>`
+            ? `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px; background:white; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border);"><a href="${t.tunUrl}" target="_blank" class="btn btn-ghost" style="font-size:12px;"><span class="material-symbols-outlined">download</span> Download Report</a>${isMCFAdmin && tunStatus !== 'RECEIVED' ? `<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary" style="font-size:12px; background:linear-gradient(180deg, #10B981, #059669); border:none;" onclick="promptFinanceAdjustment('${t.id}')"><span class="material-symbols-outlined">check</span> Receive & Adjust Fees...</button><button class="btn btn-ghost" style="font-size:12px; color:var(--danger); border-color:#FECACA;" onclick="promptRejectTun('${t.id}')"><span class="material-symbols-outlined">close</span> Reject Report</button></div>` : ''}</div>`
             : `<span style="font-size:12px; color:var(--text-muted); font-style:italic; display:block; margin-top:8px;">No report uploaded yet by organizer.</span>`;
 
         let financeUI = '';
@@ -1322,9 +1400,13 @@ window.openDrawer = function(id) {
         }
 
         let organizerUploadHtml = (isOrganizer && (tunStatus === 'REJECTED' || !t.tunUrl || !t.tunUrl.startsWith('http')))
-            ? `<div style="margin-top:20px; border-top:1px solid var(--border); padding-top:18px;"><p style="font-size:13px; font-weight:700; color:var(--text-main); margin:0 0 10px;">${tunStatus === 'REJECTED' ? 'Re-upload corrected .tun file:' : 'Upload tournament report file:'}</p><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><input type="file" id="tunUploadInput" style="padding:10px; font-size:13px; background:white;"><button class="btn btn-primary" style="padding:10px 18px; font-size:13px;" onclick="uploadTunFile('${t.id}')"><span class="material-symbols-outlined">upload</span> Upload .tun</button></div></div>` : '';
+            ? `<div style="margin-top:20px; border-top:1px solid var(--border); padding-top:18px;">
+                <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.5;"><b>Submission Deadline (Clause 4.2–4.3):</b> Submit within <b>7 days</b> after the tournament ends (and at least <b>5 days before month-end</b> for next month's rating list). Include <b>.tun &amp; .trf</b> files (plus PGN &amp; IT1 forms for title-norm events — zip into one file if uploading multiple).</p>
+                <p style="font-size:13px; font-weight:700; color:var(--text-main); margin:0 0 10px;">${tunStatus === 'REJECTED' ? 'Re-upload corrected tournament report (.tun / .trf / .zip):' : 'Upload tournament report (.tun / .trf / .zip):'}</p>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><input type="file" id="tunUploadInput" style="padding:10px; font-size:13px; background:white;"><button class="btn btn-primary" style="padding:10px 18px; font-size:13px;" onclick="uploadTunFile('${t.id}')"><span class="material-symbols-outlined">upload</span> Upload Report</button></div>
+               </div>` : '';
 
-        tunSectionHtml = `<div style="background:var(--surface-hover); padding:20px; border:1px solid var(--border); border-radius:var(--radius); margin-top:28px;"><div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;"><div style="font-size:14px; font-weight:700; color:var(--text-main); display:flex; align-items:center; gap:8px;"><span class="material-symbols-outlined" style="color:var(--primary);">description</span> Tournament Report (.tun)</div>${statusBadge}</div>${tunActionHtml}${financeUI}${organizerUploadHtml}</div>`;
+        tunSectionHtml = `<div style="background:var(--surface-hover); padding:20px; border:1px solid var(--border); border-radius:var(--radius); margin-top:28px;"><div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;"><div style="font-size:14px; font-weight:700; color:var(--text-main); display:flex; align-items:center; gap:8px;"><span class="material-symbols-outlined" style="color:var(--primary);">description</span> Tournament Report (.tun &amp; .trf)</div>${statusBadge}</div>${tunActionHtml}${financeUI}${organizerUploadHtml}</div>`;
     }
 
     let previewUrl = t.previewReceiptUrl || t.receiptUrl || '';
@@ -1361,11 +1443,13 @@ window.openDrawer = function(id) {
         <div class="fide-copy-row"><span>Start Date (YYYY-MM-DD)</span><b style="color:var(--primary);">${t.startDate ? String(t.startDate).split('T')[0] : '-'}</b></div>
         <div class="fide-copy-row"><span>End Date (YYYY-MM-DD)</span><b style="color:var(--primary);">${t.endDate ? String(t.endDate).split('T')[0] : '-'}</b></div>
         <div class="fide-copy-row"><span>Expected Players</span><b>${t.pax || 0}</b></div>
+        <div class="fide-copy-row"><span>Total Prize Fund</span><b>${t.prizeFund || '-'}</b></div>
         <div class="fide-copy-row"><span>Tournament System</span><b>${t.system || 'Swiss'}</b></div>
         <div class="fide-copy-row"><span>Number of Rounds reported</span><b>${t.rounds || '7'}</b></div>
         <div class="fide-copy-row"><span>Multiple Round Days</span><b>${t.multiRoundDays || '1'}</b></div>
         <div class="fide-copy-row"><span>Chief Arbiter</span><b>${t.chiefArbiter || '-'} ${t.chiefArbiterFide ? '('+t.chiefArbiterFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Deputy Chief Arbiter</span><b>${t.deputyArbiter || 'None'} ${t.deputyArbiterFide ? '('+t.deputyArbiterFide+')' : ''}</b></div>
+        <div class="fide-copy-row"><span>Pairing Arbiter</span><b>${t.pairingArbiter || '-'} ${t.pairingArbiterFide ? '('+t.pairingArbiterFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Chief Organizer</span><b>${t.chiefOrg || '-'} ${t.chiefOrgFide ? '('+t.chiefOrgFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Organizing Body / Club</span><b>${t.orgBody || '-'} ${t.orgBodyFide ? '('+t.orgBodyFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Time Control</span><b>${t.timeControl || 'Standard'}</b></div>
@@ -1374,6 +1458,7 @@ window.openDrawer = function(id) {
         <div class="fide-copy-row"><span>Pairing Software</span><b>${t.software || 'ChessManager'}</b></div>
         <div class="fide-copy-row"><span>FIDE Laws Followed</span><b>${t.fideLaws || 'Yes'}</b></div>
         <div class="fide-copy-row"><span>National Championship (1.43a)</span><b>${t.natChampionship || 'No'}</b></div>
+        <div class="fide-copy-row"><span>Players &gt;2700 / Female &gt;2500</span><b>${t.highRatedPlayers || 'No'}</b></div>
         <div class="fide-copy-row"><span>Max Rating & Age Limit</span><b>Rating: ${t.maxRating || 'No limit'} | Age: ${t.ageLimit || 'None'}</b></div>
         <div class="fide-copy-row"><span>Contact Email</span><b style="color:var(--info);">${t.contactEmail || t.organizerEmail || '-'}</b></div>
     </div>
@@ -1448,14 +1533,14 @@ window.uploadTunFile = async function(id) {
 };
 
 window.promptRejectTun = async function(id) {
-    const reason = prompt("Please provide a reason why this .tun report is being rejected:");
+    const reason = prompt("Please provide a reason why this tournament report is being rejected:");
     if (reason === null) return;
     if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
     showToast("Submitting rejection comment...");
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'updateTunStatus', id, status: 'REJECTED', reason }) })).json();
         if (res && res.status === 'success') {
-            showToast("✓ .tun report rejected with comments.");
+            showToast("✓ Report rejected with comments.");
             const item = applications.find(x => x.id === id);
             if (item) { item.tunStatus = 'REJECTED'; item.tunRejectReason = reason; }
             updateAdminCounts(); renderAdminTable(); updateOrgCounts(); renderOrgTable(); openDrawer(id); fetchDossiers();
@@ -1573,13 +1658,13 @@ window.generateDossierPDF = function(id) {
     const drawSection = (title) => { if (currentY > 250) { doc.addPage(); currentY = 20; } currentY += 4; doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text(title, 20, currentY); currentY += 3; doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.5); doc.line(20, currentY, 190, currentY); currentY += 7; };
     const printRow = (label, value) => { if (currentY > 270) { doc.addPage(); currentY = 20; } doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text(label + ":", labelX, currentY); doc.setFont("helvetica", "normal"); const splitValue = doc.splitTextToSize(String(value || '-'), 105); doc.text(splitValue, valueX, currentY); currentY += (splitValue.length * 5) + 2; };
     drawSection("1. Compliance & General Details");
-    printRow("Application ID", app.id); printRow("Approval Status", app.status); printRow("Event Name", app.eventName); printRow("Venue & State", `${app.venue || '-'}, ${app.state || '-'}`); printRow("Organizer Category", app.orgCategory); printRow("FIDE Laws Followed", app.fideLaws); printRow("National Championship (1.43a)", app.natChampionship); printRow("Title Norms Available", `${app.titleNorms} (${app.normAvailable || 'No'})`); printRow("Direct Title Events", app.directTitle); printRow("Tournament Type", app.tourneyType); printRow("Start Date", formatLocalDate(app.startDate)); printRow("End Date", formatLocalDate(app.endDate));
+    printRow("Application ID", app.id); printRow("Approval Status", app.status); printRow("Event Name", app.eventName); printRow("Venue & State", `${app.venue || '-'}, ${app.state || '-'}`); printRow("Organizer Category", app.orgCategory); printRow("FIDE Laws Followed", app.fideLaws); printRow("National Championship (1.43a)", app.natChampionship); printRow("Title Norms Available", `${app.titleNorms} (${app.normAvailable || 'No'})`); printRow("Players >2700 / Female >2500", app.highRatedPlayers || 'No'); printRow("Direct Title Events", app.directTitle); printRow("Tournament Type", app.tourneyType); printRow("Start Date", formatLocalDate(app.startDate)); printRow("End Date", formatLocalDate(app.endDate));
     drawSection("2. Format & Technical Specifications");
-    printRow("Expected Players", app.pax); printRow("Tournament System", app.system); printRow("Number of Rounds Reported", app.rounds); printRow("Multiple Round Days", app.multiRoundDays); printRow("Time Control Category", app.timeControl); printRow("Pairing Software", app.software); printRow("1st Tiebreak Method", app.tb1); printRow("2nd Tiebreak Method", app.tb2); printRow("3rd Tiebreak Method", app.tb3 || '-');
+    printRow("Expected Players", app.pax); printRow("Total Prize Fund", app.prizeFund); printRow("Tournament System", app.system); printRow("Number of Rounds Reported", app.rounds); printRow("Multiple Round Days", app.multiRoundDays); printRow("Time Control Category", app.timeControl); printRow("Pairing Software", app.software); printRow("1st Tiebreak Method", app.tb1); printRow("2nd Tiebreak Method", app.tb2); printRow("3rd Tiebreak Method", app.tb3 || '-');
     drawSection("3. Officials & Arbiters");
-    printRow("Chief Arbiter", `${app.chiefArbiter || '-'} (FIDE ID: ${app.chiefArbiterFide || '-'})`); printRow("Deputy Chief Arbiter", `${app.deputyArbiter || 'None'} (FIDE ID: ${app.deputyArbiterFide || '-'})`); printRow("Chief Organizer", `${app.chiefOrg || '-'} (FIDE ID: ${app.chiefOrgFide || '-'})`); printRow("Organizing Body", `${app.orgBody || '-'} (FIDE ID: ${app.orgBodyFide || '-'})`); printRow("Fair Play Officer", `${app.fairPlay || 'None'} (FIDE ID: ${app.fairPlayFide || '-'})`);
+    printRow("Chief Arbiter", `${app.chiefArbiter || '-'} (FIDE ID: ${app.chiefArbiterFide || '-'})`); printRow("Deputy Chief Arbiter", `${app.deputyArbiter || 'None'} (FIDE ID: ${app.deputyArbiterFide || '-'})`); printRow("Pairing Arbiter", `${app.pairingArbiter || '-'} (FIDE ID: ${app.pairingArbiterFide || '-'})`); printRow("Chief Organizer", `${app.chiefOrg || '-'} (FIDE ID: ${app.chiefOrgFide || '-'})`); printRow("Organizing Body", `${app.orgBody || '-'} (FIDE ID: ${app.orgBodyFide || '-'})`); printRow("Fair Play Officer", `${app.fairPlay || 'None'} (FIDE ID: ${app.fairPlayFide || '-'})`);
     drawSection("4. Additional Info, Payment & Declaration");
-    printRow("Female Only?", app.femaleOnly); printRow("Max Rating Limit", app.maxRating); printRow("Age Limit", app.ageLimit); printRow("All Digital Clocks?", app.digitalClock); printRow("Will PGN be Provided?", app.pgnProvided); printRow("Internet Transmission?", app.internetLive); printRow("Contact Email", app.contactEmail || app.organizerEmail); printRow("Internet Homepage", app.homepage); printRow("Prize Fund", app.prizeFund); printRow("Remarks", app.remarks); printRow("Total Fee Due (Deposit)", 'RM ' + (app.fee || 0)); printRow("Payment Reference", app.paymentRef); printRow("Objectives", app.obj1); printRow("Signed By", `${app.signName || '-'} on ${formatLocalDate(app.signDate)}`);
+    printRow("Female Only?", app.femaleOnly); printRow("Max Rating Limit", app.maxRating); printRow("Age Limit", app.ageLimit); printRow("All Digital Clocks?", app.digitalClock); printRow("Will PGN be Provided?", app.pgnProvided); printRow("Internet Transmission?", app.internetLive); printRow("Contact Email", app.contactEmail || app.organizerEmail); printRow("Internet Homepage", app.homepage); printRow("Remarks", app.remarks); printRow("Total Fee Due (Deposit)", 'RM ' + (app.fee || 0)); printRow("Payment Reference", app.paymentRef); printRow("Objectives", app.obj1); printRow("Signed By", `${app.signName || '-'} on ${formatLocalDate(app.signDate)}`);
     doc.save(`MCF_FIDE_Dossier_${(app.eventName || 'Event').replace(/\s+/g, '_')}.pdf`);
 };
 
