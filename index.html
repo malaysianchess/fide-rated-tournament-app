@@ -464,9 +464,17 @@
         </section>
 
         <section class="step" data-step="4">
-          <div class="step-head"><p class="step-eyebrow">Section D</p><h2>Time Control & Settings</h2><p>Specify clock settings, pairing engine, and player eligibility constraints.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section D</p><h2>Time Control & Settings</h2><p>Select the FIDE rating category, clock specification, pairing engine, and player limits.</p></div>
           <div class="field-grid" style="display:flex; flex-direction:column; gap:18px;">
-            <div class="field full combo"><label>Time Control Specification *</label><input type="text" id="tcInput" class="combo-input" placeholder="e.g. 90 mins + 30 sec increment (Standard) or 15+10 (Rapid)..." oninput="validateDates(); updateDossier();"></div>
+            <div class="field full">
+              <label>Rating Category (Determines Fee &amp; Deadline) *</label>
+              <select id="ratingCategory" required onchange="validateDates(); updateDossier();">
+                <option value="Standard">Standard (RM10/player &bull; 14-day advance deadline)</option>
+                <option value="Rapid">Rapid (RM3/player &bull; 7-day advance deadline)</option>
+                <option value="Blitz">Blitz (RM3/player &bull; 7-day advance deadline)</option>
+              </select>
+            </div>
+            <div class="field full combo"><label>Time Control Specification *</label><input type="text" id="tcInput" class="combo-input" placeholder="e.g. 90 mins + 30 sec increment, or 15+10..." required oninput="updateDossier()"></div>
             <div class="field full"><label>Pairing Software *</label><select id="software"><option value="ChessManager">ChessManager</option><option value="Swiss Manager">Swiss Manager</option><option value="Vega">Vega</option><option value="Tornelo">Tornelo</option><option value="Other">Other</option></select></div>
             <div class="field full"><label>Max Rating Limit (optional)</label><input type="text" id="maxRatingCond" placeholder="No limit"></div>
             <div class="field full"><label>Age Limit (optional)</label><input type="text" id="ageLimit" placeholder="None"></div>
@@ -478,7 +486,7 @@
           <div class="fee-box" id="feeCalc">
             <p class="fee-box-label">MCF Registration Fee Due (Clause 3.2 – 3.3)</p>
             <div class="fee-row"><span>Base Registration fee</span><span id="feeBase">RM 0</span></div>
-            <div class="fee-row"><span>Per-player Rating fee</span><span id="feePerPlayer">RM 0</span></div>
+            <div class="fee-row"><span>Per-player Rating fee (<span id="feeRateLabel">Standard — RM10/pax</span>)</span><span id="feePerPlayer">RM 0</span></div>
             <div class="fee-total"><span>Total due (Deposit)</span><span id="feeTotal">RM 0</span></div>
           </div>
           <div style="margin-top:22px;" class="field full"><label>Bank Transaction Reference Number *</label><input type="text" id="paymentRef" placeholder="e.g. CIMB-9876543210" required></div>
@@ -662,7 +670,7 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const CORE_ADMIN_EMAIL = "mrsyaifulzamani@yahoo.com";
+const CORE_ADMIN_EMAIL = "mrsyaifulzamani02@gmail.com";
 
 let isMaintenanceMode = false;
 let maintenanceMessage = "We are currently updating the MCF FIDE Rating Portal. Please check back shortly.";
@@ -1081,8 +1089,8 @@ function validateDates() {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const startDate = new Date(startInput.value + "T00:00:00");
     const diffDays = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
-    const tcText = (document.getElementById('tcInput')?.value || "").toLowerCase();
-    const isRapidBlitz = tcText.includes("rapid") || tcText.includes("blitz");
+    const ratingCat = document.getElementById('ratingCategory')?.value || "Standard";
+    const isRapidBlitz = ratingCat === "Rapid" || ratingCat === "Blitz";
     const isTitleNorm = document.getElementById('chkTitleNorms')?.checked;
     const isHighRated = document.getElementById('chkHighRated')?.checked;
 
@@ -1111,9 +1119,12 @@ function generateReviewSummary() {
     if (!reviewOut) return;
     const feeObj = computeFee();
     const feeText = feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total);
+    const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard';
+    const tcVal = document.getElementById('tcInput')?.value.trim() || '-';
     reviewOut.innerHTML = `<div style="background:var(--surface-hover); padding:22px 24px; border-radius:var(--radius); font-size:13px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Event Name</span><b>${document.getElementById('eventName')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Venue</span><b>${document.getElementById('venue')?.value || '-'}</b></div>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Rating Category / TC</span><b>[${ratingCat}] ${tcVal}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Expected Players</span><b>${document.getElementById('pax')?.value || 0} pax</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Total Prize Fund</span><b>${document.getElementById('prizeFund')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Dates</span><b>${formatLocalDate(document.getElementById('dateStart')?.value)} to ${formatLocalDate(document.getElementById('dateEnd')?.value)}</b></div>
@@ -1123,14 +1134,22 @@ function generateReviewSummary() {
 
 function updateDossier() {
     const st = document.getElementById('dateStart')?.value || '', en = document.getElementById('dateEnd')?.value || '';
+    const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard';
+    const tcRaw = document.getElementById('tcInput')?.value.trim() || '';
+
     if (document.getElementById('dEventName')) document.getElementById('dEventName').textContent = document.getElementById('eventName')?.value || 'Untitled event';
     if (document.getElementById('dVenue')) document.getElementById('dVenue').textContent = document.getElementById('venue')?.value || '—';
     if (document.getElementById('dDates')) document.getElementById('dDates').textContent = (st && en) ? `${formatLocalDate(st)} - ${formatLocalDate(en)}` : '—';
     if (document.getElementById('dSystem')) document.getElementById('dSystem').textContent = document.getElementById('system')?.value || '—';
-    if (document.getElementById('dTC')) document.getElementById('dTC').textContent = document.getElementById('tcInput')?.value || '—';
+    if (document.getElementById('dTC')) document.getElementById('dTC').textContent = tcRaw ? `[${ratingCat}] ${tcRaw}` : ratingCat;
     if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = document.getElementById('chiefArbiter')?.value || '—';
 
     const feeObj = computeFee();
+    if (document.getElementById('feeRateLabel')) {
+        document.getElementById('feeRateLabel').textContent = feeObj.isCustom
+            ? `${feeObj.category} — Custom`
+            : `${feeObj.category} — RM${feeObj.perPlayer}/pax`;
+    }
     if (feeObj.isCustom) {
         if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'Contact MCF';
         if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'Contact MCF';
@@ -1149,14 +1168,16 @@ function computeFee() {
     const notice = document.getElementById('nonSwissNotice');
     const isNonSwissReview = ["Round Robin", "Double RR", "Scheveningen", "Schiller", "Skalitza"].includes(sys);
     if (notice) notice.style.display = isNonSwissReview ? 'block' : 'none';
-    if (sys && sys !== "Swiss") return { base: 0, perPlayer: 0, total: 0, isCustom: true };
+
+    const ratingCat = document.getElementById('ratingCategory')?.value || "Standard";
+    const perPlayer = (ratingCat === "Rapid" || ratingCat === "Blitz") ? 3 : 10;
+
+    if (sys && sys !== "Swiss") return { base: 0, perPlayer: 0, total: 0, category: ratingCat, isCustom: true };
 
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
     const orgCat = document.getElementById('orgCategory')?.value || "";
     let base = (orgCat.includes("State Affiliate") && currentUserProfile.role === 'state_admin') ? 200 : 300;
-    const tcText = (document.getElementById('tcInput')?.value || "").toLowerCase();
-    let perPlayer = (tcText.includes("rapid") || tcText.includes("blitz")) ? 3 : 10;
-    return { base, perPlayer, total: base + (perPlayer * pax), isCustom: false };
+    return { base, perPlayer, total: base + (perPlayer * pax), category: ratingCat, isCustom: false };
 }
 
 document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
@@ -1172,6 +1193,8 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
         if (document.getElementById('chkAsianEvent')?.checked) directTitles.push('Asian event');
         if (document.getElementById('chkFideAffiliateEvent')?.checked) directTitles.push('FIDE affiliate event');
         const titleNormsChecked = document.getElementById('chkTitleNorms')?.checked;
+        const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard';
+        const tcRaw = document.getElementById('tcInput')?.value.trim() || '';
 
         const payload = {
             action: 'submitDossier',
@@ -1193,7 +1216,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             prizeFund: document.getElementById('prizeFund')?.value.trim() || '',
             rounds: document.getElementById('rounds')?.value || '7',
             multiRoundDays: document.getElementById('multiRoundDays')?.value || '1',
-            timeControl: document.getElementById('tcInput')?.value.trim() || '',
+            timeControl: `[${ratingCat}] ${tcRaw}`.trim(),
             software: document.getElementById('software')?.value || 'ChessManager',
             tb1: document.getElementById('tb1')?.value.trim() || 'Direct encounter',
             tb2: document.getElementById('tb2')?.value.trim() || '',
@@ -1222,7 +1245,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
         const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const result = await res.json();
         if (result && result.status === 'success') {
-            logActivity('DOSSIER', 'SUBMIT_DOSSIER', result.id, `${payload.eventName} (${payload.state}, ${payload.pax} pax)`);
+            logActivity('DOSSIER', 'SUBMIT_DOSSIER', result.id, `${payload.eventName} (${payload.state}, ${ratingCat}, ${payload.pax} pax)`);
             showToast("✓ Application successfully submitted!");
             document.getElementById('wizard')?.reset(); toggleNormFields(); toggleAffiliateLetter();
             if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
