@@ -13,10 +13,10 @@
 <style>
   :root {
     --surface: #FFFFFF; --surface-hover: #F8FAFC; --surface-subtle: #F1F5F9; --bg-body: #F8FAFC;
-    --sidebar: #0B1120; --sidebar-elevated: #111827; --sidebar-hover: rgba(255,255,255,0.06); --sidebar-border: rgba(255,255,255,0.08);
+    --sidebar: #0B1120; --sidebar-hover: rgba(255,255,255,0.06); --sidebar-border: rgba(255,255,255,0.08);
     --text-main: #0F172A; --text-secondary: #334155; --text-muted: #64748B; --text-light: #F8FAFC; --text-sidebar-muted: #94A3B8;
     --primary: #E11D48; --primary-hover: #BE123C; --primary-light: #FFF1F2; --primary-border: #FECDD3; --primary-glow: rgba(225,29,72,0.18);
-    --accent: #F59E0B; --accent-hover: #D97706; --success: #10B981; --danger: #EF4444; --warning: #F59E0B; --info: #2563EB;
+    --accent: #F59E0B; --success: #10B981; --danger: #EF4444; --warning: #F59E0B; --info: #2563EB;
     --border: #E2E8F0; --border-strong: #CBD5E1; --border-soft: #F1F5F9;
     --radius-xs: 6px; --radius-sm: 8px; --radius: 12px; --radius-lg: 16px; --radius-xl: 20px;
     --shadow-xs: 0 1px 2px rgba(15,23,42,0.04);
@@ -26,13 +26,11 @@
     --font: 'Inter', system-ui, -apple-system, sans-serif;
     --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
-
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; min-height: 100vh; font-family: var(--font); background: var(--bg-body); color: var(--text-main); -webkit-font-smoothing: antialiased; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
   ::selection { background: var(--primary-light); color: var(--primary-hover); }
   h1, h2, h3, h4 { font-family: var(--font-display); }
   .material-symbols-outlined { font-size: 18px; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20; }
-
   .view { display: none; min-height: 100vh; }
   .view.active { animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
   @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -60,7 +58,6 @@
   .crest-mark { width: 44px; height: 44px; flex-shrink: 0; background: #FFF; border-radius: 12px; display: grid; place-items: center; overflow: hidden; padding: 5px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); }
   .crest-text .eyebrow { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-sidebar-muted); margin: 0 0 3px; font-weight: 700; }
   .crest-text h1 { font-size: 16px; font-weight: 700; margin: 0; color: #FFF; letter-spacing: -0.02em; line-height: 1.2; }
-
   .nav-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748B; margin: 22px 0 10px 10px; letter-spacing: 0.1em; }
   .nav-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
   .nav-item { display: flex; justify-content: space-between; align-items: center; background: transparent; border: 1px solid transparent; color: var(--text-sidebar-muted); padding: 10px 12px; border-radius: var(--radius-sm); font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; transition: all 0.18s ease; width: 100%; }
@@ -70,12 +67,10 @@
   .nav-item.active .material-symbols-outlined { color: #FB7185; }
   .badge { background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; color: var(--text-sidebar-muted); font-variant-numeric: tabular-nums; }
   .nav-item.active .badge { background: var(--primary); color: #FFF; }
-
   .admin-stats { margin-top: 16px; margin-bottom: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--sidebar-border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
   .stat-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-sidebar-muted); }
   .stat-row strong { color: #FFF; font-weight: 700; font-variant-numeric: tabular-nums; }
   .stat-row:first-child strong { color: #34D399; }
-
   .rail-foot { margin-top: auto; padding-top: 16px; }
   .btn-logout { background: transparent; border: none; color: var(--text-sidebar-muted); font-family: var(--font); font-size: 13px; font-weight: 500; padding: 8px 10px; border-radius: var(--radius-xs); cursor: pointer; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px; }
   .btn-logout:hover { color: #FFF; background: rgba(255,255,255,0.08); }
@@ -96,7 +91,6 @@
   .sq.done::after { content: ''; width: 6px; height: 6px; background: #FFF; border-radius: 50%; }
   .sq.current { border-color: var(--accent); background: var(--sidebar); box-shadow: 0 0 0 4px rgba(245,158,11,0.22); }
   .sq.current::after { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
-
   .dossier { margin-top: auto; background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); color: #FFF; padding: 20px; border-radius: var(--radius); backdrop-filter: blur(10px); }
   .dossier .tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
   .dossier .tag::before { content: ''; display: block; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite; }
@@ -443,10 +437,7 @@
                 ⚠️ Clause 1.1.1 &amp; 3.3: Round Robin, Scheveningen, Schiller, and Skalitza tournaments require additional MCF review. Please contact MCF for applicable fees.
               </div>
             </div>
-            <div class="field full">
-              <label>Total Prize Fund (RM) *</label>
-              <input type="text" id="prizeFund" placeholder="e.g. RM 5,000" required>
-            </div>
+            <div class="field full"><label>Total Prize Fund (RM) *</label><input type="text" id="prizeFund" placeholder="e.g. RM 5,000" required></div>
             <div class="field full">
               <label>State / Region *</label>
               <select id="orgState" required>
@@ -546,6 +537,7 @@
       <p class="nav-label">System Admin</p>
       <nav class="nav-list">
         <button class="nav-item" id="btnNavUsers"><div class="nav-icon-text"><span class="material-symbols-outlined">manage_accounts</span> Manage Users</div></button>
+        <button class="nav-item" id="btnNavLogs"><div class="nav-icon-text"><span class="material-symbols-outlined">history</span> Activity Logs</div></button>
         <button class="nav-item" id="btnToggleMaintenance" onclick="toggleMaintenanceMode()">
           <div class="nav-icon-text"><span class="material-symbols-outlined">construction</span> Maintenance</div>
           <span class="badge" id="maintStatusBadge">OFF</span>
@@ -581,6 +573,7 @@
         <table><thead><tr><th>Event Name & Code</th><th>State</th><th>System / TC</th><th>Expected Pax</th><th>Fee & Ref</th><th>Status</th></tr></thead><tbody id="tableBody"></tbody></table>
       </div>
     </div>
+
     <div style="max-width:1360px; margin:0 auto; display:none;" id="adminUsersWrap">
       <div class="stage-header">
         <div><h2>User Management</h2><p>View registered accounts, assign permissions, and inspect history.</p></div>
@@ -592,6 +585,25 @@
       </div>
       <div class="table-wrap">
         <table><thead><tr><th>Name</th><th>Email</th><th>State</th><th>Role</th><th>Actions</th></tr></thead><tbody id="tableBodyUsers"></tbody></table>
+      </div>
+    </div>
+
+    <div style="max-width:1360px; margin:0 auto; display:none;" id="adminLogsWrap">
+      <div class="stage-header">
+        <div><h2>Activity Logs</h2><p>Real-time audit trail of user logins, submissions, approvals, and admin actions.</p></div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <select id="logActionFilter" style="width:190px;">
+            <option value="all">All Actions</option>
+            <option value="AUTH">Login / Register</option>
+            <option value="DOSSIER">Dossier &amp; Status</option>
+            <option value="REPORT">Report (.tun) &amp; Finance</option>
+            <option value="ADMIN">User &amp; System Admin</option>
+          </select>
+          <input type="text" id="searchLogs" placeholder="Search user, action, or ID..." style="width:250px;">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Date &amp; Time (MYT)</th><th>User &amp; Role</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody id="tableBodyLogs"></tbody></table>
       </div>
     </div>
   </main>
@@ -658,6 +670,7 @@ let allowAdminLoginScreen = false;
 
 let applications = [];
 let usersList = [];
+let activityLogs = [];
 let currentFilterAdmin = "all";
 let currentFilterOrg = "all";
 let searchQ = "";
@@ -665,13 +678,98 @@ let selectedStateFilter = "all";
 let searchUsersQ = "";
 let selectedUserRoleFilter = "all";
 let selectedUserStateFilter = "all";
+let searchLogsQ = "";
+let selectedLogFilter = "all";
 let selectedId = null;
 
 let currentUserProfile = { uid: "", email: "", role: "", name: "", phone: "", state: "", mcfId: "" };
 let currentStepIndex = 0;
 const steps = ["1","2","3","4","5","6","7","8","review"];
 
-// Real-time Maintenance Mode listener
+// ================= ACTIVITY LOGGING (CORE ADMIN) =================
+async function logActivity(category, action, target = "-", details = "") {
+    try {
+        await db.collection("activity_logs").add({
+            category,
+            action,
+            target: String(target || "-"),
+            details: String(details || ""),
+            userName: currentUserProfile.name || "Unknown",
+            userEmail: currentUserProfile.email || auth.currentUser?.email || "Unknown",
+            userRole: currentUserProfile.role || "organizer",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            clientTime: new Date().toISOString()
+        });
+    } catch (e) { console.log("Log error:", e); }
+}
+
+function formatLogTime(log) {
+    try {
+        const d = log.createdAt && log.createdAt.toDate ? log.createdAt.toDate() : new Date(log.clientTime);
+        if (isNaN(d.getTime())) return "—";
+        return d.toLocaleString('en-GB', {
+            timeZone: 'Asia/Kuala_Lumpur',
+            day: '2-digit', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        });
+    } catch (e) { return "—"; }
+}
+
+function listenForLogs() {
+    db.collection("activity_logs")
+      .orderBy("createdAt", "desc")
+      .limit(200)
+      .onSnapshot((snapshot) => {
+          activityLogs = [];
+          snapshot.forEach(doc => activityLogs.push({ id: doc.id, ...doc.data() }));
+          renderLogsTable();
+      }, (err) => console.log("Logs listener error:", err));
+}
+
+function renderLogsTable() {
+    const tbody = document.getElementById('tableBodyLogs');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    let filtered = activityLogs;
+    if (selectedLogFilter !== 'all') filtered = filtered.filter(l => l.category === selectedLogFilter);
+    if (searchLogsQ.trim() !== '') {
+        const q = searchLogsQ.toLowerCase();
+        filtered = filtered.filter(l =>
+            (l.userName || '').toLowerCase().includes(q) ||
+            (l.userEmail || '').toLowerCase().includes(q) ||
+            (l.action || '').toLowerCase().includes(q) ||
+            (l.target || '').toLowerCase().includes(q) ||
+            (l.details || '').toLowerCase().includes(q)
+        );
+    }
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No activity logs found.</td></tr>`;
+        return;
+    }
+
+    filtered.forEach(log => {
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'default';
+        let badgeStyle = 'background:#F1F5F9; color:#475569; border:1px solid #E2E8F0;';
+        if (log.category === 'AUTH') badgeStyle = 'background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;';
+        if (log.category === 'DOSSIER') badgeStyle = 'background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0;';
+        if (log.category === 'REPORT') badgeStyle = 'background:#FFFBEB; color:#92400E; border:1px solid #FCD34D;';
+        if (log.category === 'ADMIN') badgeStyle = 'background:#FEF2F2; color:#991B1B; border:1px solid #FECACA;';
+
+        tr.innerHTML = `
+            <td style="white-space:nowrap; font-size:12px; color:var(--text-muted);">${formatLogTime(log)}</td>
+            <td><b style="font-size:13px;">${log.userName || 'N/A'}</b><br><span style="font-size:11px; color:var(--text-muted);">${log.userEmail} &bull; <span style="text-transform:uppercase;">${log.userRole || ''}</span></span></td>
+            <td><span class="status-pill" style="${badgeStyle} font-size:10px;">${log.action}</span></td>
+            <td style="font-family:monospace; font-size:12px; font-weight:600;">${log.target || '-'}</td>
+            <td style="font-size:12px; color:var(--text-secondary);">${log.details || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// ================= MAINTENANCE MODE =================
 db.collection('settings').doc('portal').onSnapshot((doc) => {
     if (doc.exists) {
         const data = doc.data();
@@ -734,6 +832,7 @@ window.toggleMaintenanceMode = async function() {
             maintenanceMessage: msg.trim() || maintenanceMessage,
             updatedAt: new Date().toISOString()
         }, { merge: true });
+        logActivity('ADMIN', 'MAINTENANCE_ON', 'Portal', msg.trim() || maintenanceMessage);
         showToast("⚠️ Maintenance Mode turned ON.");
     } else {
         if (!confirm("Turn OFF Maintenance Mode and reopen the portal to all users?")) return;
@@ -741,6 +840,7 @@ window.toggleMaintenanceMode = async function() {
             maintenanceMode: false,
             updatedAt: new Date().toISOString()
         }, { merge: true });
+        logActivity('ADMIN', 'MAINTENANCE_OFF', 'Portal', 'Reopened portal to all users');
         showToast("✓ Maintenance Mode turned OFF. Portal is live!");
     }
 };
@@ -826,6 +926,7 @@ auth.onAuthStateChanged(user => {
                     if (currentUserProfile.role === 'core_admin') {
                         document.getElementById('systemAdminMenu').style.display = 'block';
                         listenForUsers();
+                        listenForLogs();
                     }
                     showView('admin');
                 } else {
@@ -861,6 +962,8 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
         if (!mcfCheck.empty) throw new Error("This MCF ID is already registered to another account.");
         const cred = await auth.createUserWithEmailAndPassword(email, pass);
         await db.collection('users').doc(cred.user.uid).set({ name, mcfId, email: email.toLowerCase(), role: "organizer", phone: "", state });
+        currentUserProfile = { uid: cred.user.uid, name, mcfId, email: email.toLowerCase(), role: "organizer", state };
+        logActivity('AUTH', 'REGISTER', email.toLowerCase(), `Created organizer account (${state}, MCF ID: ${mcfId})`);
         showToast("Account created successfully!");
     } catch (error) { errBox.textContent = error.message; errBox.style.display = 'block'; }
 });
@@ -879,7 +982,10 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             if (userQuery.empty) throw new Error("MCF ID not found.");
             targetEmail = userQuery.docs[0].data().email;
         }
-        await auth.signInWithEmailAndPassword(targetEmail, password);
+        const cred = await auth.signInWithEmailAndPassword(targetEmail, password);
+        const doc = await db.collection('users').doc(cred.user.uid).get();
+        if (doc.exists) currentUserProfile = { uid: cred.user.uid, email: cred.user.email, ...doc.data() };
+        logActivity('AUTH', 'LOGIN', targetEmail, 'Signed into portal');
         showToast("Welcome back!");
     } catch (error) { errorBox.textContent = error.message; errorBox.style.display = 'block'; }
 });
@@ -897,12 +1003,16 @@ document.getElementById('profileForm')?.addEventListener('submit', async (e) => 
     try {
         await db.collection('users').doc(currentUserProfile.uid).update({ name, phone, state });
         currentUserProfile.name = name; currentUserProfile.phone = phone; currentUserProfile.state = state;
+        logActivity('AUTH', 'UPDATE_PROFILE', currentUserProfile.email, `Updated profile (${state})`);
         showToast("✓ Profile updated successfully!");
     } catch (err) { errBox.textContent = err.message; errBox.style.display = 'block'; }
     finally { btn.disabled = false; }
 });
 
-document.querySelectorAll('.btnLogOut').forEach(btn => btn.addEventListener('click', () => auth.signOut()));
+document.querySelectorAll('.btnLogOut').forEach(btn => btn.addEventListener('click', async () => {
+    await logActivity('AUTH', 'LOGOUT', currentUserProfile.email || '-', 'Signed out');
+    auth.signOut();
+}));
 document.getElementById('btnGoOrgView')?.addEventListener('click', () => showView('organizer-dash'));
 document.getElementById('btnGoAdminView')?.addEventListener('click', () => showView('admin'));
 
@@ -962,19 +1072,15 @@ function validateDates() {
     const startInput = document.getElementById('dateStart');
     const endInput = document.getElementById('dateEnd');
     const warnBox = document.getElementById('deadlineWarning');
-
     if (startInput && endInput && startInput.value && endInput.value && endInput.value < startInput.value) {
         alert("End date cannot be earlier than the start date.");
         endInput.value = startInput.value;
     }
-
     if (!startInput || !startInput.value || !warnBox) return;
 
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
     const startDate = new Date(startInput.value + "T00:00:00");
     const diffDays = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
-
     const tcText = (document.getElementById('tcInput')?.value || "").toLowerCase();
     const isRapidBlitz = tcText.includes("rapid") || tcText.includes("blitz");
     const isTitleNorm = document.getElementById('chkTitleNorms')?.checked;
@@ -982,15 +1088,8 @@ function validateDates() {
 
     let minDays = isRapidBlitz ? 7 : 14;
     let ruleLabel = isRapidBlitz ? "Rapid/Blitz (Clause 3.6)" : "Standard (Clause 3.5)";
-
-    if (isTitleNorm && minDays < 30) {
-        minDays = 30;
-        ruleLabel = "Title-Norm Tournament (Clause 3.5.1)";
-    }
-    if (isHighRated && minDays < 45) {
-        minDays = 45;
-        ruleLabel = "Player >2700 / Female >2500 (Clause 3.5.2)";
-    }
+    if (isTitleNorm && minDays < 30) { minDays = 30; ruleLabel = "Title-Norm Tournament (Clause 3.5.1)"; }
+    if (isHighRated && minDays < 45) { minDays = 45; ruleLabel = "Player >2700 / Female >2500 (Clause 3.5.2)"; }
 
     if (diffDays < minDays) {
         warnBox.style.display = 'block';
@@ -1050,10 +1149,7 @@ function computeFee() {
     const notice = document.getElementById('nonSwissNotice');
     const isNonSwissReview = ["Round Robin", "Double RR", "Scheveningen", "Schiller", "Skalitza"].includes(sys);
     if (notice) notice.style.display = isNonSwissReview ? 'block' : 'none';
-
-    if (sys && sys !== "Swiss") {
-        return { base: 0, perPlayer: 0, total: 0, isCustom: true };
-    }
+    if (sys && sys !== "Swiss") return { base: 0, perPlayer: 0, total: 0, isCustom: true };
 
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
     const orgCat = document.getElementById('orgCategory')?.value || "";
@@ -1126,6 +1222,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
         const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
         const result = await res.json();
         if (result && result.status === 'success') {
+            logActivity('DOSSIER', 'SUBMIT_DOSSIER', result.id, `${payload.eventName} (${payload.state}, ${payload.pax} pax)`);
             showToast("✓ Application successfully submitted!");
             document.getElementById('wizard')?.reset(); toggleNormFields(); toggleAffiliateLetter();
             if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
@@ -1273,10 +1370,32 @@ document.querySelectorAll('#navFilterOrg .nav-item').forEach(btn => btn.addEvent
 }));
 
 document.querySelectorAll('#navFilter .nav-item').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('#navFilter .nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#navFilter .nav-item, #btnNavUsers, #btnNavLogs').forEach(b => b.classList.remove('active'));
     btn.classList.add('active'); currentFilterAdmin = btn.getAttribute('data-filter'); renderAdminTable();
-    document.getElementById('adminAppsWrap').style.display = 'block'; document.getElementById('adminUsersWrap').style.display = 'none';
+    document.getElementById('adminAppsWrap').style.display = 'block';
+    document.getElementById('adminUsersWrap').style.display = 'none';
+    document.getElementById('adminLogsWrap').style.display = 'none';
 }));
+
+document.getElementById('btnNavUsers')?.addEventListener('click', (e) => {
+    document.querySelectorAll('#navFilter .nav-item, #btnNavLogs').forEach(b => b.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+    document.getElementById('adminAppsWrap').style.display = 'none';
+    document.getElementById('adminUsersWrap').style.display = 'block';
+    document.getElementById('adminLogsWrap').style.display = 'none';
+});
+
+document.getElementById('btnNavLogs')?.addEventListener('click', (e) => {
+    document.querySelectorAll('#navFilter .nav-item, #btnNavUsers').forEach(b => b.classList.remove('active'));
+    e.currentTarget.classList.add('active');
+    document.getElementById('adminAppsWrap').style.display = 'none';
+    document.getElementById('adminUsersWrap').style.display = 'none';
+    document.getElementById('adminLogsWrap').style.display = 'block';
+    renderLogsTable();
+});
+
+document.getElementById('searchLogs')?.addEventListener('input', e => { searchLogsQ = e.target.value; renderLogsTable(); });
+document.getElementById('logActionFilter')?.addEventListener('change', e => { selectedLogFilter = e.target.value; renderLogsTable(); });
 
 function listenForUsers() {
     db.collection("users").onSnapshot((snapshot) => {
@@ -1305,7 +1424,7 @@ function renderUsersTable() {
         let actionHtml = '-';
         if (currentUserProfile.role === 'core_admin') {
             actionHtml = u.email !== currentUserProfile.email
-                ? `<div style="display:flex; gap:8px; align-items:center;"><select class="role-select" id="role_${u.id}" style="padding:6px 10px; font-size:12px; width:auto;"><option value="organizer" ${u.role === 'organizer' ? 'selected' : ''}>Organizer</option><option value="state_admin" ${u.role === 'state_admin' ? 'selected' : ''}>State Admin</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>MCF Admin</option><option value="core_admin" ${u.role === 'core_admin' ? 'selected' : ''}>Core Admin</option></select><button class="btn btn-gold btnChangeRole" data-id="${u.id}" style="padding:7px 12px; font-size:11px;">Save</button><button class="btn btn-ghost" style="padding:6px 8px; color:var(--info); border-color:#BFDBFE;" onclick="openUserProfileDrawer('${u.id}')" title="View Profile"><span class="material-symbols-outlined" style="font-size:16px;">visibility</span></button></div>`
+                ? `<div style="display:flex; gap:8px; align-items:center;"><select class="role-select" id="role_${u.id}" style="padding:6px 10px; font-size:12px; width:auto;"><option value="organizer" ${u.role === 'organizer' ? 'selected' : ''}>Organizer</option><option value="state_admin" ${u.role === 'state_admin' ? 'selected' : ''}>State Admin</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>MCF Admin</option><option value="core_admin" ${u.role === 'core_admin' ? 'selected' : ''}>Core Admin</option></select><button class="btn btn-gold btnChangeRole" data-id="${u.id}" data-email="${u.email}" style="padding:7px 12px; font-size:11px;">Save</button><button class="btn btn-ghost" style="padding:6px 8px; color:var(--info); border-color:#BFDBFE;" onclick="openUserProfileDrawer('${u.id}')" title="View Profile"><span class="material-symbols-outlined" style="font-size:16px;">visibility</span></button></div>`
                 : `<span style="font-size:12px; color:var(--text-muted); font-style:italic;">(Your Account)</span>`;
         }
         tr.innerHTML = `<td><b style="font-size:14px;">${u.name || 'N/A'}</b><br><span style="font-size:11px; color:var(--text-muted);">MCF ID: ${u.mcfId || '-'}</span></td><td>${u.email}</td><td>${u.state || '-'}</td><td><span class="status-pill" style="${badgeStyle}">${roleBadge}</span></td><td>${actionHtml}</td>`;
@@ -1314,7 +1433,11 @@ function renderUsersTable() {
 
     document.querySelectorAll('.btnChangeRole').forEach(b => b.addEventListener('click', (e) => {
         if (currentUserProfile.role !== 'core_admin') { showToast("Unauthorized action."); return; }
-        db.collection('users').doc(e.target.dataset.id).update({ role: document.getElementById(`role_${e.target.dataset.id}`).value });
+        const uid = e.target.dataset.id;
+        const targetEmail = e.target.dataset.email || uid;
+        const newRole = document.getElementById(`role_${uid}`).value;
+        db.collection('users').doc(uid).update({ role: newRole });
+        logActivity('ADMIN', 'CHANGE_ROLE', targetEmail, `Changed role to ${newRole}`);
         showToast("Role updated successfully.");
     }));
 }
@@ -1322,13 +1445,6 @@ function renderUsersTable() {
 document.getElementById('searchUsers')?.addEventListener('input', e => { searchUsersQ = e.target.value; renderUsersTable(); });
 document.getElementById('userRoleFilter')?.addEventListener('change', e => { selectedUserRoleFilter = e.target.value; renderUsersTable(); });
 document.getElementById('userStateFilter')?.addEventListener('change', e => { selectedUserStateFilter = e.target.value; renderUsersTable(); });
-
-document.getElementById('btnNavUsers')?.addEventListener('click', (e) => {
-    document.querySelectorAll('#navFilter .nav-item').forEach(b => b.classList.remove('active'));
-    e.currentTarget.classList.add('active');
-    document.getElementById('adminAppsWrap').style.display = 'none';
-    document.getElementById('adminUsersWrap').style.display = 'block';
-});
 
 window.openUserProfileDrawer = function(userId) {
     const u = usersList.find(x => x.id === userId); if (!u) return;
@@ -1347,6 +1463,7 @@ window.confirmDeleteUser = async function(userId, userEmail) {
     if (!confirm(`Are you sure you want to delete ${userEmail}? This is permanent.`)) return;
     if (prompt(`Type "${userEmail}" to confirm deletion:`) !== userEmail) { alert("Email mismatch. Cancelled."); return; }
     await db.collection('users').doc(userId).delete();
+    logActivity('ADMIN', 'DELETE_USER', userEmail, 'Deleted user account');
     showToast("User deleted successfully."); closeUserProfileDrawer();
 };
 
@@ -1524,6 +1641,7 @@ window.uploadTunFile = async function(id) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitTunFile', id, fileData: tunFile.data, fileName: tunFile.name }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'UPLOAD_REPORT', id, `Uploaded ${tunFile.name}`);
             showToast("✓ Tournament report uploaded successfully!");
             const item = applications.find(x => x.id === id);
             if (item) { item.tunUrl = res.tunUrl; item.tunStatus = 'PENDING'; item.tunRejectReason = ''; }
@@ -1540,6 +1658,7 @@ window.promptRejectTun = async function(id) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'updateTunStatus', id, status: 'REJECTED', reason }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'REJECT_REPORT', id, `Reason: ${reason}`);
             showToast("✓ Report rejected with comments.");
             const item = applications.find(x => x.id === id);
             if (item) { item.tunStatus = 'REJECTED'; item.tunRejectReason = reason; }
@@ -1562,6 +1681,7 @@ window.submitFinanceActionToSheet = async function(id, actionType, comment) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitFinanceAdjustment', id, actionType, comment }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'FINANCE_' + actionType, id, comment || 'No comment');
             showToast("✓ Adjustment recorded successfully!");
             const item = applications.find(x => x.id === id);
             if (item) { item.tunStatus = 'RECEIVED'; item.financeAction = actionType; item.financeComment = comment; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
@@ -1577,6 +1697,7 @@ window.submitOrganizerBank = async function(id) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitOrganizerResponse', id, bankDetails }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'SUBMIT_BANK_INFO', id, 'Submitted bank details for refund');
             showToast("✓ Bank details submitted successfully!");
             const item = applications.find(x => x.id === id);
             if (item) { item.bankDetails = bankDetails; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
@@ -1593,6 +1714,7 @@ window.submitOrganizerTopUp = async function(id) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitOrganizerResponse', id, fileData: topUpFile.data, fileName: topUpFile.name }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'UPLOAD_TOPUP_RECEIPT', id, `Uploaded ${topUpFile.name}`);
             showToast("✓ Top-up receipt uploaded successfully!");
             const item = applications.find(x => x.id === id);
             if (item) { item.topUpReceiptUrl = res.topUpReceiptUrl; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
@@ -1607,6 +1729,7 @@ window.toggleFinanceApproval = async function(id, isChecked) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'approveFinanceAdjustment', id, financeStatus: newStatus }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'FINANCE_' + newStatus, id, isChecked ? 'Approved balance adjustment' : 'Reverted to pending');
             showToast(isChecked ? "✓ Balance adjustment approved!" : "Adjustment marked as pending.");
             const item = applications.find(x => x.id === id);
             if (item) { item.financeStatus = newStatus; item.financeRejectReason = ''; }
@@ -1623,6 +1746,7 @@ window.promptRejectFinance = async function(id) {
     try {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'approveFinanceAdjustment', id, financeStatus: 'REJECTED', reason: reason.trim() }) })).json();
         if (res && res.status === 'success') {
+            logActivity('REPORT', 'FINANCE_REJECTED', id, `Reason: ${reason.trim()}`);
             showToast("✓ Balance submission rejected with comment.");
             const item = applications.find(x => x.id === id);
             if (item) { item.financeStatus = 'REJECTED'; item.financeRejectReason = reason.trim(); }
@@ -1640,6 +1764,7 @@ window.changeStatus = async function(newStatus) {
         const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'updateDossierStatus', id: selectedId, status: newStatus }) })).json();
         footerBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
         if (res && res.status === 'success') {
+            logActivity('DOSSIER', 'UPDATE_STATUS', selectedId, `Changed status to ${newStatus}`);
             const item = applications.find(x => x.id === selectedId);
             if (item) item.status = newStatus;
             updateAdminCounts(); renderAdminTable(); updateOrgCounts(); renderOrgTable();
