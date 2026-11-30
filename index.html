@@ -409,13 +409,13 @@
               <label>Organizer Category (Fee Schedule - Clause 3.3) *</label>
               <select id="orgCategory" required onchange="toggleAffiliateLetter(); updateDossier();">
                 <option value="Independent Organizer">Independent Organizer (Reg Fee: RM300)</option>
-                <option value="State Affiliate Organizer">State Affiliate Organizer (Verified State Admins: RM200)</option>
+                <option value="State Affiliate Organizer">State Affiliate Organizer (RM200 for State/MCF Admin accounts only; RM300 for Organizers)</option>
               </select>
             </div>
             <div class="field full" id="affiliateLetterField" style="display:none; background:var(--primary-light); padding:18px 20px; border-radius:var(--radius); border:1px solid var(--primary-border);">
               <label style="font-weight:600; color:var(--primary-hover); margin-bottom:6px;">State Affiliate Endorsement / Authorization Letter *</label>
               <input type="file" id="affiliateLetterUpload" accept="image/*,.pdf" style="background:#FFF;">
-              <p style="font-size:12px; color:var(--text-muted); margin:6px 0 0;">Please attach the official endorsement letter from the State Chess Association.</p>
+              <p style="font-size:12px; color:var(--text-muted); margin:6px 0 0;">Please attach the official endorsement letter from the State Chess Association. <b>Note:</b> Standard Organizer accounts are still charged the RM300 base registration fee; the RM200 rate applies exclusively to verified State Admin and MCF Admin accounts.</p>
             </div>
             <div class="field full">
               <label>Tournament System *</label>
@@ -670,7 +670,7 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const CORE_ADMIN_EMAIL = "mrsyaifulzamani@yahoo.com";
+const CORE_ADMIN_EMAIL = "mrsyaifulzamani02@gmail.com";
 
 let isMaintenanceMode = false;
 let maintenanceMessage = "We are currently updating the MCF FIDE Rating Portal. Please check back shortly.";
@@ -906,7 +906,10 @@ function toggleNormFields() {
 function toggleAffiliateLetter() {
     const orgCat = document.getElementById('orgCategory')?.value || '';
     const field = document.getElementById('affiliateLetterField');
-    if (field) { field.style.display = orgCat.includes('State Affiliate') ? 'block' : 'none'; }
+    const fileInput = document.getElementById('affiliateLetterUpload');
+    const isStateAffiliate = orgCat.includes('State Affiliate');
+    if (field) field.style.display = isStateAffiliate ? 'block' : 'none';
+    if (fileInput) fileInput.required = isStateAffiliate;
 }
 
 function showView(viewId) {
@@ -1027,6 +1030,7 @@ document.getElementById('btnGoAdminView')?.addEventListener('click', () => showV
 document.getElementById('btnNewAppDash')?.addEventListener('click', () => {
     currentStepIndex = 0;
     if (currentUserProfile.state && document.getElementById('orgState')) document.getElementById('orgState').value = currentUserProfile.state;
+    toggleAffiliateLetter();
     updateWizardView(); updateDossier(); showView('organizer-wizard');
 });
 document.getElementById('btnCancelWizard')?.addEventListener('click', () => showView('organizer-dash'));
@@ -1175,8 +1179,12 @@ function computeFee() {
     if (sys && sys !== "Swiss") return { base: 0, perPlayer: 0, total: 0, category: ratingCat, isCustom: true };
 
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
-    const orgCat = document.getElementById('orgCategory')?.value || "";
-    let base = (orgCat.includes("State Affiliate") && currentUserProfile.role === 'state_admin') ? 200 : 300;
+
+    // ONLY State Admin and MCF Admin (admin / core_admin) get RM200.
+    // Organizer accounts always pay RM300 regardless of category selection.
+    const isAdminRole = ['state_admin', 'admin', 'core_admin'].includes(currentUserProfile.role);
+    const base = isAdminRole ? 200 : 300;
+
     return { base, perPlayer, total: base + (perPlayer * pax), category: ratingCat, isCustom: false };
 }
 
