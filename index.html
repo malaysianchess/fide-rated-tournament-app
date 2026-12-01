@@ -1498,6 +1498,33 @@ window.confirmDeleteUser = async function(userId, userEmail) {
     showToast("User deleted successfully."); closeUserProfileDrawer();
 };
 
+function formatTimeControlWithCategory(rawTc) {
+    const tc = String(rawTc || '').trim();
+    if (!tc) return 'Standard';
+
+    let category = 'Standard';
+    let cleanTc = tc;
+
+    const prefixMatch = tc.match(/^\[(Standard|Rapid|Blitz)\]\s*(.*)$/i);
+    if (prefixMatch) {
+        category = prefixMatch[1].charAt(0).toUpperCase() + prefixMatch[1].slice(1).toLowerCase();
+        cleanTc = prefixMatch[2] || '-';
+    } else {
+        const lower = tc.toLowerCase();
+        if (lower.includes('blitz')) category = 'Blitz';
+        else if (lower.includes('rapid')) category = 'Rapid';
+    }
+
+    let badgeStyle = 'background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;';
+    if (category === 'Rapid') badgeStyle = 'background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;';
+    if (category === 'Blitz') badgeStyle = 'background:#FEE2E2; color:#991B1B; border:1px solid #FECACA;';
+
+    return `<span style="display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+        <span class="status-pill" style="${badgeStyle} font-size:10px; padding:2px 8px; user-select:none;">${category.toUpperCase()}</span>
+        <span>${cleanTc}</span>
+    </span>`;
+}
+
 window.openDrawer = function(id) {
     selectedId = id; const t = applications.find(x => x.id === id); if (!t) return;
     document.getElementById('dTitle').textContent = t.eventName;
@@ -1600,7 +1627,7 @@ window.openDrawer = function(id) {
         <div class="fide-copy-row"><span>Pairing Arbiter</span><b>${t.pairingArbiter || '-'} ${t.pairingArbiterFide ? '('+t.pairingArbiterFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Chief Organizer</span><b>${t.chiefOrg || '-'} ${t.chiefOrgFide ? '('+t.chiefOrgFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Organizing Body / Club</span><b>${t.orgBody || '-'} ${t.orgBodyFide ? '('+t.orgBodyFide+')' : ''}</b></div>
-        <div class="fide-copy-row"><span>Time Control</span><b>${t.timeControl || 'Standard'}</b></div>
+        <div class="fide-copy-row"><span>Time Control</span><b>${formatTimeControlWithCategory(t.timeControl)}</b></div>
         <div class="fide-copy-row"><span>Tiebreak Method 1</span><b>${t.tb1 || 'Direct encounter'}</b></div>
         <div class="fide-copy-row"><span>Tiebreak Method 2 & 3</span><b>${t.tb2 || '-'}, ${t.tb3 || '-'}</b></div>
         <div class="fide-copy-row"><span>Pairing Software</span><b>${t.software || 'ChessManager'}</b></div>
