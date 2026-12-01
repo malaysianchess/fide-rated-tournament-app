@@ -12,188 +12,185 @@
 
 <style>
   :root {
-    --surface: #FFFFFF; --surface-hover: #F8FAFC; --surface-subtle: #F1F5F9; --bg-body: #F8FAFC;
-    --sidebar: #0B1120; --sidebar-hover: rgba(255,255,255,0.06); --sidebar-border: rgba(255,255,255,0.08);
-    --text-main: #0F172A; --text-secondary: #334155; --text-muted: #64748B; --text-light: #F8FAFC; --text-sidebar-muted: #94A3B8;
-    --primary: #E11D48; --primary-hover: #BE123C; --primary-light: #FFF1F2; --primary-border: #FECDD3; --primary-glow: rgba(225,29,72,0.18);
-    --accent: #F59E0B; --success: #10B981; --danger: #EF4444; --warning: #F59E0B; --info: #2563EB;
-    --border: #E2E8F0; --border-strong: #CBD5E1; --border-soft: #F1F5F9;
-    --radius-xs: 6px; --radius-sm: 8px; --radius: 12px; --radius-lg: 16px; --radius-xl: 20px;
-    --shadow-xs: 0 1px 2px rgba(15,23,42,0.04);
-    --shadow-sm: 0 1px 3px rgba(15,23,42,0.06), 0 1px 2px rgba(15,23,42,0.04);
-    --shadow-md: 0 10px 25px -5px rgba(15,23,42,0.06), 0 4px 10px -6px rgba(15,23,42,0.04);
-    --shadow-lg: 0 25px 50px -12px rgba(2,6,23,0.25);
-    --font: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --surface:#FFF; --surface-hover:#F8FAFC; --surface-subtle:#F1F5F9; --bg-body:#F8FAFC;
+    --sidebar:#0B1120; --sidebar-hover:rgba(255,255,255,0.06); --sidebar-border:rgba(255,255,255,0.08);
+    --text-main:#0F172A; --text-secondary:#334155; --text-muted:#64748B; --text-light:#F8FAFC; --text-sidebar-muted:#94A3B8;
+    --primary:#E11D48; --primary-hover:#BE123C; --primary-light:#FFF1F2; --primary-border:#FECDD3; --primary-glow:rgba(225,29,72,0.18);
+    --accent:#F59E0B; --success:#10B981; --danger:#EF4444; --warning:#F59E0B; --info:#2563EB;
+    --border:#E2E8F0; --border-strong:#CBD5E1; --border-soft:#F1F5F9;
+    --radius-xs:6px; --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-xl:20px;
+    --shadow-xs:0 1px 2px rgba(15,23,42,0.04); --shadow-sm:0 1px 3px rgba(15,23,42,0.06),0 1px 2px rgba(15,23,42,0.04);
+    --shadow-md:0 10px 25px -5px rgba(15,23,42,0.06),0 4px 10px -6px rgba(15,23,42,0.04); --shadow-lg:0 25px 50px -12px rgba(2,6,23,0.25);
+    --font:'Inter',system-ui,-apple-system,sans-serif; --font-display:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
   }
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; min-height: 100vh; font-family: var(--font); background: var(--bg-body); color: var(--text-main); -webkit-font-smoothing: antialiased; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
-  ::selection { background: var(--primary-light); color: var(--primary-hover); }
-  h1, h2, h3, h4 { font-family: var(--font-display); }
-  .material-symbols-outlined { font-size: 18px; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 20; }
-  .view { display: none; min-height: 100vh; }
-  .view.active { animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  *,*::before,*::after { box-sizing:border-box; }
+  html,body { margin:0; padding:0; min-height:100vh; font-family:var(--font); background:var(--bg-body); color:var(--text-main); -webkit-font-smoothing:antialiased; font-feature-settings:"cv02","cv03","cv04","cv11"; }
+  ::selection { background:var(--primary-light); color:var(--primary-hover); }
+  h1,h2,h3,h4 { font-family:var(--font-display); }
+  .material-symbols-outlined { font-size:18px; vertical-align:middle; font-variation-settings:'FILL' 0,'wght' 450,'GRAD' 0,'opsz' 20; }
+  .view { display:none; min-height:100vh; }
+  .view.active { animation:fadeSlideUp 0.35s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes fadeSlideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 
-  .auth-view.active { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px; background: radial-gradient(circle at 15% 15%, rgba(225,29,72,0.16), transparent 42%), radial-gradient(circle at 85% 85%, rgba(245,158,11,0.12), transparent 42%), linear-gradient(180deg, #0B1120 0%, #020617 100%); position: relative; overflow: hidden; }
-  .gateway { width: 100%; max-width: 440px; position: relative; z-index: 2; }
-  .brand-head { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
-  .brand-head .crest-mark { width: 68px; height: 68px; background: #FFF; border-radius: 18px; padding: 8px; margin-bottom: 16px; display: grid; place-items: center; box-shadow: 0 12px 30px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.15); }
-  .brand-head .auth-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
-  .brand-head h1 { font-size: 26px; font-weight: 800; color: #FFF; margin: 0; letter-spacing: -0.03em; }
-  .gateway .card { background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-radius: var(--radius-xl); padding: 36px 32px; box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.12); }
-  .gateway form { display: flex; flex-direction: column; gap: 18px; }
-  .gateway .btn-submit { width: 100%; padding: 13px 20px; font-size: 14px; margin-top: 6px; }
-  .gateway-foot { text-align: center; margin-top: 22px; font-size: 13px; color: var(--text-sidebar-muted); }
-  .gateway-foot a { color: #FFF; font-weight: 600; cursor: pointer; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 1px; transition: all 0.2s; }
-  .gateway-foot a:hover { color: var(--accent); border-color: var(--accent); }
-  .link-opt { font-size: 12px; font-weight: 600; color: var(--primary); cursor: pointer; text-decoration: none; }
-  .link-opt:hover { color: var(--primary-hover); text-decoration: underline; }
+  .auth-view.active { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 20px; background:radial-gradient(circle at 15% 15%,rgba(225,29,72,0.16),transparent 42%),radial-gradient(circle at 85% 85%,rgba(245,158,11,0.12),transparent 42%),linear-gradient(180deg,#0B1120 0%,#020617 100%); position:relative; overflow:hidden; }
+  .gateway { width:100%; max-width:440px; position:relative; z-index:2; }
+  .brand-head { display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:24px; }
+  .brand-head .crest-mark { width:68px; height:68px; background:#FFF; border-radius:18px; padding:8px; margin-bottom:16px; display:grid; place-items:center; box-shadow:0 12px 30px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.15); }
+  .brand-head .auth-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+  .brand-head h1 { font-size:26px; font-weight:800; color:#FFF; margin:0; letter-spacing:-0.03em; }
+  .gateway .card { background:rgba(255,255,255,0.98); backdrop-filter:blur(20px); border-radius:var(--radius-xl); padding:36px 32px; box-shadow:var(--shadow-lg),0 0 0 1px rgba(255,255,255,0.12); }
+  .gateway form { display:flex; flex-direction:column; gap:18px; }
+  .gateway .btn-submit { width:100%; padding:13px 20px; font-size:14px; margin-top:6px; }
+  .gateway-foot { text-align:center; margin-top:22px; font-size:13px; color:var(--text-sidebar-muted); }
+  .gateway-foot a { color:#FFF; font-weight:600; cursor:pointer; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.35); padding-bottom:1px; transition:all 0.2s; }
+  .gateway-foot a:hover { color:var(--accent); border-color:var(--accent); }
+  .link-opt { font-size:12px; font-weight:600; color:var(--primary); cursor:pointer; text-decoration:none; }
+  .link-opt:hover { color:var(--primary-hover); text-decoration:underline; }
 
-  .dash-view.active, .wizard-view.active { display: grid; grid-template-columns: 276px 1fr; }
-  .rail { background: linear-gradient(180deg, #0B1120 0%, #070B14 100%); color: var(--text-light); padding: 28px 20px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; border-right: 1px solid var(--sidebar-border); scrollbar-width: none; }
-  .rail::-webkit-scrollbar { display: none; }
-  .crest { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; padding: 0 4px; }
-  .crest-mark { width: 44px; height: 44px; flex-shrink: 0; background: #FFF; border-radius: 12px; display: grid; place-items: center; overflow: hidden; padding: 5px; box-shadow: 0 4px 14px rgba(0,0,0,0.28); }
-  .crest-text .eyebrow { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-sidebar-muted); margin: 0 0 3px; font-weight: 700; }
-  .crest-text h1 { font-size: 16px; font-weight: 700; margin: 0; color: #FFF; letter-spacing: -0.02em; line-height: 1.2; }
-  .nav-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #64748B; margin: 22px 0 10px 10px; letter-spacing: 0.1em; }
-  .nav-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-  .nav-item { display: flex; justify-content: space-between; align-items: center; background: transparent; border: 1px solid transparent; color: var(--text-sidebar-muted); padding: 10px 12px; border-radius: var(--radius-sm); font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; transition: all 0.18s ease; width: 100%; }
-  .nav-item .nav-icon-text { display: flex; align-items: center; gap: 10px; }
-  .nav-item:hover { background: var(--sidebar-hover); color: #FFF; }
-  .nav-item.active { background: rgba(225,29,72,0.14); color: #FFF; border-color: rgba(225,29,72,0.28); font-weight: 600; }
-  .nav-item.active .material-symbols-outlined { color: #FB7185; }
-  .badge { background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; color: var(--text-sidebar-muted); font-variant-numeric: tabular-nums; }
-  .nav-item.active .badge { background: var(--primary); color: #FFF; }
-  .admin-stats { margin-top: 16px; margin-bottom: 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--sidebar-border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-  .stat-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-sidebar-muted); }
-  .stat-row strong { color: #FFF; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .stat-row:first-child strong { color: #34D399; }
-  .rail-foot { margin-top: auto; padding-top: 16px; }
-  .btn-logout { background: transparent; border: none; color: var(--text-sidebar-muted); font-family: var(--font); font-size: 13px; font-weight: 500; padding: 8px 10px; border-radius: var(--radius-xs); cursor: pointer; transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px; }
-  .btn-logout:hover { color: #FFF; background: rgba(255,255,255,0.08); }
+  .dash-view.active,.wizard-view.active { display:grid; grid-template-columns:276px 1fr; }
+  .rail { background:linear-gradient(180deg,#0B1120 0%,#070B14 100%); color:var(--text-light); padding:28px 20px 24px; position:sticky; top:0; height:100vh; overflow-y:auto; display:flex; flex-direction:column; border-right:1px solid var(--sidebar-border); scrollbar-width:none; }
+  .rail::-webkit-scrollbar { display:none; }
+  .crest { display:flex; align-items:center; gap:14px; margin-bottom:28px; padding:0 4px; }
+  .crest-mark { width:44px; height:44px; flex-shrink:0; background:#FFF; border-radius:12px; display:grid; place-items:center; overflow:hidden; padding:5px; box-shadow:0 4px 14px rgba(0,0,0,0.28); }
+  .crest-text .eyebrow { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-sidebar-muted); margin:0 0 3px; font-weight:700; }
+  .crest-text h1 { font-size:16px; font-weight:700; margin:0; color:#FFF; letter-spacing:-0.02em; line-height:1.2; }
+  .nav-label { font-size:10px; font-weight:700; text-transform:uppercase; color:#64748B; margin:22px 0 10px 10px; letter-spacing:0.1em; }
+  .nav-list { display:flex; flex-direction:column; gap:4px; margin-bottom:12px; }
+  .nav-item { display:flex; justify-content:space-between; align-items:center; background:transparent; border:1px solid transparent; color:var(--text-sidebar-muted); padding:10px 12px; border-radius:var(--radius-sm); font-family:var(--font); font-size:13px; font-weight:500; cursor:pointer; text-align:left; transition:all 0.18s ease; width:100%; }
+  .nav-item .nav-icon-text { display:flex; align-items:center; gap:10px; }
+  .nav-item:hover { background:var(--sidebar-hover); color:#FFF; }
+  .nav-item.active { background:rgba(225,29,72,0.14); color:#FFF; border-color:rgba(225,29,72,0.28); font-weight:600; }
+  .nav-item.active .material-symbols-outlined { color:#FB7185; }
+  .badge { background:rgba(255,255,255,0.08); padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; color:var(--text-sidebar-muted); font-variant-numeric:tabular-nums; }
+  .nav-item.active .badge { background:var(--primary); color:#FFF; }
+  .admin-stats { margin-top:16px; margin-bottom:20px; background:rgba(255,255,255,0.03); border:1px solid var(--sidebar-border); border-radius:var(--radius); padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+  .stat-row { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-sidebar-muted); }
+  .stat-row strong { color:#FFF; font-weight:700; font-variant-numeric:tabular-nums; }
+  .stat-row:first-child strong { color:#34D399; }
+  .rail-foot { margin-top:auto; padding-top:16px; }
+  .btn-logout { background:transparent; border:none; color:var(--text-sidebar-muted); font-family:var(--font); font-size:13px; font-weight:500; padding:8px 10px; border-radius:var(--radius-xs); cursor:pointer; transition:all 0.18s ease; display:inline-flex; align-items:center; gap:6px; }
+  .btn-logout:hover { color:#FFF; background:rgba(255,255,255,0.08); }
 
-  .stage { padding: 36px 44px; overflow-y: auto; height: 100vh; background: var(--bg-body); }
-  .stage-inner { max-width: 760px; margin: 0 auto; background: var(--surface); padding: 40px 44px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
-  .stage-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .stage-header h2 { font-size: 26px; font-weight: 800; margin: 0; letter-spacing: -0.03em; color: var(--text-main); }
-  .stage-header p { font-size: 14px; color: var(--text-muted); margin: 6px 0 0; }
+  .stage { padding:36px 44px; overflow-y:auto; height:100vh; background:var(--bg-body); }
+  .stage-inner { max-width:760px; margin:0 auto; background:var(--surface); padding:40px 44px; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); border:1px solid var(--border); }
+  .stage-header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+  .stage-header h2 { font-size:26px; font-weight:800; margin:0; letter-spacing:-0.03em; color:var(--text-main); }
+  .stage-header p { font-size:14px; color:var(--text-muted); margin:6px 0 0; }
 
-  .rail-lede { font-size: 13px; line-height: 1.6; color: var(--text-sidebar-muted); margin: 0 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--sidebar-border); }
-  .board-progress { margin-bottom: 28px; }
-  .board-progress .label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-sidebar-muted); margin: 0 0 14px; letter-spacing: 0.08em; display: flex; justify-content: space-between; }
-  .rank { display: flex; align-items: center; justify-content: space-between; position: relative; }
-  .rank::before { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; transform: translateY(-50%); height: 2px; background: rgba(255,255,255,0.12); z-index: 0; }
-  .sq { width: 24px; height: 24px; border-radius: 50%; background: var(--sidebar); border: 2px solid rgba(255,255,255,0.22); cursor: pointer; transition: all 0.25s ease; position: relative; z-index: 1; padding: 0; display: grid; place-items: center; }
-  .sq.done { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
-  .sq.done::after { content: ''; width: 6px; height: 6px; background: #FFF; border-radius: 50%; }
-  .sq.current { border-color: var(--accent); background: var(--sidebar); box-shadow: 0 0 0 4px rgba(245,158,11,0.22); }
-  .sq.current::after { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
-  .dossier { margin-top: auto; background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); color: #FFF; padding: 20px; border-radius: var(--radius); backdrop-filter: blur(10px); }
-  .dossier .tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
-  .dossier .tag::before { content: ''; display: block; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .dossier h2 { font-size: 15px; font-weight: 700; margin: 0 0 16px; line-height: 1.35; color: #FFF; }
-  .dossier dl { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-  .dossier .row { display: flex; justify-content: space-between; font-size: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-  .dossier .row:last-child { border-bottom: none; padding-bottom: 0; }
-  .dossier dt { color: var(--text-sidebar-muted); font-weight: 500; }
-  .dossier dd { margin: 0; font-weight: 600; text-align: right; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .rail-lede { font-size:13px; line-height:1.6; color:var(--text-sidebar-muted); margin:0 0 24px; padding-bottom:20px; border-bottom:1px solid var(--sidebar-border); }
+  .board-progress { margin-bottom:28px; }
+  .board-progress .label { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-sidebar-muted); margin:0 0 14px; letter-spacing:0.08em; display:flex; justify-content:space-between; }
+  .rank { display:flex; align-items:center; justify-content:space-between; position:relative; }
+  .rank::before { content:''; position:absolute; left:8px; right:8px; top:50%; transform:translateY(-50%); height:2px; background:rgba(255,255,255,0.12); z-index:0; }
+  .sq { width:24px; height:24px; border-radius:50%; background:var(--sidebar); border:2px solid rgba(255,255,255,0.22); cursor:pointer; transition:all 0.25s ease; position:relative; z-index:1; padding:0; display:grid; place-items:center; }
+  .sq.done { background:var(--primary); border-color:var(--primary); box-shadow:0 0 10px var(--primary-glow); }
+  .sq.done::after { content:''; width:6px; height:6px; background:#FFF; border-radius:50%; }
+  .sq.current { border-color:var(--accent); background:var(--sidebar); box-shadow:0 0 0 4px rgba(245,158,11,0.22); }
+  .sq.current::after { content:''; width:8px; height:8px; background:var(--accent); border-radius:50%; }
+  .dossier { margin-top:auto; background:linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.1); color:#FFF; padding:20px; border-radius:var(--radius); backdrop-filter:blur(10px); }
+  .dossier .tag { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin:0 0 10px; display:flex; align-items:center; gap:6px; }
+  .dossier .tag::before { content:''; display:block; width:6px; height:6px; background:var(--accent); border-radius:50%; box-shadow:0 0 8px var(--accent); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+  .dossier h2 { font-size:15px; font-weight:700; margin:0 0 16px; line-height:1.35; color:#FFF; }
+  .dossier dl { margin:0; display:flex; flex-direction:column; gap:10px; }
+  .dossier .row { display:flex; justify-content:space-between; font-size:12px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .dossier .row:last-child { border-bottom:none; padding-bottom:0; }
+  .dossier dt { color:var(--text-sidebar-muted); font-weight:500; }
+  .dossier dd { margin:0; font-weight:600; text-align:right; max-width:62%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 
-  .step { display: none; animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
-  .step.active { display: block; }
-  .step-head { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .step-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--primary); margin: 0 0 6px; letter-spacing: 0.08em; }
-  .step-head h2 { font-size: 22px; font-weight: 800; margin: 0 0 6px; color: var(--text-main); letter-spacing: -0.02em; }
-  .step-head p { font-size: 14px; line-height: 1.55; color: var(--text-muted); margin: 0; }
-  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .field.full { grid-column: 1 / -1; }
-  .field { display: flex; flex-direction: column; gap: 7px; }
-  .field label { font-size: 13px; font-weight: 600; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
-  input[type=text], input[type=password], input[type=number], input[type=date], input[type=email], input[type=tel], select, textarea { font-family: var(--font); font-size: 14px; color: var(--text-main); background: #FFF; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px 14px; width: 100%; transition: border-color 0.18s ease, box-shadow 0.18s ease; box-shadow: var(--shadow-xs); }
-  input[type=file] { font-family: var(--font); font-size: 13px; color: var(--text-secondary); background: var(--surface-hover); border: 1.5px dashed var(--border-strong); border-radius: var(--radius); padding: 14px 16px; width: 100%; cursor: pointer; transition: all 0.18s ease; }
-  input[type=file]:hover { border-color: var(--primary); background: var(--primary-light); }
-  input[type=file]::file-selector-button { font-family: var(--font); font-size: 12px; font-weight: 600; color: var(--text-main); background: #FFF; border: 1px solid var(--border); border-radius: var(--radius-xs); padding: 6px 12px; margin-right: 12px; cursor: pointer; }
-  input:hover, select:hover, textarea:hover { border-color: var(--border-strong); }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
-  input:disabled, select:disabled { background: var(--surface-subtle); color: var(--text-muted); cursor: not-allowed; border-color: var(--border); box-shadow: none; }
-  input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; border-radius: 4px; flex-shrink: 0; }
+  .step { display:none; animation:fadeSlideUp 0.28s cubic-bezier(0.16,1,0.3,1); }
+  .step.active { display:block; }
+  .step-head { margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+  .step-eyebrow { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--primary); margin:0 0 6px; letter-spacing:0.08em; }
+  .step-head h2 { font-size:22px; font-weight:800; margin:0 0 6px; color:var(--text-main); letter-spacing:-0.02em; }
+  .step-head p { font-size:14px; line-height:1.55; color:var(--text-muted); margin:0; }
+  .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .field.full { grid-column:1 / -1; }
+  .field { display:flex; flex-direction:column; gap:7px; }
+  .field label { font-size:13px; font-weight:600; color:var(--text-secondary); display:flex; justify-content:space-between; align-items:center; }
+  input[type=text],input[type=password],input[type=number],input[type=date],input[type=email],input[type=tel],select,textarea { font-family:var(--font); font-size:14px; color:var(--text-main); background:#FFF; border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 14px; width:100%; transition:border-color 0.18s ease,box-shadow 0.18s ease; box-shadow:var(--shadow-xs); }
+  input[type=file] { font-family:var(--font); font-size:13px; color:var(--text-secondary); background:var(--surface-hover); border:1.5px dashed var(--border-strong); border-radius:var(--radius); padding:14px 16px; width:100%; cursor:pointer; transition:all 0.18s ease; }
+  input[type=file]:hover { border-color:var(--primary); background:var(--primary-light); }
+  input[type=file]::file-selector-button { font-family:var(--font); font-size:12px; font-weight:600; color:var(--text-main); background:#FFF; border:1px solid var(--border); border-radius:var(--radius-xs); padding:6px 12px; margin-right:12px; cursor:pointer; }
+  input:hover,select:hover,textarea:hover { border-color:var(--border-strong); }
+  input:focus,select:focus,textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-glow); }
+  input:disabled,select:disabled { background:var(--surface-subtle); color:var(--text-muted); cursor:not-allowed; border-color:var(--border); box-shadow:none; }
+  input[type="checkbox"] { width:17px; height:17px; accent-color:var(--primary); cursor:pointer; border-radius:4px; flex-shrink:0; }
 
-  .btn, .btn-submit { font-family: var(--font); font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1); display: inline-flex; justify-content: center; align-items: center; gap: 8px; line-height: 1.2; text-decoration: none; }
-  .btn:hover, .btn-submit:hover { transform: translateY(-1px); }
-  .btn:active, .btn-submit:active { transform: translateY(0); }
-  .btn:disabled, .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
-  .btn-submit, .btn-primary { background: linear-gradient(180deg, #E11D48 0%, #BE123C 100%); color: #FFF; box-shadow: 0 2px 6px rgba(225,29,72,0.28), inset 0 1px 0 rgba(255,255,255,0.15); }
-  .btn-submit:hover, .btn-primary:hover { background: linear-gradient(180deg, #F43F5E 0%, #BE123C 100%); box-shadow: 0 6px 16px rgba(225,29,72,0.32); }
-  .btn-ghost { background: #FFF; color: var(--text-main); border-color: var(--border); box-shadow: var(--shadow-xs); }
-  .btn-ghost:hover { background: var(--surface-hover); border-color: var(--border-strong); }
-  .btn-gold { background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%); color: #FFF; box-shadow: 0 2px 6px rgba(245,158,11,0.25); }
-  .btn-gold:hover { box-shadow: 0 6px 14px rgba(245,158,11,0.32); }
-  .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .btn,.btn-submit { font-family:var(--font); font-weight:600; font-size:13px; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid transparent; cursor:pointer; transition:all 0.18s cubic-bezier(0.16,1,0.3,1); display:inline-flex; justify-content:center; align-items:center; gap:8px; line-height:1.2; text-decoration:none; }
+  .btn:hover,.btn-submit:hover { transform:translateY(-1px); }
+  .btn:active,.btn-submit:active { transform:translateY(0); }
+  .btn:disabled,.btn-submit:disabled { opacity:0.55; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn-submit,.btn-primary { background:linear-gradient(180deg,#E11D48 0%,#BE123C 100%); color:#FFF; box-shadow:0 2px 6px rgba(225,29,72,0.28),inset 0 1px 0 rgba(255,255,255,0.15); }
+  .btn-submit:hover,.btn-primary:hover { background:linear-gradient(180deg,#F43F5E 0%,#BE123C 100%); box-shadow:0 6px 16px rgba(225,29,72,0.32); }
+  .btn-ghost { background:#FFF; color:var(--text-main); border-color:var(--border); box-shadow:var(--shadow-xs); }
+  .btn-ghost:hover { background:var(--surface-hover); border-color:var(--border-strong); }
+  .btn-gold { background:linear-gradient(180deg,#F59E0B 0%,#D97706 100%); color:#FFF; box-shadow:0 2px 6px rgba(245,158,11,0.25); }
+  .btn-gold:hover { box-shadow:0 6px 14px rgba(245,158,11,0.32); }
+  .actions { display:flex; justify-content:space-between; align-items:center; margin-top:36px; padding-top:22px; border-top:1px solid var(--border); }
 
-  .combo { position: relative; }
-  .combo-panel { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; background: #FFF; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-md); max-height: 260px; overflow-y: auto; display: none; }
-  .combo-panel.open { display: block; animation: fadeSlideUp 0.16s ease; }
-  .combo-opt { padding: 11px 16px; font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--border-soft); font-weight: 500; }
-  .combo-opt:last-child { border-bottom: none; }
-  .combo-opt:hover { background: var(--primary-light); color: var(--primary-hover); }
+  .combo { position:relative; }
+  .combo-panel { position:absolute; z-index:30; top:calc(100% + 6px); left:0; right:0; background:#FFF; border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-md); max-height:260px; overflow-y:auto; display:none; }
+  .combo-panel.open { display:block; animation:fadeSlideUp 0.16s ease; }
+  .combo-opt { padding:11px 16px; font-size:13px; cursor:pointer; border-bottom:1px solid var(--border-soft); font-weight:500; }
+  .combo-opt:last-child { border-bottom:none; }
+  .combo-opt:hover { background:var(--primary-light); color:var(--primary-hover); }
 
-  .fee-box { background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-  .fee-box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin: 0 0 18px; letter-spacing: 0.08em; }
-  .fee-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 10px; color: var(--text-secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .fee-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border-strong); font-size: 20px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .fee-box { background:linear-gradient(135deg,#F8FAFC 0%,#F1F5F9 100%); border:1px solid var(--border); border-radius:var(--radius); padding:24px; }
+  .fee-box-label { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin:0 0 18px; letter-spacing:0.08em; }
+  .fee-row { display:flex; justify-content:space-between; font-size:14px; margin-bottom:10px; color:var(--text-secondary); font-weight:500; font-variant-numeric:tabular-nums; }
+  .fee-total { display:flex; justify-content:space-between; align-items:baseline; margin-top:18px; padding-top:18px; border-top:1px dashed var(--border-strong); font-size:20px; font-weight:800; color:var(--primary); font-variant-numeric:tabular-nums; }
 
-  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; text-align: left; min-width: 720px; }
-  th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); background: #F8FAFC; padding: 14px 20px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 16px 20px; font-size: 13px; color: var(--text-main); border-bottom: 1px solid var(--border-soft); vertical-align: middle; transition: background 0.15s ease; font-variant-numeric: tabular-nums; }
-  tr:last-child td { border-bottom: none; }
-  tbody tr:hover td { background: #F8FAFC; cursor: pointer; }
-  .empty-state { text-align: center; padding: 56px 24px !important; color: var(--text-muted); cursor: default !important; }
-  .empty-state:hover { background: transparent !important; }
-  .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+  .table-wrap { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-xs); overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; text-align:left; min-width:720px; }
+  th { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); background:#F8FAFC; padding:14px 20px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  td { padding:16px 20px; font-size:13px; color:var(--text-main); border-bottom:1px solid var(--border-soft); vertical-align:middle; transition:background 0.15s ease; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:none; }
+  tbody tr:hover td { background:#F8FAFC; cursor:pointer; }
+  .empty-state { text-align:center; padding:56px 24px !important; color:var(--text-muted); cursor:default !important; }
+  .empty-state:hover { background:transparent !important; }
+  .status-pill { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:99px; font-size:11px; font-weight:700; letter-spacing:0.04em; white-space:nowrap; }
 
-  .drawer-back { position: fixed; inset: 0; background: rgba(2,6,23,0.5); backdrop-filter: blur(4px); display: flex; justify-content: flex-end; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-  .drawer-back.open { opacity: 1; pointer-events: auto; }
-  .drawer { background: var(--surface); width: 680px; max-width: 94vw; height: 100vh; overflow-y: auto; box-shadow: -20px 0 50px rgba(2,6,23,0.2); display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-  .drawer-back.open .drawer { transform: translateX(0); }
-  .drawer-head { padding: 22px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 10; }
-  .drawer-head h3 { font-size: 20px; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.02em; color: var(--text-main); }
-  .drawer-head p { margin: 0; font-size: 12px; color: var(--text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .drawer-close { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 50%; width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; cursor: pointer; color: var(--text-muted); transition: all 0.2s; }
-  .drawer-close:hover { background: var(--border); color: var(--text-main); transform: rotate(90deg); }
-  .drawer-body { padding: 28px; flex: 1; }
-  .section-title { font-size: 12px; font-weight: 700; color: var(--text-secondary); margin: 28px 0 14px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
-  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); margin-left: 6px; }
-  .section-title:first-child { margin-top: 0; }
-  .fide-copy-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 12px; border-bottom: 1px solid var(--border-soft); border-radius: var(--radius-xs); }
-  .fide-copy-row:last-child { border-bottom: none; }
-  .fide-copy-row:hover { background: var(--surface-hover); }
-  .fide-copy-row span { font-size: 13px; color: var(--text-muted); font-weight: 500; }
-  .fide-copy-row b { font-size: 13px; color: var(--text-main); text-align: right; user-select: all; cursor: copy; }
-  .drawer-footer { padding: 18px 28px; border-top: 1px solid var(--border); background: #F8FAFC; display: flex; justify-content: space-between; position: sticky; bottom: 0; z-index: 10; }
+  .drawer-back { position:fixed; inset:0; background:rgba(2,6,23,0.5); backdrop-filter:blur(4px); display:flex; justify-content:flex-end; z-index:200; opacity:0; pointer-events:none; transition:opacity 0.25s ease; }
+  .drawer-back.open { opacity:1; pointer-events:auto; }
+  .drawer { background:var(--surface); width:680px; max-width:94vw; height:100vh; overflow-y:auto; box-shadow:-20px 0 50px rgba(2,6,23,0.2); display:flex; flex-direction:column; transform:translateX(100%); transition:transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+  .drawer-back.open .drawer { transform:translateX(0); }
+  .drawer-head { padding:22px 28px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-start; gap:16px; background:rgba(255,255,255,0.94); backdrop-filter:blur(12px); position:sticky; top:0; z-index:10; }
+  .drawer-head h3 { font-size:20px; font-weight:800; margin:0 0 4px; letter-spacing:-0.02em; color:var(--text-main); }
+  .drawer-head p { margin:0; font-size:12px; color:var(--text-muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .drawer-close { background:var(--surface-subtle); border:1px solid var(--border); border-radius:50%; width:34px; height:34px; flex-shrink:0; display:grid; place-items:center; cursor:pointer; color:var(--text-muted); transition:all 0.2s; }
+  .drawer-close:hover { background:var(--border); color:var(--text-main); transform:rotate(90deg); }
+  .drawer-body { padding:28px; flex:1; }
+  .section-title { font-size:12px; font-weight:700; color:var(--text-secondary); margin:28px 0 14px; display:flex; align-items:center; gap:8px; text-transform:uppercase; letter-spacing:0.06em; }
+  .section-title::after { content:""; flex:1; height:1px; background:var(--border); margin-left:6px; }
+  .section-title:first-child { margin-top:0; }
+  .fide-copy-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:10px 12px; border-bottom:1px solid var(--border-soft); border-radius:var(--radius-xs); }
+  .fide-copy-row:last-child { border-bottom:none; }
+  .fide-copy-row:hover { background:var(--surface-hover); }
+  .fide-copy-row span { font-size:13px; color:var(--text-muted); font-weight:500; }
+  .fide-copy-row b { font-size:13px; color:var(--text-main); text-align:right; user-select:all; cursor:copy; }
+  .drawer-footer { padding:18px 28px; border-top:1px solid var(--border); background:#F8FAFC; display:flex; justify-content:space-between; position:sticky; bottom:0; z-index:10; }
 
-  .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(16px); background: #0F172A; color: #FFF; padding: 12px 22px; border-radius: 99px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.1); opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); display: flex; align-items: center; gap: 10px; z-index: 550; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .toast .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
-  .form-error { background: var(--primary-light); color: var(--primary-hover); font-size: 13px; font-weight: 600; padding: 11px 14px; border-radius: var(--radius-sm); margin-bottom: 16px; text-align: center; border: 1px solid var(--primary-border); display: none; }
+  .toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(16px); background:#0F172A; color:#FFF; padding:12px 22px; border-radius:99px; font-size:13px; font-weight:500; box-shadow:var(--shadow-lg); border:1px solid rgba(255,255,255,0.1); opacity:0; pointer-events:none; transition:all 0.3s cubic-bezier(0.16,1,0.3,1); display:flex; align-items:center; gap:10px; z-index:550; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast .dot { width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 10px var(--primary); }
+  .form-error { background:var(--primary-light); color:var(--primary-hover); font-size:13px; font-weight:600; padding:11px 14px; border-radius:var(--radius-sm); margin-bottom:16px; text-align:center; border:1px solid var(--primary-border); display:none; }
 
-  .mobile-nav-bar { display: none; }
-  @media (max-width: 960px) {
-    .dash-view.active, .wizard-view.active { display: flex; flex-direction: column; }
-    .mobile-nav-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(11,17,32,0.96); backdrop-filter: blur(12px); color: #FFF; padding: 14px 18px; border-bottom: 1px solid var(--sidebar-border); position: sticky; top: 0; z-index: 120; }
-    .mobile-nav-bar h2 { font-size: 15px; margin: 0; font-weight: 700; }
-    .mobile-menu-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); color: #FFF; padding: 7px 12px; border-radius: var(--radius-xs); font-size: 13px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-    .rail { position: relative !important; height: auto !important; width: 100% !important; display: none !important; border-right: none; border-bottom: 1px solid var(--sidebar-border); }
-    .rail.mobile-open { display: flex !important; animation: fadeIn 0.25s ease; }
-    .stage { padding: 20px 16px !important; height: auto; }
-    .stage-inner { padding: 24px 20px; }
-    .stage-header { flex-direction: column; align-items: flex-start !important; gap: 14px; }
-    .stage-header > div:last-child { width: 100%; display: flex; flex-wrap: wrap; gap: 8px !important; }
-    .stage-header select, .stage-header input[type="text"] { width: 100% !important; }
-    .field-grid { grid-template-columns: 1fr !important; }
+  .mobile-nav-bar { display:none; }
+  @media (max-width:960px) {
+    .dash-view.active,.wizard-view.active { display:flex; flex-direction:column; }
+    .mobile-nav-bar { display:flex; justify-content:space-between; align-items:center; background:rgba(11,17,32,0.96); backdrop-filter:blur(12px); color:#FFF; padding:14px 18px; border-bottom:1px solid var(--sidebar-border); position:sticky; top:0; z-index:120; }
+    .mobile-nav-bar h2 { font-size:15px; margin:0; font-weight:700; }
+    .mobile-menu-btn { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.14); color:#FFF; padding:7px 12px; border-radius:var(--radius-xs); font-size:13px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:6px; }
+    .rail { position:relative !important; height:auto !important; width:100% !important; display:none !important; border-right:none; border-bottom:1px solid var(--sidebar-border); }
+    .rail.mobile-open { display:flex !important; animation:fadeIn 0.25s ease; }
+    .stage { padding:20px 16px !important; height:auto; }
+    .stage-inner { padding:24px 20px; }
+    .stage-header { flex-direction:column; align-items:flex-start !important; gap:14px; }
+    .stage-header > div:last-child { width:100%; display:flex; flex-wrap:wrap; gap:8px !important; }
+    .stage-header select,.stage-header input[type="text"] { width:100% !important; }
+    .field-grid { grid-template-columns:1fr !important; }
   }
 </style>
 </head>
@@ -215,16 +212,10 @@
       <span class="material-symbols-outlined" style="font-size:15px;">construction</span> System Update
     </span>
     <h1 style="margin:0 0 12px; font-size:24px; font-weight:800; letter-spacing:-0.02em;">Portal Under Maintenance</h1>
-    <p id="maintenanceMsgText" style="margin:0 0 28px; font-size:14px; line-height:1.6; color:#94A3B8;">
-      We are currently updating the MCF FIDE Rating Portal. Please check back shortly.
-    </p>
+    <p id="maintenanceMsgText" style="margin:0 0 28px; font-size:14px; line-height:1.6; color:#94A3B8;">We are currently updating the MCF FIDE Rating Portal. Please check back shortly.</p>
     <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
-      <button type="button" class="btn btn-ghost" onclick="location.reload()" style="background:rgba(255,255,255,0.08); color:#FFFFFF; border-color:rgba(255,255,255,0.15); width:100%;">
-        <span class="material-symbols-outlined">refresh</span> Check Again
-      </button>
-      <button type="button" id="btnMaintAdminLogin" onclick="bypassForAdminLogin()" style="background:transparent; border:none; color:#64748B; font-size:12px; cursor:pointer; margin-top:6px; text-decoration:underline;">
-        Core Admin Sign In
-      </button>
+      <button type="button" class="btn btn-ghost" onclick="location.reload()" style="background:rgba(255,255,255,0.08); color:#FFFFFF; border-color:rgba(255,255,255,0.15); width:100%;"><span class="material-symbols-outlined">refresh</span> Check Again</button>
+      <button type="button" id="btnMaintAdminLogin" onclick="bypassForAdminLogin()" style="background:transparent; border:none; color:#64748B; font-size:12px; cursor:pointer; margin-top:6px; text-decoration:underline;">Core Admin Sign In</button>
     </div>
   </div>
 </div>
@@ -322,7 +313,7 @@
       <button class="nav-item" data-filter="pending_state"><div class="nav-icon-text"><span class="material-symbols-outlined">hourglass_empty</span> Pending State</div> <span class="badge" id="cntOrgPendingState">0</span></button>
       <button class="nav-item" data-filter="pending_admin"><div class="nav-icon-text"><span class="material-symbols-outlined">hourglass_top</span> Pending MCF</div> <span class="badge" id="cntOrgPendingAdmin">0</span></button>
       <button class="nav-item" data-filter="approved"><div class="nav-icon-text"><span class="material-symbols-outlined">check_circle</span> Approved</div> <span class="badge" id="cntOrgApproved">0</span></button>
-      <button class="nav-item" data-filter="revision"><div class="nav-icon-text"><span class="material-symbols-outlined">edit_document</span> Revision Req.</div> <span class="badge" id="cntOrgRevision">0</span></button>
+      <button class="nav-item" data-filter="rejected"><div class="nav-icon-text"><span class="material-symbols-outlined">cancel</span> Rejected</div> <span class="badge" id="cntOrgRejected">0</span></button>
     </nav>
     <div class="rail-foot" style="display:flex; flex-direction:column; gap:12px; width:100%;">
       <button type="button" class="btn btn-ghost" id="btnGoAdminView" style="display:none; width:100%; justify-content:center; background:rgba(255,255,255,0.06); color:#FFF; border-color:rgba(255,255,255,0.12);"><span class="material-symbols-outlined">admin_panel_settings</span> Switch to Admin</button>
@@ -433,9 +424,7 @@
                 <option value="Match">Match</option>
                 <option value="Other">Other</option>
               </select>
-              <div id="nonSwissNotice" style="display:none; margin-top:6px; font-size:12px; color:#92400E; background:#FFFBEB; border:1px solid #FCD34D; padding:10px 12px; border-radius:var(--radius-xs);">
-                ⚠️ Clause 1.1.1 &amp; 3.3: Round Robin, Scheveningen, Schiller, and Skalitza tournaments require additional MCF review. Please contact MCF for applicable fees.
-              </div>
+              <div id="nonSwissNotice" style="display:none; margin-top:6px; font-size:12px; color:#92400E; background:#FFFBEB; border:1px solid #FCD34D; padding:10px 12px; border-radius:var(--radius-xs);">⚠️ Clause 1.1.1 &amp; 3.3: Round Robin, Scheveningen, Schiller, and Skalitza tournaments require additional MCF review. Please contact MCF for applicable fees.</div>
             </div>
             <div class="field full"><label>Total Prize Fund (RM) *</label><input type="text" id="prizeFund" placeholder="e.g. RM 5,000" required></div>
             <div class="field full">
@@ -520,7 +509,7 @@
           <button type="button" class="btn btn-ghost" id="backBtn"><span class="material-symbols-outlined">arrow_back</span> Back</button>
           <div style="display:flex; gap:12px; margin-left:auto;">
             <button type="button" class="btn btn-primary" id="nextBtn">Continue <span class="material-symbols-outlined">arrow_forward</span></button>
-            <button type="button" class="btn btn-primary" id="submitAppBtn" style="display:none; background:linear-gradient(180deg, #10B981, #059669); box-shadow:0 4px 12px rgba(16,185,129,0.25);"><span class="material-symbols-outlined">send</span> Submit Application</button>
+            <button type="button" class="btn btn-primary" id="submitAppBtn" style="display:none; background:linear-gradient(180deg,#10B981,#059669); box-shadow:0 4px 12px rgba(16,185,129,0.25);"><span class="material-symbols-outlined">send</span> Submit Application</button>
           </div>
         </div>
       </form>
@@ -539,7 +528,7 @@
       <button class="nav-item" data-filter="pending_state"><div class="nav-icon-text"><span class="material-symbols-outlined">hourglass_empty</span> Pending State</div> <span class="badge" id="cntPendingState">0</span></button>
       <button class="nav-item" data-filter="pending_admin"><div class="nav-icon-text"><span class="material-symbols-outlined">hourglass_top</span> Pending MCF</div> <span class="badge" id="cntPendingAdmin">0</span></button>
       <button class="nav-item" data-filter="approved"><div class="nav-icon-text"><span class="material-symbols-outlined">verified</span> Approved</div> <span class="badge" id="cntApproved">0</span></button>
-      <button class="nav-item" data-filter="revision"><div class="nav-icon-text"><span class="material-symbols-outlined">assignment_return</span> Revision Req.</div> <span class="badge" id="cntRevision">0</span></button>
+      <button class="nav-item" data-filter="rejected"><div class="nav-icon-text"><span class="material-symbols-outlined">cancel</span> Rejected</div> <span class="badge" id="cntRejected">0</span></button>
     </nav>
     <div id="systemAdminMenu" style="display:none;">
       <p class="nav-label">System Admin</p>
@@ -670,38 +659,28 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-const CORE_ADMIN_EMAIL = "mrsyaifulzamani@yahoo.com";
+const CORE_ADMIN_EMAIL = "mrsyaifulzamani02@gmail.com";
 
 let isMaintenanceMode = false;
 let maintenanceMessage = "We are currently updating the MCF FIDE Rating Portal. Please check back shortly.";
 let allowAdminLoginScreen = false;
 
-let applications = [];
-let usersList = [];
-let activityLogs = [];
-let currentFilterAdmin = "all";
-let currentFilterOrg = "all";
-let searchQ = "";
-let selectedStateFilter = "all";
-let searchUsersQ = "";
-let selectedUserRoleFilter = "all";
-let selectedUserStateFilter = "all";
-let searchLogsQ = "";
-let selectedLogFilter = "all";
+let applications = [], usersList = [], activityLogs = [];
+let currentFilterAdmin = "all", currentFilterOrg = "all";
+let searchQ = "", selectedStateFilter = "all";
+let searchUsersQ = "", selectedUserRoleFilter = "all", selectedUserStateFilter = "all";
+let searchLogsQ = "", selectedLogFilter = "all";
 let selectedId = null;
 
-let currentUserProfile = { uid: "", email: "", role: "", name: "", phone: "", state: "", mcfId: "" };
+let currentUserProfile = { uid:"", email:"", role:"", name:"", phone:"", state:"", mcfId:"" };
 let currentStepIndex = 0;
 const steps = ["1","2","3","4","5","6","7","8","review"];
 
-// ================= ACTIVITY LOGGING (CORE ADMIN) =================
+// ================= ACTIVITY LOGGING =================
 async function logActivity(category, action, target = "-", details = "") {
     try {
         await db.collection("activity_logs").add({
-            category,
-            action,
-            target: String(target || "-"),
-            details: String(details || ""),
+            category, action, target: String(target || "-"), details: String(details || ""),
             userName: currentUserProfile.name || "Unknown",
             userEmail: currentUserProfile.email || auth.currentUser?.email || "Unknown",
             userRole: currentUserProfile.role || "organizer",
@@ -715,198 +694,120 @@ function formatLogTime(log) {
     try {
         const d = log.createdAt && log.createdAt.toDate ? log.createdAt.toDate() : new Date(log.clientTime);
         if (isNaN(d.getTime())) return "—";
-        return d.toLocaleString('en-GB', {
-            timeZone: 'Asia/Kuala_Lumpur',
-            day: '2-digit', month: 'short', year: 'numeric',
-            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-        });
+        return d.toLocaleString('en-GB', { timeZone:'Asia/Kuala_Lumpur', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true });
     } catch (e) { return "—"; }
 }
 
 function listenForLogs() {
-    db.collection("activity_logs")
-      .orderBy("createdAt", "desc")
-      .limit(200)
-      .onSnapshot((snapshot) => {
-          activityLogs = [];
-          snapshot.forEach(doc => activityLogs.push({ id: doc.id, ...doc.data() }));
-          renderLogsTable();
-      }, (err) => console.log("Logs listener error:", err));
+    db.collection("activity_logs").orderBy("createdAt", "desc").limit(200).onSnapshot((snapshot) => {
+        activityLogs = [];
+        snapshot.forEach(doc => activityLogs.push({ id: doc.id, ...doc.data() }));
+        renderLogsTable();
+    }, (err) => console.log("Logs listener error:", err));
 }
 
 function renderLogsTable() {
     const tbody = document.getElementById('tableBodyLogs');
     if (!tbody) return;
     tbody.innerHTML = '';
-
     let filtered = activityLogs;
     if (selectedLogFilter !== 'all') filtered = filtered.filter(l => l.category === selectedLogFilter);
     if (searchLogsQ.trim() !== '') {
         const q = searchLogsQ.toLowerCase();
-        filtered = filtered.filter(l =>
-            (l.userName || '').toLowerCase().includes(q) ||
-            (l.userEmail || '').toLowerCase().includes(q) ||
-            (l.action || '').toLowerCase().includes(q) ||
-            (l.target || '').toLowerCase().includes(q) ||
-            (l.details || '').toLowerCase().includes(q)
-        );
+        filtered = filtered.filter(l => (l.userName||'').toLowerCase().includes(q) || (l.userEmail||'').toLowerCase().includes(q) || (l.action||'').toLowerCase().includes(q) || (l.target||'').toLowerCase().includes(q) || (l.details||'').toLowerCase().includes(q));
     }
-
-    if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No activity logs found.</td></tr>`;
-        return;
-    }
-
+    if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No activity logs found.</td></tr>`; return; }
     filtered.forEach(log => {
-        const tr = document.createElement('tr');
-        tr.style.cursor = 'default';
+        const tr = document.createElement('tr'); tr.style.cursor = 'default';
         let badgeStyle = 'background:#F1F5F9; color:#475569; border:1px solid #E2E8F0;';
         if (log.category === 'AUTH') badgeStyle = 'background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;';
         if (log.category === 'DOSSIER') badgeStyle = 'background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0;';
         if (log.category === 'REPORT') badgeStyle = 'background:#FFFBEB; color:#92400E; border:1px solid #FCD34D;';
         if (log.category === 'ADMIN') badgeStyle = 'background:#FEF2F2; color:#991B1B; border:1px solid #FECACA;';
-
-        tr.innerHTML = `
-            <td style="white-space:nowrap; font-size:12px; color:var(--text-muted);">${formatLogTime(log)}</td>
-            <td><b style="font-size:13px;">${log.userName || 'N/A'}</b><br><span style="font-size:11px; color:var(--text-muted);">${log.userEmail} &bull; <span style="text-transform:uppercase;">${log.userRole || ''}</span></span></td>
-            <td><span class="status-pill" style="${badgeStyle} font-size:10px;">${log.action}</span></td>
-            <td style="font-family:monospace; font-size:12px; font-weight:600;">${log.target || '-'}</td>
-            <td style="font-size:12px; color:var(--text-secondary);">${log.details || '-'}</td>
-        `;
+        tr.innerHTML = `<td style="white-space:nowrap; font-size:12px; color:var(--text-muted);">${formatLogTime(log)}</td><td><b style="font-size:13px;">${log.userName || 'N/A'}</b><br><span style="font-size:11px; color:var(--text-muted);">${log.userEmail} &bull; <span style="text-transform:uppercase;">${log.userRole || ''}</span></span></td><td><span class="status-pill" style="${badgeStyle} font-size:10px;">${log.action}</span></td><td style="font-family:monospace; font-size:12px; font-weight:600;">${log.target || '-'}</td><td style="font-size:12px; color:var(--text-secondary);">${log.details || '-'}</td>`;
         tbody.appendChild(tr);
     });
 }
 
 // ================= MAINTENANCE MODE =================
 db.collection('settings').doc('portal').onSnapshot((doc) => {
-    if (doc.exists) {
-        const data = doc.data();
-        isMaintenanceMode = !!data.maintenanceMode;
-        if (data.maintenanceMessage) maintenanceMessage = data.maintenanceMessage;
-    } else {
-        isMaintenanceMode = false;
-    }
+    if (doc.exists) { const data = doc.data(); isMaintenanceMode = !!data.maintenanceMode; if (data.maintenanceMessage) maintenanceMessage = data.maintenanceMessage; }
+    else isMaintenanceMode = false;
     applyMaintenanceMode();
 }, (err) => console.log("Maintenance listener error:", err));
 
 function applyMaintenanceMode() {
-    const overlay = document.getElementById('maintenanceOverlay');
-    const msgEl = document.getElementById('maintenanceMsgText');
-    const banner = document.getElementById('adminMaintBanner');
-    const badge = document.getElementById('maintStatusBadge');
+    const overlay = document.getElementById('maintenanceOverlay'), msgEl = document.getElementById('maintenanceMsgText');
+    const banner = document.getElementById('adminMaintBanner'), badge = document.getElementById('maintStatusBadge');
     const isCoreAdmin = currentUserProfile && currentUserProfile.role === 'core_admin';
-
     if (msgEl) msgEl.textContent = maintenanceMessage;
-    if (badge) {
-        badge.textContent = isMaintenanceMode ? 'ON' : 'OFF';
-        badge.style.background = isMaintenanceMode ? '#F59E0B' : 'rgba(255,255,255,0.08)';
-        badge.style.color = isMaintenanceMode ? '#0B1120' : 'var(--text-sidebar-muted)';
-    }
-
+    if (badge) { badge.textContent = isMaintenanceMode ? 'ON' : 'OFF'; badge.style.background = isMaintenanceMode ? '#F59E0B' : 'rgba(255,255,255,0.08)'; badge.style.color = isMaintenanceMode ? '#0B1120' : 'var(--text-sidebar-muted)'; }
     if (isMaintenanceMode) {
-        if (isCoreAdmin) {
-            if (overlay) overlay.style.display = 'none';
-            if (banner) banner.style.display = 'flex';
-        } else if (allowAdminLoginScreen && !auth.currentUser) {
-            if (overlay) overlay.style.display = 'none';
-            if (banner) banner.style.display = 'none';
-        } else {
-            if (overlay) overlay.style.display = 'flex';
-            if (banner) banner.style.display = 'none';
-        }
-    } else {
-        allowAdminLoginScreen = false;
-        if (overlay) overlay.style.display = 'none';
-        if (banner) banner.style.display = 'none';
-    }
+        if (isCoreAdmin) { if (overlay) overlay.style.display = 'none'; if (banner) banner.style.display = 'flex'; }
+        else if (allowAdminLoginScreen && !auth.currentUser) { if (overlay) overlay.style.display = 'none'; if (banner) banner.style.display = 'none'; }
+        else { if (overlay) overlay.style.display = 'flex'; if (banner) banner.style.display = 'none'; }
+    } else { allowAdminLoginScreen = false; if (overlay) overlay.style.display = 'none'; if (banner) banner.style.display = 'none'; }
 }
 
-window.bypassForAdminLogin = function() {
-    allowAdminLoginScreen = true;
-    showView('login');
-    applyMaintenanceMode();
-};
+window.bypassForAdminLogin = function() { allowAdminLoginScreen = true; showView('login'); applyMaintenanceMode(); };
 
 window.toggleMaintenanceMode = async function() {
-    if (currentUserProfile.role !== 'core_admin') {
-        showToast("Only Core Admin can toggle Maintenance Mode.");
-        return;
-    }
+    if (currentUserProfile.role !== 'core_admin') { showToast("Only Core Admin can toggle Maintenance Mode."); return; }
     if (!isMaintenanceMode) {
         const msg = prompt("Enter a maintenance message for users (or leave default):", maintenanceMessage);
         if (msg === null) return;
-        await db.collection('settings').doc('portal').set({
-            maintenanceMode: true,
-            maintenanceMessage: msg.trim() || maintenanceMessage,
-            updatedAt: new Date().toISOString()
-        }, { merge: true });
+        await db.collection('settings').doc('portal').set({ maintenanceMode:true, maintenanceMessage:msg.trim() || maintenanceMessage, updatedAt:new Date().toISOString() }, { merge:true });
         logActivity('ADMIN', 'MAINTENANCE_ON', 'Portal', msg.trim() || maintenanceMessage);
         showToast("⚠️ Maintenance Mode turned ON.");
     } else {
         if (!confirm("Turn OFF Maintenance Mode and reopen the portal to all users?")) return;
-        await db.collection('settings').doc('portal').set({
-            maintenanceMode: false,
-            updatedAt: new Date().toISOString()
-        }, { merge: true });
+        await db.collection('settings').doc('portal').set({ maintenanceMode:false, updatedAt:new Date().toISOString() }, { merge:true });
         logActivity('ADMIN', 'MAINTENANCE_OFF', 'Portal', 'Reopened portal to all users');
         showToast("✓ Maintenance Mode turned OFF. Portal is live!");
     }
 };
 
 window.showToast = function(msg) {
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-    if (toast && toastMsg) {
-        toastMsg.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => { toast.classList.remove('show'); }, 3000);
-    } else { alert(msg); }
+    const toast = document.getElementById('toast'), toastMsg = document.getElementById('toastMsg');
+    if (toast && toastMsg) { toastMsg.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000); }
+    else alert(msg);
 };
 
 function readFileAsDataURL(inputId) {
     return new Promise((resolve) => {
         const input = document.getElementById(inputId);
-        if (!input || !input.files || !input.files[0]) { resolve({ data: "", name: "" }); return; }
-        const file = input.files[0];
-        const reader = new FileReader();
+        if (!input || !input.files || !input.files[0]) { resolve({ data:"", name:"" }); return; }
+        const file = input.files[0], reader = new FileReader();
         reader.onloadend = () => resolve({ data: reader.result || "", name: file.name || "" });
-        reader.onerror = () => resolve({ data: "", name: "" });
+        reader.onerror = () => resolve({ data:"", name:"" });
         reader.readAsDataURL(file);
     });
 }
 
 function formatLocalDate(dateStr) {
     if (!dateStr) return '—';
-    try {
-        const d = new Date(dateStr);
-        if (isNaN(d.getTime())) return dateStr;
-        return d.toLocaleDateString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: 'short', year: 'numeric' });
-    } catch(e) { return dateStr; }
+    try { const d = new Date(dateStr); if (isNaN(d.getTime())) return dateStr; return d.toLocaleDateString('en-GB', { timeZone:'Asia/Kuala_Lumpur', day:'2-digit', month:'short', year:'numeric' }); }
+    catch(e) { return dateStr; }
 }
 
 window.closeDrawer = function() { document.getElementById('drawerBack').classList.remove('open'); };
 
 function toggleSidebar(btn) {
-    const activeView = document.querySelector('.view.active');
-    const rail = activeView ? activeView.querySelector('.rail') : null;
+    const activeView = document.querySelector('.view.active'), rail = activeView ? activeView.querySelector('.rail') : null;
     if (rail) {
         rail.classList.toggle('mobile-open');
-        btn.innerHTML = rail.classList.contains('mobile-open')
-            ? '<span class="material-symbols-outlined">close</span> Close'
-            : '<span class="material-symbols-outlined">menu</span> Menu';
+        btn.innerHTML = rail.classList.contains('mobile-open') ? '<span class="material-symbols-outlined">close</span> Close' : '<span class="material-symbols-outlined">menu</span> Menu';
     }
 }
 
 function toggleNormFields() {
-    const chk = document.getElementById('chkTitleNorms');
-    const wrap = document.getElementById('normAvailableWrap');
-    if (chk && wrap) { wrap.style.display = chk.checked ? 'block' : 'none'; }
+    const chk = document.getElementById('chkTitleNorms'), wrap = document.getElementById('normAvailableWrap');
+    if (chk && wrap) wrap.style.display = chk.checked ? 'block' : 'none';
 }
 
 function toggleAffiliateLetter() {
     const orgCat = document.getElementById('orgCategory')?.value || '';
-    const field = document.getElementById('affiliateLetterField');
-    const fileInput = document.getElementById('affiliateLetterUpload');
+    const field = document.getElementById('affiliateLetterField'), fileInput = document.getElementById('affiliateLetterUpload');
     const isStateAffiliate = orgCat.includes('State Affiliate');
     if (field) field.style.display = isStateAffiliate ? 'block' : 'none';
     if (fileInput) fileInput.required = isStateAffiliate;
@@ -922,12 +823,12 @@ auth.onAuthStateChanged(user => {
     if (user) {
         db.collection('users').doc(user.uid).get().then(doc => {
             if (doc.exists) {
-                currentUserProfile = { uid: user.uid, email: user.email, ...doc.data() };
+                currentUserProfile = { uid:user.uid, email:user.email, ...doc.data() };
                 if (user.email.toLowerCase() === CORE_ADMIN_EMAIL.toLowerCase() && currentUserProfile.role !== 'core_admin') {
-                    db.collection('users').doc(user.uid).update({ role: 'core_admin' });
+                    db.collection('users').doc(user.uid).update({ role:'core_admin' });
                     currentUserProfile.role = 'core_admin';
                 }
-                if (['admin', 'core_admin', 'state_admin'].includes(currentUserProfile.role)) {
+                if (['admin','core_admin','state_admin'].includes(currentUserProfile.role)) {
                     document.getElementById('btnGoAdminView').style.display = 'inline-flex';
                     document.getElementById('adminRoleEyebrow').innerText = currentUserProfile.role === 'state_admin' ? (currentUserProfile.state + ' Association') : 'MCF Administration';
                     if (currentUserProfile.role === 'state_admin') {
@@ -936,23 +837,17 @@ auth.onAuthStateChanged(user => {
                     }
                     if (currentUserProfile.role === 'core_admin') {
                         document.getElementById('systemAdminMenu').style.display = 'block';
-                        listenForUsers();
-                        listenForLogs();
+                        listenForUsers(); listenForLogs();
                     }
                     showView('admin');
                 } else {
                     document.getElementById('btnGoAdminView').style.display = 'none';
                     showView('organizer-dash');
                 }
-                fetchDossiers();
-                applyMaintenanceMode();
-            } else { auth.signOut(); }
+                fetchDossiers(); applyMaintenanceMode();
+            } else auth.signOut();
         });
-    } else {
-        showView('login');
-        currentUserProfile = {};
-        applyMaintenanceMode();
-    }
+    } else { showView('login'); currentUserProfile = {}; applyMaintenanceMode(); }
 });
 
 document.getElementById('goToRegister').addEventListener('click', () => showView('register'));
@@ -960,20 +855,17 @@ document.getElementById('goToLogin').addEventListener('click', () => showView('l
 
 document.getElementById('registerForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('regName').value.trim();
-    const mcfId = document.getElementById('regMcfId').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
-    const state = document.getElementById('regState').value;
-    const pass = document.getElementById('regPass').value;
-    const errBox = document.getElementById('regError');
+    const name = document.getElementById('regName').value.trim(), mcfId = document.getElementById('regMcfId').value.trim();
+    const email = document.getElementById('regEmail').value.trim(), state = document.getElementById('regState').value;
+    const pass = document.getElementById('regPass').value, errBox = document.getElementById('regError');
     errBox.style.display = 'none';
     if (!name || !mcfId || !email || !state || !pass) { errBox.textContent = "Please fill in all sections to register."; errBox.style.display = 'block'; return; }
     try {
         const mcfCheck = await db.collection('users').where('mcfId', '==', mcfId).get();
         if (!mcfCheck.empty) throw new Error("This MCF ID is already registered to another account.");
         const cred = await auth.createUserWithEmailAndPassword(email, pass);
-        await db.collection('users').doc(cred.user.uid).set({ name, mcfId, email: email.toLowerCase(), role: "organizer", phone: "", state });
-        currentUserProfile = { uid: cred.user.uid, name, mcfId, email: email.toLowerCase(), role: "organizer", state };
+        await db.collection('users').doc(cred.user.uid).set({ name, mcfId, email:email.toLowerCase(), role:"organizer", phone:"", state });
+        currentUserProfile = { uid:cred.user.uid, name, mcfId, email:email.toLowerCase(), role:"organizer", state };
         logActivity('AUTH', 'REGISTER', email.toLowerCase(), `Created organizer account (${state}, MCF ID: ${mcfId})`);
         showToast("Account created successfully!");
     } catch (error) { errBox.textContent = error.message; errBox.style.display = 'block'; }
@@ -981,10 +873,8 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
 
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    let loginInput = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPass').value;
-    const errorBox = document.getElementById('loginError');
-    errorBox.style.display = 'none';
+    let loginInput = document.getElementById('loginEmail').value.trim(), password = document.getElementById('loginPass').value;
+    const errorBox = document.getElementById('loginError'); errorBox.style.display = 'none';
     if (!loginInput || !password) { errorBox.textContent = "Please enter your credentials."; errorBox.style.display = 'block'; return; }
     try {
         let targetEmail = loginInput;
@@ -995,7 +885,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
         }
         const cred = await auth.signInWithEmailAndPassword(targetEmail, password);
         const doc = await db.collection('users').doc(cred.user.uid).get();
-        if (doc.exists) currentUserProfile = { uid: cred.user.uid, email: cred.user.email, ...doc.data() };
+        if (doc.exists) currentUserProfile = { uid:cred.user.uid, email:cred.user.email, ...doc.data() };
         logActivity('AUTH', 'LOGIN', targetEmail, 'Signed into portal');
         showToast("Welcome back!");
     } catch (error) { errorBox.textContent = error.message; errorBox.style.display = 'block'; }
@@ -1003,12 +893,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
 
 document.getElementById('profileForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = document.getElementById('btnSaveProfile');
-    const errBox = document.getElementById('profError');
-    errBox.style.display = 'none';
-    const name = document.getElementById('profName').value.trim();
-    const phone = document.getElementById('profPhone').value.trim();
-    const state = document.getElementById('profState').value;
+    const btn = document.getElementById('btnSaveProfile'), errBox = document.getElementById('profError'); errBox.style.display = 'none';
+    const name = document.getElementById('profName').value.trim(), phone = document.getElementById('profPhone').value.trim(), state = document.getElementById('profState').value;
     if (!name || !state) { errBox.textContent = "Full Name and State are required."; errBox.style.display = 'block'; return; }
     btn.disabled = true;
     try {
@@ -1020,18 +906,14 @@ document.getElementById('profileForm')?.addEventListener('submit', async (e) => 
     finally { btn.disabled = false; }
 });
 
-document.querySelectorAll('.btnLogOut').forEach(btn => btn.addEventListener('click', async () => {
-    await logActivity('AUTH', 'LOGOUT', currentUserProfile.email || '-', 'Signed out');
-    auth.signOut();
-}));
+document.querySelectorAll('.btnLogOut').forEach(btn => btn.addEventListener('click', async () => { await logActivity('AUTH', 'LOGOUT', currentUserProfile.email || '-', 'Signed out'); auth.signOut(); }));
 document.getElementById('btnGoOrgView')?.addEventListener('click', () => showView('organizer-dash'));
 document.getElementById('btnGoAdminView')?.addEventListener('click', () => showView('admin'));
 
 document.getElementById('btnNewAppDash')?.addEventListener('click', () => {
     currentStepIndex = 0;
     if (currentUserProfile.state && document.getElementById('orgState')) document.getElementById('orgState').value = currentUserProfile.state;
-    toggleAffiliateLetter();
-    updateWizardView(); updateDossier(); showView('organizer-wizard');
+    toggleAffiliateLetter(); updateWizardView(); updateDossier(); showView('organizer-wizard');
 });
 document.getElementById('btnCancelWizard')?.addEventListener('click', () => showView('organizer-dash'));
 
@@ -1044,8 +926,7 @@ function updateWizardView() {
     if (rank) {
         rank.innerHTML = "";
         for (let i = 0; i < 8; i++) {
-            const b = document.createElement('button');
-            b.type = "button";
+            const b = document.createElement('button'); b.type = "button";
             b.className = "sq" + (i < currentStepIndex ? " done" : "") + (i === currentStepIndex ? " current" : "");
             b.title = `Step ${i + 1}`;
             b.addEventListener('click', () => { if (i <= currentStepIndex) { currentStepIndex = i; updateWizardView(); updateDossier(); } });
@@ -1070,45 +951,31 @@ document.getElementById('nextBtn')?.addEventListener('click', () => {
     let isValid = true;
     requiredInputs.forEach(input => {
         const empty = input.type === 'checkbox' ? !input.checked : !input.value.trim();
-        if (empty) { isValid = false; input.style.borderColor = 'var(--danger)'; } else { input.style.borderColor = 'var(--border)'; }
+        if (empty) { isValid = false; input.style.borderColor = 'var(--danger)'; } else input.style.borderColor = 'var(--border)';
     });
     if (!isValid) { showToast("Please fill in all required fields before continuing."); return; }
     if (currentStepIndex < steps.length - 1) { currentStepIndex++; updateWizardView(); updateDossier(); }
 });
 
-document.getElementById('backBtn')?.addEventListener('click', () => {
-    if (currentStepIndex > 0) { currentStepIndex--; updateWizardView(); updateDossier(); }
-});
+document.getElementById('backBtn')?.addEventListener('click', () => { if (currentStepIndex > 0) { currentStepIndex--; updateWizardView(); updateDossier(); } });
 
 function validateDates() {
-    const startInput = document.getElementById('dateStart');
-    const endInput = document.getElementById('dateEnd');
-    const warnBox = document.getElementById('deadlineWarning');
-    if (startInput && endInput && startInput.value && endInput.value && endInput.value < startInput.value) {
-        alert("End date cannot be earlier than the start date.");
-        endInput.value = startInput.value;
-    }
+    const startInput = document.getElementById('dateStart'), endInput = document.getElementById('dateEnd'), warnBox = document.getElementById('deadlineWarning');
+    if (startInput && endInput && startInput.value && endInput.value && endInput.value < startInput.value) { alert("End date cannot be earlier than the start date."); endInput.value = startInput.value; }
     if (!startInput || !startInput.value || !warnBox) return;
-
-    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const today = new Date(); today.setHours(0,0,0,0);
     const startDate = new Date(startInput.value + "T00:00:00");
     const diffDays = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
     const ratingCat = document.getElementById('ratingCategory')?.value || "Standard";
     const isRapidBlitz = ratingCat === "Rapid" || ratingCat === "Blitz";
-    const isTitleNorm = document.getElementById('chkTitleNorms')?.checked;
-    const isHighRated = document.getElementById('chkHighRated')?.checked;
-
-    let minDays = isRapidBlitz ? 7 : 14;
-    let ruleLabel = isRapidBlitz ? "Rapid/Blitz (Clause 3.6)" : "Standard (Clause 3.5)";
+    const isTitleNorm = document.getElementById('chkTitleNorms')?.checked, isHighRated = document.getElementById('chkHighRated')?.checked;
+    let minDays = isRapidBlitz ? 7 : 14, ruleLabel = isRapidBlitz ? "Rapid/Blitz (Clause 3.6)" : "Standard (Clause 3.5)";
     if (isTitleNorm && minDays < 30) { minDays = 30; ruleLabel = "Title-Norm Tournament (Clause 3.5.1)"; }
     if (isHighRated && minDays < 45) { minDays = 45; ruleLabel = "Player >2700 / Female >2500 (Clause 3.5.2)"; }
-
     if (diffDays < minDays) {
         warnBox.style.display = 'block';
         warnBox.innerHTML = `⚠️ <b>Deadline Notice (${ruleLabel}):</b> Applications must be submitted at least <b>${minDays} days</b> before the start date. Your selected start date is only <b>${diffDays} day(s)</b> away.`;
-    } else {
-        warnBox.style.display = 'none';
-    }
+    } else warnBox.style.display = 'none';
 }
 
 const venueInput = document.getElementById('venue'), venuePanel = document.getElementById('venuePanel');
@@ -1119,12 +986,9 @@ if (venueInput && venuePanel) {
 function selectVenue(cityName) { if (venueInput) venueInput.value = cityName; if (venuePanel) venuePanel.classList.remove('open'); updateDossier(); }
 
 function generateReviewSummary() {
-    const reviewOut = document.getElementById('reviewOut');
-    if (!reviewOut) return;
-    const feeObj = computeFee();
-    const feeText = feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total);
-    const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard';
-    const tcVal = document.getElementById('tcInput')?.value.trim() || '-';
+    const reviewOut = document.getElementById('reviewOut'); if (!reviewOut) return;
+    const feeObj = computeFee(), feeText = feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total);
+    const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcVal = document.getElementById('tcInput')?.value.trim() || '-';
     reviewOut.innerHTML = `<div style="background:var(--surface-hover); padding:22px 24px; border-radius:var(--radius); font-size:13px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Event Name</span><b>${document.getElementById('eventName')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Venue</span><b>${document.getElementById('venue')?.value || '-'}</b></div>
@@ -1138,27 +1002,17 @@ function generateReviewSummary() {
 
 function updateDossier() {
     const st = document.getElementById('dateStart')?.value || '', en = document.getElementById('dateEnd')?.value || '';
-    const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard';
-    const tcRaw = document.getElementById('tcInput')?.value.trim() || '';
-
+    const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcRaw = document.getElementById('tcInput')?.value.trim() || '';
     if (document.getElementById('dEventName')) document.getElementById('dEventName').textContent = document.getElementById('eventName')?.value || 'Untitled event';
     if (document.getElementById('dVenue')) document.getElementById('dVenue').textContent = document.getElementById('venue')?.value || '—';
     if (document.getElementById('dDates')) document.getElementById('dDates').textContent = (st && en) ? `${formatLocalDate(st)} - ${formatLocalDate(en)}` : '—';
     if (document.getElementById('dSystem')) document.getElementById('dSystem').textContent = document.getElementById('system')?.value || '—';
     if (document.getElementById('dTC')) document.getElementById('dTC').textContent = tcRaw ? `[${ratingCat}] ${tcRaw}` : ratingCat;
     if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = document.getElementById('chiefArbiter')?.value || '—';
-
     const feeObj = computeFee();
-    if (document.getElementById('feeRateLabel')) {
-        document.getElementById('feeRateLabel').textContent = feeObj.isCustom
-            ? `${feeObj.category} — Custom`
-            : `${feeObj.category} — RM${feeObj.perPlayer}/pax`;
-    }
+    if (document.getElementById('feeRateLabel')) document.getElementById('feeRateLabel').textContent = feeObj.isCustom ? `${feeObj.category} — Custom` : `${feeObj.category} — RM${feeObj.perPlayer}/pax`;
     if (feeObj.isCustom) {
-        if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'Contact MCF';
-        if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'Contact MCF';
-        if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'Contact MCF';
-        if (document.getElementById('feeTotal')) document.getElementById('feeTotal').textContent = 'Contact MCF';
+        ['dFee','feeBase','feePerPlayer','feeTotal'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).textContent = 'Contact MCF'; });
     } else {
         if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM ' + feeObj.total;
         if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'RM ' + feeObj.base;
@@ -1168,97 +1022,58 @@ function updateDossier() {
 }
 
 function computeFee() {
-    const sys = document.getElementById('system')?.value || "";
-    const notice = document.getElementById('nonSwissNotice');
-    const isNonSwissReview = ["Round Robin", "Double RR", "Scheveningen", "Schiller", "Skalitza"].includes(sys);
-    if (notice) notice.style.display = isNonSwissReview ? 'block' : 'none';
-
+    const sys = document.getElementById('system')?.value || "", notice = document.getElementById('nonSwissNotice');
+    if (notice) notice.style.display = ["Round Robin","Double RR","Scheveningen","Schiller","Skalitza"].includes(sys) ? 'block' : 'none';
     const ratingCat = document.getElementById('ratingCategory')?.value || "Standard";
     const perPlayer = (ratingCat === "Rapid" || ratingCat === "Blitz") ? 3 : 10;
-
-    if (sys && sys !== "Swiss") return { base: 0, perPlayer: 0, total: 0, category: ratingCat, isCustom: true };
-
+    if (sys && sys !== "Swiss") return { base:0, perPlayer:0, total:0, category:ratingCat, isCustom:true };
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
-
-    // ONLY State Admin and MCF Admin (admin / core_admin) get RM200.
-    // Organizer accounts always pay RM300 regardless of category selection.
-    const isAdminRole = ['state_admin', 'admin', 'core_admin'].includes(currentUserProfile.role);
-    const base = isAdminRole ? 200 : 300;
-
-    return { base, perPlayer, total: base + (perPlayer * pax), category: ratingCat, isCustom: false };
+    const base = ['state_admin','admin','core_admin'].includes(currentUserProfile.role) ? 200 : 300;
+    return { base, perPlayer, total: base + (perPlayer * pax), category:ratingCat, isCustom:false };
 }
 
 document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
     showToast("Uploading files & submitting dossier...");
-    const btn = document.getElementById('submitAppBtn');
-    btn.disabled = true; btn.innerHTML = `<span class="material-symbols-outlined">hourglass_top</span> Submitting...`;
+    const btn = document.getElementById('submitAppBtn'); btn.disabled = true; btn.innerHTML = `<span class="material-symbols-outlined">hourglass_top</span> Submitting...`;
     try {
-        const [receiptFile, posterFile, affiliateFile] = await Promise.all([
-            readFileAsDataURL('receiptUpload'), readFileAsDataURL('posterUpload'), readFileAsDataURL('affiliateLetterUpload')
-        ]);
+        const [receiptFile, posterFile, affiliateFile] = await Promise.all([readFileAsDataURL('receiptUpload'), readFileAsDataURL('posterUpload'), readFileAsDataURL('affiliateLetterUpload')]);
         const directTitles = [];
         if (document.getElementById('chkWorldEvent')?.checked) directTitles.push('World event');
         if (document.getElementById('chkAsianEvent')?.checked) directTitles.push('Asian event');
         if (document.getElementById('chkFideAffiliateEvent')?.checked) directTitles.push('FIDE affiliate event');
         const titleNormsChecked = document.getElementById('chkTitleNorms')?.checked;
-        const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard';
-        const tcRaw = document.getElementById('tcInput')?.value.trim() || '';
-
+        const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcRaw = document.getElementById('tcInput')?.value.trim() || '';
         const payload = {
-            action: 'submitDossier',
-            eventName: document.getElementById('eventName')?.value.trim() || '',
-            venue: document.getElementById('venue')?.value.trim() || '',
-            state: document.getElementById('orgState')?.value || currentUserProfile.state || 'Selangor',
-            orgCategory: document.getElementById('orgCategory')?.value || 'Independent Organizer',
-            fideLaws: document.getElementById('chkFideLaws')?.checked ? 'Yes' : 'No',
-            natChampionship: document.getElementById('chkNatChampionship')?.checked ? 'Yes' : 'No',
-            titleNorms: titleNormsChecked ? 'Yes' : 'No',
-            normAvailable: titleNormsChecked ? (document.getElementById('normAvailable')?.value || '') : '',
-            highRatedPlayers: document.getElementById('chkHighRated')?.checked ? 'Yes' : 'No',
-            directTitle: directTitles.length ? directTitles.join(', ') : 'None',
-            tourneyType: document.getElementById('tourneyType')?.value || 'Over the Board',
-            pax: Number(document.getElementById('pax')?.value || 0),
-            startDate: document.getElementById('dateStart')?.value || '',
-            endDate: document.getElementById('dateEnd')?.value || '',
-            system: document.getElementById('system')?.value || '',
-            prizeFund: document.getElementById('prizeFund')?.value.trim() || '',
-            rounds: document.getElementById('rounds')?.value || '7',
-            multiRoundDays: document.getElementById('multiRoundDays')?.value || '1',
-            timeControl: `[${ratingCat}] ${tcRaw}`.trim(),
-            software: document.getElementById('software')?.value || 'ChessManager',
-            tb1: document.getElementById('tb1')?.value.trim() || 'Direct encounter',
-            tb2: document.getElementById('tb2')?.value.trim() || '',
-            tb3: document.getElementById('tb3')?.value.trim() || '',
-            chiefArbiter: document.getElementById('chiefArbiter')?.value.trim() || '',
-            chiefArbiterFide: document.getElementById('chiefArbiterFide')?.value.trim() || '',
-            deputyArbiter: document.getElementById('deputyChiefArbiter')?.value.trim() || '',
-            deputyArbiterFide: document.getElementById('deputyChiefArbiterFide')?.value.trim() || '',
-            pairingArbiter: document.getElementById('pairingArbiter')?.value.trim() || '',
-            pairingArbiterFide: document.getElementById('pairingArbiterFide')?.value.trim() || '',
-            chiefOrg: document.getElementById('chiefOrg')?.value.trim() || currentUserProfile.name || '',
-            chiefOrgFide: document.getElementById('chiefOrgFide')?.value.trim() || currentUserProfile.mcfId || '',
-            maxRating: document.getElementById('maxRatingCond')?.value.trim() || 'No limit',
-            ageLimit: document.getElementById('ageLimit')?.value.trim() || 'None',
-            totalFee: computeFee().total,
-            paymentRef: document.getElementById('paymentRef')?.value.trim() || '',
-            contactEmail: currentUserProfile.email || '',
-            organizerEmail: currentUserProfile.email || '',
-            fileData: receiptFile.data, fileName: receiptFile.name,
-            posterData: posterFile.data, posterFileName: posterFile.name,
-            affiliateLetterData: affiliateFile.data, affiliateLetterName: affiliateFile.name,
-            obj1: document.getElementById('obj1')?.value.trim() || '',
-            signName: document.getElementById('signName')?.value.trim() || '',
-            signDate: document.getElementById('signDate')?.value || ''
+            action:'submitDossier', eventName:document.getElementById('eventName')?.value.trim() || '', venue:document.getElementById('venue')?.value.trim() || '',
+            state:document.getElementById('orgState')?.value || currentUserProfile.state || 'Selangor', orgCategory:document.getElementById('orgCategory')?.value || 'Independent Organizer',
+            fideLaws:document.getElementById('chkFideLaws')?.checked ? 'Yes' : 'No', natChampionship:document.getElementById('chkNatChampionship')?.checked ? 'Yes' : 'No',
+            titleNorms:titleNormsChecked ? 'Yes' : 'No', normAvailable:titleNormsChecked ? (document.getElementById('normAvailable')?.value || '') : '',
+            highRatedPlayers:document.getElementById('chkHighRated')?.checked ? 'Yes' : 'No', directTitle:directTitles.length ? directTitles.join(', ') : 'None',
+            tourneyType:document.getElementById('tourneyType')?.value || 'Over the Board', pax:Number(document.getElementById('pax')?.value || 0),
+            startDate:document.getElementById('dateStart')?.value || '', endDate:document.getElementById('dateEnd')?.value || '',
+            system:document.getElementById('system')?.value || '', prizeFund:document.getElementById('prizeFund')?.value.trim() || '',
+            rounds:document.getElementById('rounds')?.value || '7', multiRoundDays:document.getElementById('multiRoundDays')?.value || '1',
+            timeControl:`[${ratingCat}] ${tcRaw}`.trim(), software:document.getElementById('software')?.value || 'ChessManager',
+            tb1:document.getElementById('tb1')?.value.trim() || 'Direct encounter', tb2:document.getElementById('tb2')?.value.trim() || '', tb3:document.getElementById('tb3')?.value.trim() || '',
+            chiefArbiter:document.getElementById('chiefArbiter')?.value.trim() || '', chiefArbiterFide:document.getElementById('chiefArbiterFide')?.value.trim() || '',
+            deputyArbiter:document.getElementById('deputyChiefArbiter')?.value.trim() || '', deputyArbiterFide:document.getElementById('deputyChiefArbiterFide')?.value.trim() || '',
+            pairingArbiter:document.getElementById('pairingArbiter')?.value.trim() || '', pairingArbiterFide:document.getElementById('pairingArbiterFide')?.value.trim() || '',
+            chiefOrg:document.getElementById('chiefOrg')?.value.trim() || currentUserProfile.name || '', chiefOrgFide:document.getElementById('chiefOrgFide')?.value.trim() || currentUserProfile.mcfId || '',
+            maxRating:document.getElementById('maxRatingCond')?.value.trim() || 'No limit', ageLimit:document.getElementById('ageLimit')?.value.trim() || 'None',
+            totalFee:computeFee().total, paymentRef:document.getElementById('paymentRef')?.value.trim() || '',
+            contactEmail:currentUserProfile.email || '', organizerEmail:currentUserProfile.email || '',
+            fileData:receiptFile.data, fileName:receiptFile.name, posterData:posterFile.data, posterFileName:posterFile.name,
+            affiliateLetterData:affiliateFile.data, affiliateLetterName:affiliateFile.name,
+            obj1:document.getElementById('obj1')?.value.trim() || '', signName:document.getElementById('signName')?.value.trim() || '', signDate:document.getElementById('signDate')?.value || ''
         };
-        const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-        const result = await res.json();
+        const result = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) })).json();
         if (result && result.status === 'success') {
             logActivity('DOSSIER', 'SUBMIT_DOSSIER', result.id, `${payload.eventName} (${payload.state}, ${ratingCat}, ${payload.pax} pax)`);
             showToast("✓ Application successfully submitted!");
             document.getElementById('wizard')?.reset(); toggleNormFields(); toggleAffiliateLetter();
             if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
             showView('organizer-dash'); fetchDossiers();
-        } else { alert("Submission error: " + (result.message || 'Unknown error')); }
+        } else alert("Submission error: " + (result.message || 'Unknown error'));
     } catch (err) { alert("Connection Error: " + err.message); }
     finally { btn.disabled = false; btn.innerHTML = `<span class="material-symbols-outlined">send</span> Submit Application`; }
 });
@@ -1291,9 +1106,12 @@ function renderStatusBadges(app) {
     let html = `<div style="display:flex; flex-direction:column; gap:5px; align-items:flex-start;">`;
     html += `<span class="status-pill" style="${getBadgeStyle(app.status)}"><span class="material-symbols-outlined" style="font-size:14px;">${getStatusIcon(app.status)}</span> ${app.status}</span>`;
 
+    if (app.status === 'REJECTED' && app.rejectReason) {
+        html += `<div style="font-size:11px; color:#991B1B; background:#FEF2F2; border:1px solid #FECACA; padding:5px 8px; border-radius:6px; max-width:260px; line-height:1.4;"><b>Reason:</b> ${app.rejectReason}<br><span style="color:#B91C1C; font-weight:600;">Please resubmit a new application.</span></div>`;
+    }
+
     if (app.status === 'APPROVED') {
-        const tunStatus = app.tunStatus || 'PENDING';
-        const hasTun = app.tunUrl && String(app.tunUrl).startsWith('http');
+        const tunStatus = app.tunStatus || 'PENDING', hasTun = app.tunUrl && String(app.tunUrl).startsWith('http');
         if (tunStatus === 'RECEIVED') html += `<span class="status-pill" style="background:#ECFDF5; color:#065F46; border:1px solid #6EE7B7; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">task_alt</span> Report Verified</span>`;
         else if (tunStatus === 'REJECTED') html += `<span class="status-pill" style="background:#FEF2F2; color:#991B1B; border:1px solid #FCA5A5; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">error</span> Report Rejected</span>`;
         else if (hasTun) html += `<span class="status-pill" style="background:#EFF6FF; color:#1E40AF; border:1px solid #93C5FD; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">pending</span> Report Pending Review</span>`;
@@ -1318,8 +1136,7 @@ function renderStatusBadges(app) {
 window.fetchDossiers = async function() {
     if (!SCRIPT_URL) return;
     try {
-        const res = await fetch(`${SCRIPT_URL}?action=getDossiers`);
-        const data = await res.json();
+        const data = await (await fetch(`${SCRIPT_URL}?action=getDossiers`)).json();
         applications = (Array.isArray(data) ? data : []).reverse();
         updateAdminCounts(); renderAdminTable(); updateOrgCounts(); renderOrgTable();
     } catch (err) { console.log("Error loading data."); }
@@ -1334,26 +1151,23 @@ function updateAdminCounts() {
     document.getElementById('cntPendingState').innerText = viewableApps.filter(a => isPendingStateStatus(a.status)).length;
     document.getElementById('cntPendingAdmin').innerText = viewableApps.filter(a => isPendingMcfStatus(a.status)).length;
     document.getElementById('cntApproved').innerText = viewableApps.filter(a => a.status === 'APPROVED').length;
-    document.getElementById('cntRevision').innerText = viewableApps.filter(a => a.status === 'REVISION REQ.').length;
+    document.getElementById('cntRejected').innerText = viewableApps.filter(a => a.status === 'REJECTED').length;
     document.getElementById('statFees').innerText = 'RM ' + viewableApps.filter(a => a.status === 'APPROVED').reduce((s, a) => s + (Number(a.fee) || 0), 0).toLocaleString();
     document.getElementById('statAction').innerText = viewableApps.filter(a => String(a.status || '').includes('PENDING')).length + ' Events';
 }
 
 function renderAdminTable() {
-    const tbody = document.getElementById('tableBody');
-    if (!tbody) return; tbody.innerHTML = '';
+    const tbody = document.getElementById('tableBody'); if (!tbody) return; tbody.innerHTML = '';
     let filtered = applications;
     if (currentUserProfile.role === 'state_admin') filtered = filtered.filter(a => a.state === currentUserProfile.state);
     else if (selectedStateFilter !== 'all') filtered = filtered.filter(a => a.state === selectedStateFilter);
-
     if (currentFilterAdmin === 'pending_state') filtered = filtered.filter(a => isPendingStateStatus(a.status));
     else if (currentFilterAdmin === 'pending_admin') filtered = filtered.filter(a => isPendingMcfStatus(a.status));
     else if (currentFilterAdmin === 'approved') filtered = filtered.filter(a => a.status === 'APPROVED');
-    else if (currentFilterAdmin === 'revision') filtered = filtered.filter(a => a.status === 'REVISION REQ.');
-
+    else if (currentFilterAdmin === 'rejected') filtered = filtered.filter(a => a.status === 'REJECTED');
     if (searchQ.trim() !== '') {
         const q = searchQ.toLowerCase();
-        filtered = filtered.filter(a => (a.eventName || '').toLowerCase().includes(q) || (a.organizerEmail || '').toLowerCase().includes(q) || (a.id || '').toLowerCase().includes(q));
+        filtered = filtered.filter(a => (a.eventName||'').toLowerCase().includes(q) || (a.organizerEmail||'').toLowerCase().includes(q) || (a.id||'').toLowerCase().includes(q));
     }
     if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No applications match the current filter.</td></tr>`; return; }
     filtered.forEach(app => {
@@ -1373,19 +1187,16 @@ function updateOrgCounts() {
     document.getElementById('cntOrgPendingState').innerText = myApps.filter(a => isPendingStateStatus(a.status)).length;
     document.getElementById('cntOrgPendingAdmin').innerText = myApps.filter(a => isPendingMcfStatus(a.status)).length;
     document.getElementById('cntOrgApproved').innerText = myApps.filter(a => a.status === 'APPROVED').length;
-    document.getElementById('cntOrgRevision').innerText = myApps.filter(a => a.status === 'REVISION REQ.').length;
+    document.getElementById('cntOrgRejected').innerText = myApps.filter(a => a.status === 'REJECTED').length;
 }
 
 function renderOrgTable() {
-    const tbody = document.getElementById('tableBodyOrg');
-    if (!tbody) return; tbody.innerHTML = '';
+    const tbody = document.getElementById('tableBodyOrg'); if (!tbody) return; tbody.innerHTML = '';
     let myApps = applications.filter(a => a.organizerEmail === currentUserProfile.email);
-
     if (currentFilterOrg === 'pending_state') myApps = myApps.filter(a => isPendingStateStatus(a.status));
     else if (currentFilterOrg === 'pending_admin') myApps = myApps.filter(a => isPendingMcfStatus(a.status));
     else if (currentFilterOrg === 'approved') myApps = myApps.filter(a => a.status === 'APPROVED');
-    else if (currentFilterOrg === 'revision') myApps = myApps.filter(a => a.status === 'REVISION REQ.');
-
+    else if (currentFilterOrg === 'rejected') myApps = myApps.filter(a => a.status === 'REJECTED');
     if (myApps.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No applications found in this category.</td></tr>`; return; }
     myApps.forEach(app => {
         const tr = document.createElement('tr');
@@ -1430,43 +1241,37 @@ document.getElementById('logActionFilter')?.addEventListener('change', e => { se
 
 function listenForUsers() {
     db.collection("users").onSnapshot((snapshot) => {
-        usersList = []; snapshot.forEach(doc => usersList.push({ id: doc.id, ...doc.data() }));
+        usersList = []; snapshot.forEach(doc => usersList.push({ id:doc.id, ...doc.data() }));
         usersList.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
         renderUsersTable();
     });
 }
 
 function renderUsersTable() {
-    const tbody = document.getElementById('tableBodyUsers');
-    if (!tbody) return; tbody.innerHTML = '';
+    const tbody = document.getElementById('tableBodyUsers'); if (!tbody) return; tbody.innerHTML = '';
     let filteredUsers = usersList;
     if (selectedUserRoleFilter !== 'all') filteredUsers = filteredUsers.filter(u => (u.role || 'organizer') === selectedUserRoleFilter);
     if (selectedUserStateFilter !== 'all') filteredUsers = filteredUsers.filter(u => (u.state || '') === selectedUserStateFilter);
-    if (searchUsersQ.trim() !== '') { const q = searchUsersQ.toLowerCase(); filteredUsers = filteredUsers.filter(u => (u.name || '').toLowerCase().includes(q) || (u.email || '').toLowerCase().includes(q)); }
+    if (searchUsersQ.trim() !== '') { const q = searchUsersQ.toLowerCase(); filteredUsers = filteredUsers.filter(u => (u.name||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q)); }
     if (filteredUsers.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No users match your filter criteria.</td></tr>`; return; }
-
     filteredUsers.forEach(u => {
         const tr = document.createElement('tr');
         let roleBadge = 'ORGANIZER', badgeStyle = 'background:#F1F5F9; color:#475569; border:1px solid #E2E8F0;';
         if (u.role === 'state_admin') { roleBadge = 'STATE ADMIN'; badgeStyle = 'background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;'; }
         if (u.role === 'admin') { roleBadge = 'MCF ADMIN'; badgeStyle = 'background:#DBEAFE; color:#1E40AF; border:1px solid #BFDBFE;'; }
         if (u.role === 'core_admin') { roleBadge = 'CORE ADMIN'; badgeStyle = 'background:#FEE2E2; color:#991B1B; border:1px solid #FECACA;'; }
-
         let actionHtml = '-';
         if (currentUserProfile.role === 'core_admin') {
             actionHtml = u.email !== currentUserProfile.email
-                ? `<div style="display:flex; gap:8px; align-items:center;"><select class="role-select" id="role_${u.id}" style="padding:6px 10px; font-size:12px; width:auto;"><option value="organizer" ${u.role === 'organizer' ? 'selected' : ''}>Organizer</option><option value="state_admin" ${u.role === 'state_admin' ? 'selected' : ''}>State Admin</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>MCF Admin</option><option value="core_admin" ${u.role === 'core_admin' ? 'selected' : ''}>Core Admin</option></select><button class="btn btn-gold btnChangeRole" data-id="${u.id}" data-email="${u.email}" style="padding:7px 12px; font-size:11px;">Save</button><button class="btn btn-ghost" style="padding:6px 8px; color:var(--info); border-color:#BFDBFE;" onclick="openUserProfileDrawer('${u.id}')" title="View Profile"><span class="material-symbols-outlined" style="font-size:16px;">visibility</span></button></div>`
+                ? `<div style="display:flex; gap:8px; align-items:center;"><select class="role-select" id="role_${u.id}" style="padding:6px 10px; font-size:12px; width:auto;"><option value="organizer" ${u.role==='organizer'?'selected':''}>Organizer</option><option value="state_admin" ${u.role==='state_admin'?'selected':''}>State Admin</option><option value="admin" ${u.role==='admin'?'selected':''}>MCF Admin</option><option value="core_admin" ${u.role==='core_admin'?'selected':''}>Core Admin</option></select><button class="btn btn-gold btnChangeRole" data-id="${u.id}" data-email="${u.email}" style="padding:7px 12px; font-size:11px;">Save</button><button class="btn btn-ghost" style="padding:6px 8px; color:var(--info); border-color:#BFDBFE;" onclick="openUserProfileDrawer('${u.id}')" title="View Profile"><span class="material-symbols-outlined" style="font-size:16px;">visibility</span></button></div>`
                 : `<span style="font-size:12px; color:var(--text-muted); font-style:italic;">(Your Account)</span>`;
         }
         tr.innerHTML = `<td><b style="font-size:14px;">${u.name || 'N/A'}</b><br><span style="font-size:11px; color:var(--text-muted);">MCF ID: ${u.mcfId || '-'}</span></td><td>${u.email}</td><td>${u.state || '-'}</td><td><span class="status-pill" style="${badgeStyle}">${roleBadge}</span></td><td>${actionHtml}</td>`;
         tbody.appendChild(tr);
     });
-
     document.querySelectorAll('.btnChangeRole').forEach(b => b.addEventListener('click', (e) => {
         if (currentUserProfile.role !== 'core_admin') { showToast("Unauthorized action."); return; }
-        const uid = e.target.dataset.id;
-        const targetEmail = e.target.dataset.email || uid;
-        const newRole = document.getElementById(`role_${uid}`).value;
+        const uid = e.target.dataset.id, targetEmail = e.target.dataset.email || uid, newRole = document.getElementById(`role_${uid}`).value;
         db.collection('users').doc(uid).update({ role: newRole });
         logActivity('ADMIN', 'CHANGE_ROLE', targetEmail, `Changed role to ${newRole}`);
         showToast("Role updated successfully.");
@@ -1481,7 +1286,7 @@ window.openUserProfileDrawer = function(userId) {
     const u = usersList.find(x => x.id === userId); if (!u) return;
     document.getElementById('upTitle').textContent = u.name || 'User Profile';
     document.getElementById('upSubtitle').textContent = "MCF ID: " + (u.mcfId || 'Not provided');
-    const organizerEvents = applications.filter(app => (app.organizerEmail || '').toLowerCase().trim() === (u.email || '').toLowerCase().trim());
+    const organizerEvents = applications.filter(app => (app.organizerEmail||'').toLowerCase().trim() === (u.email||'').toLowerCase().trim());
     let eventsHtml = organizerEvents.length
         ? organizerEvents.map(evt => `<div style="background:white; border:1px solid var(--border); padding:14px 16px; margin-bottom:10px; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center; box-shadow:var(--shadow-xs);"><div><b style="font-size:14px;">${evt.eventName}</b><br><small style="color:var(--text-muted);">${evt.id} &bull; ${formatLocalDate(evt.startDate)}</small></div><span class="status-pill" style="${getBadgeStyle(evt.status)}">${evt.status}</span></div>`).join('')
         : '<p style="font-size:13px; color:var(--text-muted); background:var(--surface-hover); padding:20px; border-radius:var(--radius-sm); text-align:center; border:1px solid var(--border);">No tournaments found for this user.</p>';
@@ -1499,30 +1304,15 @@ window.confirmDeleteUser = async function(userId, userEmail) {
 };
 
 function formatTimeControlWithCategory(rawTc) {
-    const tc = String(rawTc || '').trim();
-    if (!tc) return 'Standard';
-
-    let category = 'Standard';
-    let cleanTc = tc;
-
+    const tc = String(rawTc || '').trim(); if (!tc) return 'Standard';
+    let category = 'Standard', cleanTc = tc;
     const prefixMatch = tc.match(/^\[(Standard|Rapid|Blitz)\]\s*(.*)$/i);
-    if (prefixMatch) {
-        category = prefixMatch[1].charAt(0).toUpperCase() + prefixMatch[1].slice(1).toLowerCase();
-        cleanTc = prefixMatch[2] || '-';
-    } else {
-        const lower = tc.toLowerCase();
-        if (lower.includes('blitz')) category = 'Blitz';
-        else if (lower.includes('rapid')) category = 'Rapid';
-    }
-
+    if (prefixMatch) { category = prefixMatch[1].charAt(0).toUpperCase() + prefixMatch[1].slice(1).toLowerCase(); cleanTc = prefixMatch[2] || '-'; }
+    else { const lower = tc.toLowerCase(); if (lower.includes('blitz')) category = 'Blitz'; else if (lower.includes('rapid')) category = 'Rapid'; }
     let badgeStyle = 'background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;';
     if (category === 'Rapid') badgeStyle = 'background:#FEF3C7; color:#92400E; border:1px solid #FCD34D;';
     if (category === 'Blitz') badgeStyle = 'background:#FEE2E2; color:#991B1B; border:1px solid #FECACA;';
-
-    return `<span style="display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <span class="status-pill" style="${badgeStyle} font-size:10px; padding:2px 8px; user-select:none;">${category.toUpperCase()}</span>
-        <span>${cleanTc}</span>
-    </span>`;
+    return `<span style="display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap;"><span class="status-pill" style="${badgeStyle} font-size:10px; padding:2px 8px; user-select:none;">${category.toUpperCase()}</span><span>${cleanTc}</span></span>`;
 }
 
 window.openDrawer = function(id) {
@@ -1531,38 +1321,28 @@ window.openDrawer = function(id) {
     document.getElementById('dSubtitle').textContent = "Application ID: " + t.id;
 
     let tunSectionHtml = '';
-    const isApproved = t.status === 'APPROVED';
-    const isOrganizer = currentUserProfile.email === t.organizerEmail;
-    const isMCFAdmin = ['admin', 'core_admin'].includes(currentUserProfile.role);
+    const isApproved = t.status === 'APPROVED', isOrganizer = currentUserProfile.email === t.organizerEmail;
+    const isMCFAdmin = ['admin','core_admin'].includes(currentUserProfile.role);
 
     if (isApproved) {
         const tunStatus = t.tunStatus || 'PENDING';
-        let statusBadge = tunStatus === 'RECEIVED'
-            ? `<span class="status-pill" style="background:#D1FAE5; color:#065F46; border:1px solid #34D399;"><span class="material-symbols-outlined" style="font-size:14px;">check_circle</span> Report Received & Verified</span>`
-            : tunStatus === 'REJECTED'
-                ? `<span class="status-pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;"><span class="material-symbols-outlined" style="font-size:14px;">cancel</span> Report Rejected</span>`
-                : `<span class="status-pill" style="background:#DBEAFE; color:#1E40AF; border:1px solid #93C5FD;"><span class="material-symbols-outlined" style="font-size:14px;">pending</span> Pending MCF Review</span>`;
-
+        let statusBadge = tunStatus === 'RECEIVED' ? `<span class="status-pill" style="background:#D1FAE5; color:#065F46; border:1px solid #34D399;"><span class="material-symbols-outlined" style="font-size:14px;">check_circle</span> Report Received & Verified</span>`
+            : tunStatus === 'REJECTED' ? `<span class="status-pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;"><span class="material-symbols-outlined" style="font-size:14px;">cancel</span> Report Rejected</span>`
+            : `<span class="status-pill" style="background:#DBEAFE; color:#1E40AF; border:1px solid #93C5FD;"><span class="material-symbols-outlined" style="font-size:14px;">pending</span> Pending MCF Review</span>`;
         let tunActionHtml = (t.tunUrl && t.tunUrl.startsWith('http'))
-            ? `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px; background:white; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border);"><a href="${t.tunUrl}" target="_blank" class="btn btn-ghost" style="font-size:12px;"><span class="material-symbols-outlined">download</span> Download Report</a>${isMCFAdmin && tunStatus !== 'RECEIVED' ? `<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary" style="font-size:12px; background:linear-gradient(180deg, #10B981, #059669); border:none;" onclick="promptFinanceAdjustment('${t.id}')"><span class="material-symbols-outlined">check</span> Receive & Adjust Fees...</button><button class="btn btn-ghost" style="font-size:12px; color:var(--danger); border-color:#FECACA;" onclick="promptRejectTun('${t.id}')"><span class="material-symbols-outlined">close</span> Reject Report</button></div>` : ''}</div>`
+            ? `<div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap; gap:10px; background:white; padding:12px; border-radius:var(--radius-sm); border:1px solid var(--border);"><a href="${t.tunUrl}" target="_blank" class="btn btn-ghost" style="font-size:12px;"><span class="material-symbols-outlined">download</span> Download Report</a>${isMCFAdmin && tunStatus !== 'RECEIVED' ? `<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-primary" style="font-size:12px; background:linear-gradient(180deg,#10B981,#059669); border:none;" onclick="promptFinanceAdjustment('${t.id}')"><span class="material-symbols-outlined">check</span> Receive & Adjust Fees...</button><button class="btn btn-ghost" style="font-size:12px; color:var(--danger); border-color:#FECACA;" onclick="promptRejectTun('${t.id}')"><span class="material-symbols-outlined">close</span> Reject Report</button></div>` : ''}</div>`
             : `<span style="font-size:12px; color:var(--text-muted); font-style:italic; display:block; margin-top:8px;">No report uploaded yet by organizer.</span>`;
 
         let financeUI = '';
         if (t.financeAction) {
-            const isRefund = t.financeAction === 'REFUND';
-            const isFinanceApproved = t.financeStatus === 'APPROVED';
-            const isFinanceRejected = t.financeStatus === 'REJECTED';
-            const boxBg = isFinanceApproved ? '#ECFDF5' : (isRefund ? '#FFFBEB' : '#FEF2F2');
-            const boxBorder = isFinanceApproved ? '#6EE7B7' : (isRefund ? '#FCD34D' : '#FECACA');
-            const titleColor = isFinanceApproved ? '#065F46' : (isRefund ? '#92400E' : '#991B1B');
-            const iconName = isFinanceApproved ? 'verified' : (isFinanceRejected ? 'cancel' : (isRefund ? 'account_balance_wallet' : 'warning'));
+            const isRefund = t.financeAction === 'REFUND', isFinanceApproved = t.financeStatus === 'APPROVED', isFinanceRejected = t.financeStatus === 'REJECTED';
+            const boxBg = isFinanceApproved ? '#ECFDF5' : (isRefund ? '#FFFBEB' : '#FEF2F2'), boxBorder = isFinanceApproved ? '#6EE7B7' : (isRefund ? '#FCD34D' : '#FECACA');
+            const titleColor = isFinanceApproved ? '#065F46' : (isRefund ? '#92400E' : '#991B1B'), iconName = isFinanceApproved ? 'verified' : (isFinanceRejected ? 'cancel' : (isRefund ? 'account_balance_wallet' : 'warning'));
             const titleText = isFinanceApproved ? (isRefund ? 'MCF Fee Refund Completed' : 'Additional Balance Top-Up Approved') : (isRefund ? 'MCF Fee Refund Notice' : 'Additional Balance Top-Up Required');
-
             financeUI = `<div style="margin-top:18px; background:${boxBg}; border:1px solid ${boxBorder}; padding:18px; border-radius:var(--radius);">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
                     <h4 style="margin:0; font-size:14px; color:${titleColor}; display:flex; align-items:center; gap:6px;"><span class="material-symbols-outlined">${iconName}</span> ${titleText}</h4>
-                    ${isFinanceApproved ? `<span class="status-pill" style="background:#D1FAE5; color:#065F46; border:1px solid #34D399;">✓ SETTLED</span>` : ''}
-                    ${isFinanceRejected ? `<span class="status-pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;">✕ REJECTED</span>` : ''}
+                    ${isFinanceApproved ? `<span class="status-pill" style="background:#D1FAE5; color:#065F46; border:1px solid #34D399;">✓ SETTLED</span>` : ''}${isFinanceRejected ? `<span class="status-pill" style="background:#FEE2E2; color:#991B1B; border:1px solid #FCA5A5;">✕ REJECTED</span>` : ''}
                 </div>
                 <p style="margin:0 0 12px; font-size:13px; color:var(--text-main);"><b>Admin Comment:</b> ${t.financeComment || 'No comments.'}</p>
                 ${isFinanceRejected && t.financeRejectReason ? `<div style="background:#FFF; border-left:3px solid var(--danger); padding:10px 12px; border-radius:var(--radius-xs); margin-bottom:14px; font-size:13px; color:#991B1B;"><b>Rejection Reason:</b> ${t.financeRejectReason}</div>` : ''}
@@ -1575,29 +1355,24 @@ window.openDrawer = function(id) {
         }
 
         let organizerUploadHtml = (isOrganizer && (tunStatus === 'REJECTED' || !t.tunUrl || !t.tunUrl.startsWith('http')))
-            ? `<div style="margin-top:20px; border-top:1px solid var(--border); padding-top:18px;">
-                <p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.5;"><b>Submission Deadline (Clause 4.2–4.3):</b> Submit within <b>7 days</b> after the tournament ends (and at least <b>5 days before month-end</b> for next month's rating list). Include <b>.tun &amp; .trf</b> files (plus PGN &amp; IT1 forms for title-norm events — zip into one file if uploading multiple).</p>
-                <p style="font-size:13px; font-weight:700; color:var(--text-main); margin:0 0 10px;">${tunStatus === 'REJECTED' ? 'Re-upload corrected tournament report (.tun / .trf / .zip):' : 'Upload tournament report (.tun / .trf / .zip):'}</p>
-                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><input type="file" id="tunUploadInput" style="padding:10px; font-size:13px; background:white;"><button class="btn btn-primary" style="padding:10px 18px; font-size:13px;" onclick="uploadTunFile('${t.id}')"><span class="material-symbols-outlined">upload</span> Upload Report</button></div>
-               </div>` : '';
-
+            ? `<div style="margin-top:20px; border-top:1px solid var(--border); padding-top:18px;"><p style="font-size:12px; color:var(--text-muted); margin:0 0 10px; line-height:1.5;"><b>Submission Deadline (Clause 4.2–4.3):</b> Submit within <b>7 days</b> after the tournament ends (and at least <b>5 days before month-end</b> for next month's rating list). Include <b>.tun &amp; .trf</b> files (plus PGN &amp; IT1 forms for title-norm events — zip into one file if uploading multiple).</p><p style="font-size:13px; font-weight:700; color:var(--text-main); margin:0 0 10px;">${tunStatus === 'REJECTED' ? 'Re-upload corrected tournament report (.tun / .trf / .zip):' : 'Upload tournament report (.tun / .trf / .zip):'}</p><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;"><input type="file" id="tunUploadInput" style="padding:10px; font-size:13px; background:white;"><button class="btn btn-primary" style="padding:10px 18px; font-size:13px;" onclick="uploadTunFile('${t.id}')"><span class="material-symbols-outlined">upload</span> Upload Report</button></div></div>` : '';
         tunSectionHtml = `<div style="background:var(--surface-hover); padding:20px; border:1px solid var(--border); border-radius:var(--radius); margin-top:28px;"><div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;"><div style="font-size:14px; font-weight:700; color:var(--text-main); display:flex; align-items:center; gap:8px;"><span class="material-symbols-outlined" style="color:var(--primary);">description</span> Tournament Report (.tun &amp; .trf)</div>${statusBadge}</div>${tunActionHtml}${financeUI}${organizerUploadHtml}</div>`;
     }
 
     let previewUrl = t.previewReceiptUrl || t.receiptUrl || '';
-    if (previewUrl.includes('drive.google.com') && !previewUrl.includes('thumbnail')) {
-        const match = previewUrl.match(/\/d\/(.*?)\/|\?id=(.*?)(&|$)/);
-        const fileId = match ? (match[1] || match[2]) : null;
-        if (fileId) previewUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=s1000`;
-    }
+    if (previewUrl.includes('drive.google.com') && !previewUrl.includes('thumbnail')) { const m = previewUrl.match(/\/d\/(.*?)\/|\?id=(.*?)(&|$)/); const fid = m ? (m[1]||m[2]) : null; if (fid) previewUrl = `https://drive.google.com/thumbnail?id=${fid}&sz=s1000`; }
     let posterUrl = t.previewPosterUrl || t.posterUrl || '';
-    if (posterUrl.includes('drive.google.com') && !posterUrl.includes('preview')) {
-        const match = posterUrl.match(/\/d\/(.*?)\/|\?id=(.*?)(&|$)/);
-        const fileId = match ? (match[1] || match[2]) : null;
-        if (fileId) posterUrl = `https://drive.google.com/file/d/${fileId}/preview`;
-    }
+    if (posterUrl.includes('drive.google.com') && !posterUrl.includes('preview')) { const m = posterUrl.match(/\/d\/(.*?)\/|\?id=(.*?)(&|$)/); const fid = m ? (m[1]||m[2]) : null; if (fid) posterUrl = `https://drive.google.com/file/d/${fid}/preview`; }
+
+    const rejectBannerHtml = t.status === 'REJECTED' ? `
+    <div style="background:#FEF2F2; border:1px solid #FECACA; border-left:4px solid var(--danger); border-radius:var(--radius); padding:16px 20px; margin-bottom:24px;">
+        <div style="display:flex; align-items:center; gap:8px; color:#991B1B; font-weight:800; font-size:14px; margin-bottom:6px;"><span class="material-symbols-outlined">cancel</span> Application Rejected</div>
+        <p style="margin:0 0 8px; font-size:13px; color:#7F1D1D; line-height:1.5;"><b>Reason:</b> ${t.rejectReason || 'No reason provided.'}</p>
+        <p style="margin:0; font-size:12px; color:#991B1B; font-weight:600;">Please address the issue above and submit a new application.</p>
+    </div>` : '';
 
     document.getElementById('drawerContent').innerHTML = `
+    ${rejectBannerHtml}
     <div style="background:var(--surface-hover); padding:20px; border:1px solid var(--border); border-radius:var(--radius); margin-bottom:28px; position:relative; overflow:hidden;">
         <div style="position:absolute; top:0; left:0; width:4px; height:100%; background:var(--primary);"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"><span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:700; letter-spacing:0.08em; display:flex; align-items:center; gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;">receipt_long</span> Payment Audit</span><span class="status-pill" style="${getBadgeStyle(t.status)}">${t.status}</span></div>
@@ -1643,52 +1418,33 @@ window.openDrawer = function(id) {
     <div style="margin-top:28px;"><button class="btn btn-ghost" onclick="generateDossierPDF('${t.id}')" style="width:100%; border-style:dashed; padding:13px;"><span class="material-symbols-outlined">picture_as_pdf</span> Download Official Summary PDF</button></div>`;
 
     const isStateAdmin = currentUserProfile.role === 'state_admin';
-    const isPendingState = isPendingStateStatus(t.status);
-    const isPendingMCF = isPendingMcfStatus(t.status);
-
+    const isPendingState = isPendingStateStatus(t.status), isPendingMCF = isPendingMcfStatus(t.status);
     let footerHtml = `<div style="width:100%; text-align:right;"><button class="btn btn-ghost" onclick="closeDrawer()"><span class="material-symbols-outlined">close</span> Close</button></div>`;
 
     if (isStateAdmin) {
-        if (isPendingState || t.status === 'REVISION REQ.') {
-            footerHtml = `
-            <div style="display:flex; gap:10px; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                <button class="btn btn-ghost" onclick="changeStatus('REJECTED')" style="color:var(--danger); border-color:#FECACA;"><span class="material-symbols-outlined">block</span> Reject</button>
-                <div style="display:flex; gap:10px;">
-                    <button class="btn btn-gold" onclick="changeStatus('REVISION REQ.')"><span class="material-symbols-outlined">edit_note</span> Revision</button>
-                    <button class="btn btn-primary" onclick="changeStatus('PENDING MCF ADMIN APPROVAL')" style="background:linear-gradient(180deg, #2563EB, #1D4ED8); border:none; box-shadow:0 3px 10px rgba(37,99,235,0.28);"><span class="material-symbols-outlined">verified</span> State Approve (Send to MCF)</button>
-                </div>
-            </div>`;
+        if (isPendingState) {
+            footerHtml = `<div style="display:flex; gap:10px; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap;"><button class="btn btn-ghost" onclick="promptRejectDossier()" style="color:var(--danger); border-color:#FECACA;"><span class="material-symbols-outlined">block</span> Reject</button><button class="btn btn-primary" onclick="changeStatus('PENDING MCF ADMIN APPROVAL')" style="background:linear-gradient(180deg,#2563EB,#1D4ED8); border:none; box-shadow:0 3px 10px rgba(37,99,235,0.28);"><span class="material-symbols-outlined">verified</span> State Approve (Send to MCF)</button></div>`;
         } else {
-            footerHtml = `
-            <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:10px;">
-                <span style="font-size:12px; color:var(--text-muted); font-weight:600;">${isPendingMCF ? '✓ Endorsed by State — Awaiting MCF Admin Approval' : 'Status: ' + t.status}</span>
-                <button class="btn btn-ghost" onclick="closeDrawer()"><span class="material-symbols-outlined">close</span> Close</button>
-            </div>`;
+            footerHtml = `<div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:10px;"><span style="font-size:12px; color:var(--text-muted); font-weight:600;">${isPendingMCF ? '✓ Endorsed by State — Awaiting MCF Admin Approval' : 'Status: ' + t.status}</span><button class="btn btn-ghost" onclick="closeDrawer()"><span class="material-symbols-outlined">close</span> Close</button></div>`;
         }
     } else if (isMCFAdmin) {
         if (isPendingState) {
-            footerHtml = `
-            <div style="display:flex; gap:10px; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                <button class="btn btn-ghost" onclick="changeStatus('REJECTED')" style="color:var(--danger); border-color:#FECACA;"><span class="material-symbols-outlined">block</span> Reject</button>
-                <div style="display:flex; gap:10px; align-items:center;">
-                    <button class="btn btn-gold" onclick="changeStatus('REVISION REQ.')"><span class="material-symbols-outlined">edit_note</span> Revision</button>
-                    <button class="btn btn-ghost" disabled title="State Admin must approve first" style="cursor:not-allowed; opacity:0.65;"><span class="material-symbols-outlined">lock</span> Awaiting State Approval</button>
-                </div>
-            </div>`;
+            footerHtml = `<div style="display:flex; gap:10px; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap;"><button class="btn btn-ghost" onclick="promptRejectDossier()" style="color:var(--danger); border-color:#FECACA;"><span class="material-symbols-outlined">block</span> Reject</button><button class="btn btn-ghost" disabled title="State Admin must approve first" style="cursor:not-allowed; opacity:0.65;"><span class="material-symbols-outlined">lock</span> Awaiting State Approval</button></div>`;
         } else {
-            footerHtml = `
-            <div style="display:flex; gap:10px; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-                <button class="btn btn-ghost" onclick="changeStatus('REJECTED')" style="color:var(--danger); border-color:#FECACA;"><span class="material-symbols-outlined">block</span> Reject</button>
-                <div style="display:flex; gap:10px;">
-                    <button class="btn btn-gold" onclick="changeStatus('REVISION REQ.')"><span class="material-symbols-outlined">edit_note</span> Revision</button>
-                    <button class="btn btn-primary" onclick="changeStatus('APPROVED')" style="background:linear-gradient(180deg, #10B981, #059669); border:none; box-shadow:0 3px 10px rgba(16,185,129,0.28);"><span class="material-symbols-outlined">verified</span> MCF Final Approve</button>
-                </div>
-            </div>`;
+            footerHtml = `<div style="display:flex; gap:10px; width:100%; justify-content:space-between; align-items:center; flex-wrap:wrap;"><button class="btn btn-ghost" onclick="promptRejectDossier()" style="color:var(--danger); border-color:#FECACA;"><span class="material-symbols-outlined">block</span> Reject</button><button class="btn btn-primary" onclick="changeStatus('APPROVED')" style="background:linear-gradient(180deg,#10B981,#059669); border:none; box-shadow:0 3px 10px rgba(16,185,129,0.28);"><span class="material-symbols-outlined">verified</span> MCF Final Approve</button></div>`;
         }
     }
 
     document.getElementById('drawerFooter').innerHTML = footerHtml;
     document.getElementById('drawerBack').classList.add('open');
+};
+
+window.promptRejectDossier = function() {
+    if (!selectedId) { showToast("Error: No application selected."); return; }
+    const reason = prompt("Please enter the reason for rejecting this application (the organizer will see this reason and be asked to resubmit):");
+    if (reason === null) return;
+    if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
+    changeStatus('REJECTED', reason.trim());
 };
 
 window.uploadTunFile = async function(id) {
@@ -1697,31 +1453,28 @@ window.uploadTunFile = async function(id) {
     showToast("Uploading tournament report...");
     const tunFile = await readFileAsDataURL('tunUploadInput');
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitTunFile', id, fileData: tunFile.data, fileName: tunFile.name }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'submitTunFile', id, fileData:tunFile.data, fileName:tunFile.name }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'UPLOAD_REPORT', id, `Uploaded ${tunFile.name}`);
             showToast("✓ Tournament report uploaded successfully!");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.tunUrl = res.tunUrl; item.tunStatus = 'PENDING'; item.tunRejectReason = ''; }
+            const item = applications.find(x => x.id === id); if (item) { item.tunUrl = res.tunUrl; item.tunStatus = 'PENDING'; item.tunRejectReason = ''; }
             openDrawer(id); fetchDossiers();
-        } else { showToast("Error uploading file: " + (res.message || "Unknown error")); }
+        } else showToast("Error uploading file: " + (res.message || "Unknown error"));
     } catch (err) { showToast("Connection Error: " + err.message); }
 };
 
 window.promptRejectTun = async function(id) {
     const reason = prompt("Please provide a reason why this tournament report is being rejected:");
-    if (reason === null) return;
-    if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
+    if (reason === null) return; if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
     showToast("Submitting rejection comment...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'updateTunStatus', id, status: 'REJECTED', reason }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'updateTunStatus', id, status:'REJECTED', reason }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'REJECT_REPORT', id, `Reason: ${reason}`);
             showToast("✓ Report rejected with comments.");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.tunStatus = 'REJECTED'; item.tunRejectReason = reason; }
+            const item = applications.find(x => x.id === id); if (item) { item.tunStatus = 'REJECTED'; item.tunRejectReason = reason; }
             updateAdminCounts(); renderAdminTable(); updateOrgCounts(); renderOrgTable(); openDrawer(id); fetchDossiers();
-        } else { alert("Error: " + (res.message || "Unknown error")); }
+        } else alert("Error: " + (res.message || "Unknown error"));
     } catch (err) { alert("Connection Error: " + err.message); }
 };
 
@@ -1737,14 +1490,13 @@ window.promptFinanceAdjustment = function(id) {
 window.submitFinanceActionToSheet = async function(id, actionType, comment) {
     showToast("Saving adjustment...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitFinanceAdjustment', id, actionType, comment }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'submitFinanceAdjustment', id, actionType, comment }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'FINANCE_' + actionType, id, comment || 'No comment');
             showToast("✓ Adjustment recorded successfully!");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.tunStatus = 'RECEIVED'; item.financeAction = actionType; item.financeComment = comment; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
+            const item = applications.find(x => x.id === id); if (item) { item.tunStatus = 'RECEIVED'; item.financeAction = actionType; item.financeComment = comment; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
             openDrawer(id); fetchDossiers();
-        } else { alert("Error: " + (res.message || "Unknown error")); }
+        } else alert("Error: " + (res.message || "Unknown error"));
     } catch (err) { alert("Connection Error: " + err.message); }
 };
 
@@ -1753,14 +1505,13 @@ window.submitOrganizerBank = async function(id) {
     if (!bankDetails) { alert("Please enter your bank details."); return; }
     showToast("Submitting bank details...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitOrganizerResponse', id, bankDetails }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'submitOrganizerResponse', id, bankDetails }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'SUBMIT_BANK_INFO', id, 'Submitted bank details for refund');
             showToast("✓ Bank details submitted successfully!");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.bankDetails = bankDetails; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
+            const item = applications.find(x => x.id === id); if (item) { item.bankDetails = bankDetails; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
             openDrawer(id); fetchDossiers();
-        } else { alert("Error: " + (res.message || "Unknown error")); }
+        } else alert("Error: " + (res.message || "Unknown error"));
     } catch (err) { alert("Connection Error: " + err.message); }
 };
 
@@ -1770,14 +1521,13 @@ window.submitOrganizerTopUp = async function(id) {
     showToast("Uploading top-up receipt...");
     const topUpFile = await readFileAsDataURL('topUpFileInput');
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'submitOrganizerResponse', id, fileData: topUpFile.data, fileName: topUpFile.name }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'submitOrganizerResponse', id, fileData:topUpFile.data, fileName:topUpFile.name }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'UPLOAD_TOPUP_RECEIPT', id, `Uploaded ${topUpFile.name}`);
             showToast("✓ Top-up receipt uploaded successfully!");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.topUpReceiptUrl = res.topUpReceiptUrl; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
+            const item = applications.find(x => x.id === id); if (item) { item.topUpReceiptUrl = res.topUpReceiptUrl; item.financeStatus = 'PENDING'; item.financeRejectReason = ''; }
             openDrawer(id); fetchDossiers();
-        } else { alert("Error: " + (res.message || "Unknown error")); }
+        } else alert("Error: " + (res.message || "Unknown error"));
     } catch (err) { alert("Connection Error: " + err.message); }
 };
 
@@ -1785,12 +1535,11 @@ window.toggleFinanceApproval = async function(id, isChecked) {
     const newStatus = isChecked ? 'APPROVED' : 'PENDING';
     showToast(isChecked ? "Approving balance adjustment..." : "Reverting adjustment to pending...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'approveFinanceAdjustment', id, financeStatus: newStatus }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'approveFinanceAdjustment', id, financeStatus:newStatus }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'FINANCE_' + newStatus, id, isChecked ? 'Approved balance adjustment' : 'Reverted to pending');
             showToast(isChecked ? "✓ Balance adjustment approved!" : "Adjustment marked as pending.");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.financeStatus = newStatus; item.financeRejectReason = ''; }
+            const item = applications.find(x => x.id === id); if (item) { item.financeStatus = newStatus; item.financeRejectReason = ''; }
             openDrawer(id); fetchDossiers();
         } else { alert("Error: " + (res.message || "Unknown error")); openDrawer(id); }
     } catch (err) { alert("Connection Error: " + err.message); openDrawer(id); }
@@ -1798,50 +1547,48 @@ window.toggleFinanceApproval = async function(id, isChecked) {
 
 window.promptRejectFinance = async function(id) {
     const reason = prompt("Please enter the reason why this top-up / balance submission is rejected:");
-    if (reason === null) return;
-    if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
+    if (reason === null) return; if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
     showToast("Submitting rejection comment...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'approveFinanceAdjustment', id, financeStatus: 'REJECTED', reason: reason.trim() }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'approveFinanceAdjustment', id, financeStatus:'REJECTED', reason:reason.trim() }) })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'FINANCE_REJECTED', id, `Reason: ${reason.trim()}`);
             showToast("✓ Balance submission rejected with comment.");
-            const item = applications.find(x => x.id === id);
-            if (item) { item.financeStatus = 'REJECTED'; item.financeRejectReason = reason.trim(); }
+            const item = applications.find(x => x.id === id); if (item) { item.financeStatus = 'REJECTED'; item.financeRejectReason = reason.trim(); }
             openDrawer(id); fetchDossiers();
-        } else { alert("Error: " + (res.message || "Unknown error")); }
+        } else alert("Error: " + (res.message || "Unknown error"));
     } catch (err) { alert("Connection Error: " + err.message); }
 };
 
-window.changeStatus = async function(newStatus) {
+window.changeStatus = async function(newStatus, reason = '') {
     if (!selectedId) { showToast("Error: No application selected."); return; }
     const footerBtns = document.querySelectorAll('#drawerFooter button');
     footerBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
     showToast("Saving status...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method: 'POST', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: 'updateDossierStatus', id: selectedId, status: newStatus }) })).json();
+        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'updateDossierStatus', id:selectedId, status:newStatus, reason }) })).json();
         footerBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
         if (res && res.status === 'success') {
-            logActivity('DOSSIER', 'UPDATE_STATUS', selectedId, `Changed status to ${newStatus}`);
+            logActivity('DOSSIER', 'UPDATE_STATUS', selectedId, newStatus === 'REJECTED' ? `Rejected — Reason: ${reason}` : `Changed status to ${newStatus}`);
             const item = applications.find(x => x.id === selectedId);
-            if (item) item.status = newStatus;
+            if (item) { item.status = newStatus; item.rejectReason = newStatus === 'REJECTED' ? reason : ''; }
             updateAdminCounts(); renderAdminTable(); updateOrgCounts(); renderOrgTable();
             closeDrawer(); showToast("✓ Status updated to " + newStatus); fetchDossiers();
-        } else { showToast("Error: " + (res.message || "Unknown error")); }
+        } else showToast("Error: " + (res.message || "Unknown error"));
     } catch (err) { footerBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; }); showToast("Connection Error: " + err.message); }
 };
 
 window.generateDossierPDF = function(id) {
     const app = applications.find(x => x.id === id); if (!app) return;
-    const { jsPDF } = window.jspdf; const doc = new jsPDF();
-    doc.setFillColor(11, 17, 32); doc.rect(0, 0, 210, 45, 'F');
-    doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.text("MALAYSIAN CHESS FEDERATION", 105, 22, { align: "center" });
-    doc.setTextColor(225, 29, 72); doc.setFont("helvetica", "normal"); doc.setFontSize(14); doc.text("FIDE-Rated Event Application Summary", 105, 32, { align: "center" });
+    const { jsPDF } = window.jspdf, doc = new jsPDF();
+    doc.setFillColor(11,17,32); doc.rect(0,0,210,45,'F');
+    doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(22); doc.text("MALAYSIAN CHESS FEDERATION",105,22,{align:"center"});
+    doc.setTextColor(225,29,72); doc.setFont("helvetica","normal"); doc.setFontSize(14); doc.text("FIDE-Rated Event Application Summary",105,32,{align:"center"});
     let currentY = 55; const labelX = 20, valueX = 85;
-    const drawSection = (title) => { if (currentY > 250) { doc.addPage(); currentY = 20; } currentY += 4; doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text(title, 20, currentY); currentY += 3; doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.5); doc.line(20, currentY, 190, currentY); currentY += 7; };
-    const printRow = (label, value) => { if (currentY > 270) { doc.addPage(); currentY = 20; } doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text(label + ":", labelX, currentY); doc.setFont("helvetica", "normal"); const splitValue = doc.splitTextToSize(String(value || '-'), 105); doc.text(splitValue, valueX, currentY); currentY += (splitValue.length * 5) + 2; };
+    const drawSection = (title) => { if (currentY > 250) { doc.addPage(); currentY = 20; } currentY += 4; doc.setTextColor(15,23,42); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.text(title,20,currentY); currentY += 3; doc.setDrawColor(226,232,240); doc.setLineWidth(0.5); doc.line(20,currentY,190,currentY); currentY += 7; };
+    const printRow = (label, value) => { if (currentY > 270) { doc.addPage(); currentY = 20; } doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.text(label+":",labelX,currentY); doc.setFont("helvetica","normal"); const splitValue = doc.splitTextToSize(String(value||'-'),105); doc.text(splitValue,valueX,currentY); currentY += (splitValue.length*5)+2; };
     drawSection("1. Compliance & General Details");
-    printRow("Application ID", app.id); printRow("Approval Status", app.status); printRow("Event Name", app.eventName); printRow("Venue & State", `${app.venue || '-'}, ${app.state || '-'}`); printRow("Organizer Category", app.orgCategory); printRow("FIDE Laws Followed", app.fideLaws); printRow("National Championship (1.43a)", app.natChampionship); printRow("Title Norms Available", `${app.titleNorms} (${app.normAvailable || 'No'})`); printRow("Players >2700 / Female >2500", app.highRatedPlayers || 'No'); printRow("Direct Title Events", app.directTitle); printRow("Tournament Type", app.tourneyType); printRow("Start Date", formatLocalDate(app.startDate)); printRow("End Date", formatLocalDate(app.endDate));
+    printRow("Application ID", app.id); printRow("Approval Status", app.status); if (app.status === 'REJECTED' && app.rejectReason) printRow("Rejection Reason", app.rejectReason); printRow("Event Name", app.eventName); printRow("Venue & State", `${app.venue || '-'}, ${app.state || '-'}`); printRow("Organizer Category", app.orgCategory); printRow("FIDE Laws Followed", app.fideLaws); printRow("National Championship (1.43a)", app.natChampionship); printRow("Title Norms Available", `${app.titleNorms} (${app.normAvailable || 'No'})`); printRow("Players >2700 / Female >2500", app.highRatedPlayers || 'No'); printRow("Direct Title Events", app.directTitle); printRow("Tournament Type", app.tourneyType); printRow("Start Date", formatLocalDate(app.startDate)); printRow("End Date", formatLocalDate(app.endDate));
     drawSection("2. Format & Technical Specifications");
     printRow("Expected Players", app.pax); printRow("Total Prize Fund", app.prizeFund); printRow("Tournament System", app.system); printRow("Number of Rounds Reported", app.rounds); printRow("Multiple Round Days", app.multiRoundDays); printRow("Time Control Category", app.timeControl); printRow("Pairing Software", app.software); printRow("1st Tiebreak Method", app.tb1); printRow("2nd Tiebreak Method", app.tb2); printRow("3rd Tiebreak Method", app.tb3 || '-');
     drawSection("3. Officials & Arbiters");
@@ -1860,7 +1607,7 @@ document.querySelectorAll('.btnGoProfile').forEach(btn => btn.addEventListener('
 }));
 
 document.getElementById('btnBackFromProfile').addEventListener('click', () => {
-    showView(['admin', 'core_admin', 'state_admin'].includes(currentUserProfile.role) ? 'admin' : 'organizer-dash');
+    showView(['admin','core_admin','state_admin'].includes(currentUserProfile.role) ? 'admin' : 'organizer-dash');
 });
 </script>
 </body>
