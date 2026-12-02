@@ -351,7 +351,7 @@
         <div class="row"><dt>System</dt><dd id="dSystem">—</dd></div>
         <div class="row"><dt>Time Control</dt><dd id="dTC">—</dd></div>
         <div class="row"><dt>Fee Due</dt><dd id="dFee" style="color:var(--accent); font-weight:700;">—</dd></div>
-        <div class="row"><dt>Arbiter</dt><dd id="dArbiter">—</dd></div>
+        <div class="row"><dt>Chief Arbiter</dt><dd id="dArbiter">—</dd></div>
       </dl>
     </div>
     <div class="rail-foot"><button type="button" id="btnCancelWizard" class="btn-logout"><span class="material-symbols-outlined">close</span> Cancel & Return</button></div>
@@ -444,12 +444,36 @@
         </section>
 
         <section class="step" data-step="3">
-          <div class="step-head"><p class="step-eyebrow">Section C</p><h2>Officials & Arbiters (Clause 2.3 &amp; 3.8)</h2><p>Provide licensed arbiters, chief organizer details, and tiebreak order.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section C</p><h2>Officials & Arbiters (Clause 2.3 &amp; 3.8)</h2><p>Enter FIDE IDs for all licensed arbiters, plus chief organizer details and tiebreak order.</p></div>
           <div class="field-grid" style="display:flex; flex-direction:column; gap:18px;">
-            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Chief Arbiter Name * (FA / IA required unless approved by MCF)</label><input type="text" id="chiefArbiter" placeholder="Full Name" required oninput="updateDossier()"></div><div class="field"><label>FIDE ID *</label><input type="text" id="chiefArbiterFide" placeholder="FIDE ID" required></div></div>
-            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Deputy Chief Arbiter (Licensed NA / FA / IA)</label><input type="text" id="deputyChiefArbiter" placeholder="Full Name"></div><div class="field"><label>FIDE ID</label><input type="text" id="deputyChiefArbiterFide" placeholder="FIDE ID"></div></div>
-            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Pairing Arbiter * (NA / FA / IA, subject to MCF approval)</label><input type="text" id="pairingArbiter" placeholder="Full Name" required></div><div class="field"><label>FIDE ID *</label><input type="text" id="pairingArbiterFide" placeholder="FIDE ID" required></div></div>
-            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;"><div class="field"><label>Chief Organizer Name *</label><input type="text" id="chiefOrg" placeholder="Full Name" required></div><div class="field"><label>FIDE ID *</label><input type="text" id="chiefOrgFide" placeholder="FIDE ID" required></div></div>
+            <div class="field full">
+              <label>Chief Arbiter FIDE ID * (FA / IA required unless approved by MCF)</label>
+              <input type="text" id="chiefArbiterFide" placeholder="Enter Chief Arbiter FIDE ID (e.g. 5701234)" required oninput="updateDossier()">
+            </div>
+            <div class="field full">
+              <label>Deputy Chief Arbiter FIDE ID (Optional — Licensed NA / FA / IA)</label>
+              <input type="text" id="deputyChiefArbiterFide" placeholder="Enter Deputy Chief Arbiter FIDE ID">
+            </div>
+            <div class="field full">
+              <label>Pairing Arbiter FIDE ID * (NA / FA / IA, subject to MCF approval)</label>
+              <input type="text" id="pairingArbiterFide" placeholder="Enter Pairing Arbiter FIDE ID" required>
+            </div>
+
+            <div class="field full" style="background:var(--surface-hover); padding:16px 20px; border-radius:var(--radius); border:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap;">
+                <label style="font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); margin:0;">Additional Arbiters (FIDE IDs)</label>
+                <button type="button" class="btn btn-ghost" onclick="addArbiterRow()" style="padding:6px 12px; font-size:12px; color:var(--primary); border-color:var(--primary-border);">
+                  <span class="material-symbols-outlined" style="font-size:16px;">person_add</span> Add Arbiter
+                </button>
+              </div>
+              <p style="font-size:12px; color:var(--text-muted); margin:0 0 12px;">Click <b>Add Arbiter</b> to insert FIDE IDs for any additional arbiters (Assistant / Sector Arbiters).</p>
+              <div id="additionalArbitersList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <div class="field-grid" style="grid-template-columns:2fr 1fr; gap:14px;">
+              <div class="field"><label>Chief Organizer Name *</label><input type="text" id="chiefOrg" placeholder="Full Name" required></div>
+              <div class="field"><label>FIDE ID *</label><input type="text" id="chiefOrgFide" placeholder="FIDE ID" required></div>
+            </div>
             <div class="field full"><label>1st Tiebreak Method *</label><input type="text" id="tb1" placeholder="e.g. Direct encounter" value="Direct encounter"></div>
             <div class="field full"><label>2nd Tiebreak Method</label><input type="text" id="tb2" placeholder="e.g. Buchholz"></div>
             <div class="field full"><label>3rd Tiebreak Method</label><input type="text" id="tb3" placeholder="e.g. Sonneborn-Berger"></div>
@@ -675,6 +699,40 @@ let selectedId = null;
 let currentUserProfile = { uid:"", email:"", role:"", name:"", phone:"", state:"", mcfId:"" };
 let currentStepIndex = 0;
 const steps = ["1","2","3","4","5","6","7","8","review"];
+
+// ================= DYNAMIC ARBITER ROWS =================
+window.addArbiterRow = function(initialVal = '') {
+    const container = document.getElementById('additionalArbitersList');
+    if (!container) return;
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex; gap:10px; align-items:center;';
+    row.innerHTML = `
+        <input type="text" class="extra-arbiter-fide" placeholder="Enter Arbiter FIDE ID (e.g. 5701234)" value="${initialVal}">
+        <button type="button" class="btn btn-ghost" onclick="this.parentElement.remove()" style="padding:10px 12px; color:var(--danger); border-color:#FECACA; flex-shrink:0;" title="Remove">
+            <span class="material-symbols-outlined" style="font-size:18px;">delete</span>
+        </button>
+    `;
+    container.appendChild(row);
+};
+
+function getAdditionalArbitersList() {
+    const inputs = document.querySelectorAll('#additionalArbitersList .extra-arbiter-fide');
+    const ids = [];
+    inputs.forEach(inp => {
+        const val = inp.value.trim();
+        if (val) ids.push(val);
+    });
+    return ids.join(', ');
+}
+
+function formatArbiterField(name, fideId) {
+    const n = String(name || '').trim();
+    const f = String(fideId || '').trim();
+    if (n && f) return `${n} (${f})`;
+    if (f) return f;
+    if (n) return n;
+    return 'None';
+}
 
 // ================= ACTIVITY LOGGING =================
 async function logActivity(category, action, target = "-", details = "") {
@@ -953,6 +1011,8 @@ document.getElementById('btnGoAdminView')?.addEventListener('click', () => showV
 document.getElementById('btnNewAppDash')?.addEventListener('click', () => {
     currentStepIndex = 0;
     if (currentUserProfile.state && document.getElementById('orgState')) document.getElementById('orgState').value = currentUserProfile.state;
+    const extraContainer = document.getElementById('additionalArbitersList');
+    if (extraContainer) extraContainer.innerHTML = '';
     syncOrgCategoryByRole(); updateWizardView(); updateDossier(); showView('organizer-wizard');
 });
 document.getElementById('btnCancelWizard')?.addEventListener('click', () => showView('organizer-dash'));
@@ -1030,11 +1090,14 @@ function generateReviewSummary() {
     const feeObj = computeFee();
     const feeText = feeObj.isWaived ? 'RM 0 (No Charge)' : (feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total));
     const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcVal = document.getElementById('tcInput')?.value.trim() || '-';
+    const extraArbiters = getAdditionalArbitersList();
     reviewOut.innerHTML = `<div style="background:var(--surface-hover); padding:22px 24px; border-radius:var(--radius); font-size:13px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Event Name</span><b>${document.getElementById('eventName')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Venue</span><b>${document.getElementById('venue')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Rating Category / TC</span><b>[${ratingCat}] ${tcVal}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Expected Players</span><b>${document.getElementById('pax')?.value || 0} pax</b></div>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Chief Arbiter FIDE ID</span><b>${document.getElementById('chiefArbiterFide')?.value.trim() || '-'}</b></div>
+        ${extraArbiters ? `<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Additional Arbiters</span><b>${extraArbiters}</b></div>` : ''}
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Total Prize Fund</span><b>${document.getElementById('prizeFund')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Dates</span><b>${formatLocalDate(document.getElementById('dateStart')?.value)} to ${formatLocalDate(document.getElementById('dateEnd')?.value)}</b></div>
         <div style="display:flex; justify-content:space-between; padding-top:6px; align-items:baseline;"><span style="color:var(--text-main); font-weight:700;">Total Fee Due (Deposit)</span><b style="color:var(--primary); font-size:18px;">${feeText}</b></div>
@@ -1044,12 +1107,13 @@ function generateReviewSummary() {
 function updateDossier() {
     const st = document.getElementById('dateStart')?.value || '', en = document.getElementById('dateEnd')?.value || '';
     const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcRaw = document.getElementById('tcInput')?.value.trim() || '';
+    const caFide = document.getElementById('chiefArbiterFide')?.value.trim() || '';
     if (document.getElementById('dEventName')) document.getElementById('dEventName').textContent = document.getElementById('eventName')?.value || 'Untitled event';
     if (document.getElementById('dVenue')) document.getElementById('dVenue').textContent = document.getElementById('venue')?.value || '—';
     if (document.getElementById('dDates')) document.getElementById('dDates').textContent = (st && en) ? `${formatLocalDate(st)} - ${formatLocalDate(en)}` : '—';
     if (document.getElementById('dSystem')) document.getElementById('dSystem').textContent = document.getElementById('system')?.value || '—';
     if (document.getElementById('dTC')) document.getElementById('dTC').textContent = tcRaw ? `[${ratingCat}] ${tcRaw}` : ratingCat;
-    if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = document.getElementById('chiefArbiter')?.value || '—';
+    if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = caFide ? `FIDE ID: ${caFide}` : '—';
     const feeObj = computeFee();
     if (document.getElementById('feeRateLabel')) {
         document.getElementById('feeRateLabel').textContent = feeObj.isWaived
@@ -1112,9 +1176,10 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             rounds:document.getElementById('rounds')?.value || '7', multiRoundDays:document.getElementById('multiRoundDays')?.value || '1',
             timeControl:`[${ratingCat}] ${tcRaw}`.trim(), software:document.getElementById('software')?.value || 'ChessManager',
             tb1:document.getElementById('tb1')?.value.trim() || 'Direct encounter', tb2:document.getElementById('tb2')?.value.trim() || '', tb3:document.getElementById('tb3')?.value.trim() || '',
-            chiefArbiter:document.getElementById('chiefArbiter')?.value.trim() || '', chiefArbiterFide:document.getElementById('chiefArbiterFide')?.value.trim() || '',
-            deputyArbiter:document.getElementById('deputyChiefArbiter')?.value.trim() || '', deputyArbiterFide:document.getElementById('deputyChiefArbiterFide')?.value.trim() || '',
-            pairingArbiter:document.getElementById('pairingArbiter')?.value.trim() || '', pairingArbiterFide:document.getElementById('pairingArbiterFide')?.value.trim() || '',
+            chiefArbiter: '', chiefArbiterFide:document.getElementById('chiefArbiterFide')?.value.trim() || '',
+            deputyArbiter: '', deputyArbiterFide:document.getElementById('deputyChiefArbiterFide')?.value.trim() || '',
+            pairingArbiter: '', pairingArbiterFide:document.getElementById('pairingArbiterFide')?.value.trim() || '',
+            otherArbiters: getAdditionalArbitersList(),
             chiefOrg:document.getElementById('chiefOrg')?.value.trim() || currentUserProfile.name || '', chiefOrgFide:document.getElementById('chiefOrgFide')?.value.trim() || currentUserProfile.mcfId || '',
             maxRating:document.getElementById('maxRatingCond')?.value.trim() || 'No limit', ageLimit:document.getElementById('ageLimit')?.value.trim() || 'None',
             totalFee:computeFee().total,
@@ -1130,6 +1195,8 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             logActivity('DOSSIER', 'SUBMIT_DOSSIER', result.id, `${payload.eventName} (${payload.state}, ${ratingCat}, ${payload.pax} pax)`);
             showToast("✓ Application successfully submitted!");
             document.getElementById('wizard')?.reset(); toggleNormFields(); syncOrgCategoryByRole();
+            const extraContainer = document.getElementById('additionalArbitersList');
+            if (extraContainer) extraContainer.innerHTML = '';
             if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
             showView('organizer-dash'); fetchDossiers();
         } else alert("Submission error: " + (result.message || 'Unknown error'));
@@ -1455,9 +1522,10 @@ window.openDrawer = function(id) {
         <div class="fide-copy-row"><span>Tournament System</span><b>${t.system || 'Swiss'}</b></div>
         <div class="fide-copy-row"><span>Number of Rounds reported</span><b>${t.rounds || '7'}</b></div>
         <div class="fide-copy-row"><span>Multiple Round Days</span><b>${t.multiRoundDays || '1'}</b></div>
-        <div class="fide-copy-row"><span>Chief Arbiter</span><b>${t.chiefArbiter || '-'} ${t.chiefArbiterFide ? '('+t.chiefArbiterFide+')' : ''}</b></div>
-        <div class="fide-copy-row"><span>Deputy Chief Arbiter</span><b>${t.deputyArbiter || 'None'} ${t.deputyArbiterFide ? '('+t.deputyArbiterFide+')' : ''}</b></div>
-        <div class="fide-copy-row"><span>Pairing Arbiter</span><b>${t.pairingArbiter || '-'} ${t.pairingArbiterFide ? '('+t.pairingArbiterFide+')' : ''}</b></div>
+        <div class="fide-copy-row"><span>Chief Arbiter (FIDE ID)</span><b>${formatArbiterField(t.chiefArbiter, t.chiefArbiterFide)}</b></div>
+        <div class="fide-copy-row"><span>Deputy Chief Arbiter (FIDE ID)</span><b>${formatArbiterField(t.deputyArbiter, t.deputyArbiterFide)}</b></div>
+        <div class="fide-copy-row"><span>Pairing Arbiter (FIDE ID)</span><b>${formatArbiterField(t.pairingArbiter, t.pairingArbiterFide)}</b></div>
+        <div class="fide-copy-row"><span>Additional Arbiters (FIDE IDs)</span><b>${t.otherArbiters || 'None'}</b></div>
         <div class="fide-copy-row"><span>Chief Organizer</span><b>${t.chiefOrg || '-'} ${t.chiefOrgFide ? '('+t.chiefOrgFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Organizing Body / Club</span><b>${t.orgBody || '-'} ${t.orgBodyFide ? '('+t.orgBodyFide+')' : ''}</b></div>
         <div class="fide-copy-row"><span>Time Control</span><b>${formatTimeControlWithCategory(t.timeControl)}</b></div>
@@ -1650,7 +1718,7 @@ window.generateDossierPDF = function(id) {
     drawSection("2. Format & Technical Specifications");
     printRow("Expected Players", app.pax); printRow("Total Prize Fund", app.prizeFund); printRow("Tournament System", app.system); printRow("Number of Rounds Reported", app.rounds); printRow("Multiple Round Days", app.multiRoundDays); printRow("Time Control Category", app.timeControl); printRow("Pairing Software", app.software); printRow("1st Tiebreak Method", app.tb1); printRow("2nd Tiebreak Method", app.tb2); printRow("3rd Tiebreak Method", app.tb3 || '-');
     drawSection("3. Officials & Arbiters");
-    printRow("Chief Arbiter", `${app.chiefArbiter || '-'} (FIDE ID: ${app.chiefArbiterFide || '-'})`); printRow("Deputy Chief Arbiter", `${app.deputyArbiter || 'None'} (FIDE ID: ${app.deputyArbiterFide || '-'})`); printRow("Pairing Arbiter", `${app.pairingArbiter || '-'} (FIDE ID: ${app.pairingArbiterFide || '-'})`); printRow("Chief Organizer", `${app.chiefOrg || '-'} (FIDE ID: ${app.chiefOrgFide || '-'})`); printRow("Organizing Body", `${app.orgBody || '-'} (FIDE ID: ${app.orgBodyFide || '-'})`); printRow("Fair Play Officer", `${app.fairPlay || 'None'} (FIDE ID: ${app.fairPlayFide || '-'})`);
+    printRow("Chief Arbiter (FIDE ID)", formatArbiterField(app.chiefArbiter, app.chiefArbiterFide)); printRow("Deputy Chief Arbiter (FIDE ID)", formatArbiterField(app.deputyArbiter, app.deputyArbiterFide)); printRow("Pairing Arbiter (FIDE ID)", formatArbiterField(app.pairingArbiter, app.pairingArbiterFide)); printRow("Additional Arbiters (FIDE IDs)", app.otherArbiters || 'None'); printRow("Chief Organizer", `${app.chiefOrg || '-'} (FIDE ID: ${app.chiefOrgFide || '-'})`); printRow("Organizing Body", `${app.orgBody || '-'} (FIDE ID: ${app.orgBodyFide || '-'})`); printRow("Fair Play Officer", `${app.fairPlay || 'None'} (FIDE ID: ${app.fairPlayFide || '-'})`);
     drawSection("4. Additional Info, Payment & Declaration");
     printRow("Female Only?", app.femaleOnly); printRow("Max Rating Limit", app.maxRating); printRow("Age Limit", app.ageLimit); printRow("All Digital Clocks?", app.digitalClock); printRow("Will PGN be Provided?", app.pgnProvided); printRow("Internet Transmission?", app.internetLive); printRow("Contact Email", app.contactEmail || app.organizerEmail); printRow("Internet Homepage", app.homepage); printRow("Remarks", app.remarks); printRow("Total Fee Due (Deposit)", 'RM ' + (app.fee || 0)); printRow("Payment Reference", app.paymentRef); printRow("Objectives", app.obj1); printRow("Signed By", `${app.signName || '-'} on ${formatLocalDate(app.signDate)}`);
     doc.save(`MCF_FIDE_Dossier_${(app.eventName || 'Event').replace(/\s+/g, '_')}.pdf`);
