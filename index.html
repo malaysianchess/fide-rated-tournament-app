@@ -474,8 +474,13 @@
             <div class="fee-row"><span>Per-player Rating fee (<span id="feeRateLabel">Standard — RM10/pax</span>)</span><span id="feePerPlayer">RM 0</span></div>
             <div class="fee-total"><span>Total due (Deposit)</span><span id="feeTotal">RM 0</span></div>
           </div>
-          <div style="margin-top:22px;" class="field full"><label>Bank Transaction Reference Number *</label><input type="text" id="paymentRef" placeholder="e.g. CIMB-9876543210" required></div>
-          <div style="margin-top:18px;" class="field full"><label>Upload Payment Receipt *</label><input type="file" id="receiptUpload" accept="image/*,.pdf" required></div>
+          <div id="mcfWaivedNotice" style="display:none; margin-top:20px; background:#ECFDF5; border:1px solid #6EE7B7; color:#065F46; padding:16px 18px; border-radius:var(--radius); font-size:13px; font-weight:600; line-height:1.5;">
+            ✓ <b>No Charge (MCF Direct Settlement):</b> As an MCF Admin / Core Admin, no registration or rating fee deposit is required. You may proceed directly without uploading a payment receipt.
+          </div>
+          <div id="paymentInputsWrap">
+            <div style="margin-top:22px;" class="field full"><label>Bank Transaction Reference Number *</label><input type="text" id="paymentRef" placeholder="e.g. CIMB-9876543210" required></div>
+            <div style="margin-top:18px;" class="field full"><label>Upload Payment Receipt *</label><input type="file" id="receiptUpload" accept="image/*,.pdf" required></div>
+          </div>
         </section>
 
         <section class="step" data-step="6">
@@ -805,8 +810,13 @@ function toggleNormFields() {
 }
 
 function syncOrgCategoryByRole() {
-    const isAdminRole = ['state_admin', 'admin', 'core_admin'].includes(currentUserProfile.role);
-    const categoryValue = isAdminRole ? 'State Affiliate Organizer' : 'Independent Organizer';
+    const isMcfOrCore = ['admin', 'core_admin'].includes(currentUserProfile.role);
+    const isStateAdmin = currentUserProfile.role === 'state_admin';
+
+    const categoryValue = isMcfOrCore
+        ? 'MCF Direct Settlement'
+        : (isStateAdmin ? 'State Affiliate Organizer' : 'Independent Organizer');
+
     const hiddenInput = document.getElementById('orgCategory');
     const labelEl = document.getElementById('orgCategoryLabel');
     const badgeEl = document.getElementById('orgCategoryFeeBadge');
@@ -814,11 +824,33 @@ function syncOrgCategoryByRole() {
     if (hiddenInput) hiddenInput.value = categoryValue;
     if (labelEl) labelEl.textContent = categoryValue;
     if (badgeEl) {
-        badgeEl.textContent = isAdminRole ? 'Base Reg Fee: RM200' : 'Base Reg Fee: RM300';
-        badgeEl.style.background = isAdminRole ? '#ECFDF5' : '#EFF6FF';
-        badgeEl.style.color = isAdminRole ? '#065F46' : '#1E40AF';
-        badgeEl.style.borderColor = isAdminRole ? '#6EE7B7' : '#BFDBFE';
+        if (isMcfOrCore) {
+            badgeEl.textContent = 'No Charge (RM0)';
+            badgeEl.style.background = '#ECFDF5';
+            badgeEl.style.color = '#065F46';
+            badgeEl.style.borderColor = '#6EE7B7';
+        } else if (isStateAdmin) {
+            badgeEl.textContent = 'Base Reg Fee: RM200';
+            badgeEl.style.background = '#FEF3C7';
+            badgeEl.style.color = '#92400E';
+            badgeEl.style.borderColor = '#FCD34D';
+        } else {
+            badgeEl.textContent = 'Base Reg Fee: RM300';
+            badgeEl.style.background = '#EFF6FF';
+            badgeEl.style.color = '#1E40AF';
+            badgeEl.style.borderColor = '#BFDBFE';
+        }
     }
+
+    const payWrap = document.getElementById('paymentInputsWrap');
+    const waivedBox = document.getElementById('mcfWaivedNotice');
+    const payRef = document.getElementById('paymentRef');
+    const receiptIn = document.getElementById('receiptUpload');
+
+    if (payWrap) payWrap.style.display = isMcfOrCore ? 'none' : 'block';
+    if (waivedBox) waivedBox.style.display = isMcfOrCore ? 'block' : 'none';
+    if (payRef) payRef.required = !isMcfOrCore;
+    if (receiptIn) receiptIn.required = !isMcfOrCore;
 }
 
 function showView(viewId) {
@@ -995,7 +1027,8 @@ function selectVenue(cityName) { if (venueInput) venueInput.value = cityName; if
 
 function generateReviewSummary() {
     const reviewOut = document.getElementById('reviewOut'); if (!reviewOut) return;
-    const feeObj = computeFee(), feeText = feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total);
+    const feeObj = computeFee();
+    const feeText = feeObj.isWaived ? 'RM 0 (No Charge)' : (feeObj.isCustom ? 'Contact MCF' : ('RM ' + feeObj.total));
     const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcVal = document.getElementById('tcInput')?.value.trim() || '-';
     reviewOut.innerHTML = `<div style="background:var(--surface-hover); padding:22px 24px; border-radius:var(--radius); font-size:13px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Event Name</span><b>${document.getElementById('eventName')?.value || '-'}</b></div>
@@ -1018,8 +1051,17 @@ function updateDossier() {
     if (document.getElementById('dTC')) document.getElementById('dTC').textContent = tcRaw ? `[${ratingCat}] ${tcRaw}` : ratingCat;
     if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = document.getElementById('chiefArbiter')?.value || '—';
     const feeObj = computeFee();
-    if (document.getElementById('feeRateLabel')) document.getElementById('feeRateLabel').textContent = feeObj.isCustom ? `${feeObj.category} — Custom` : `${feeObj.category} — RM${feeObj.perPlayer}/pax`;
-    if (feeObj.isCustom) {
+    if (document.getElementById('feeRateLabel')) {
+        document.getElementById('feeRateLabel').textContent = feeObj.isWaived
+            ? `${feeObj.category} — Waived`
+            : (feeObj.isCustom ? `${feeObj.category} — Custom` : `${feeObj.category} — RM${feeObj.perPlayer}/pax`);
+    }
+    if (feeObj.isWaived) {
+        if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM 0 (No Charge)';
+        if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'RM 0';
+        if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'RM 0';
+        if (document.getElementById('feeTotal')) document.getElementById('feeTotal').textContent = 'RM 0 (No Charge)';
+    } else if (feeObj.isCustom) {
         ['dFee','feeBase','feePerPlayer','feeTotal'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).textContent = 'Contact MCF'; });
     } else {
         if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM ' + feeObj.total;
@@ -1033,12 +1075,17 @@ function computeFee() {
     const sys = document.getElementById('system')?.value || "", notice = document.getElementById('nonSwissNotice');
     if (notice) notice.style.display = ["Round Robin","Double RR","Scheveningen","Schiller","Skalitza"].includes(sys) ? 'block' : 'none';
     const ratingCat = document.getElementById('ratingCategory')?.value || "Standard";
+
+    if (['admin', 'core_admin'].includes(currentUserProfile.role)) {
+        return { base: 0, perPlayer: 0, total: 0, category: ratingCat, isCustom: false, isWaived: true };
+    }
+
     const perPlayer = (ratingCat === "Rapid" || ratingCat === "Blitz") ? 3 : 10;
-    if (sys && sys !== "Swiss") return { base:0, perPlayer:0, total:0, category:ratingCat, isCustom:true };
+    if (sys && sys !== "Swiss") return { base:0, perPlayer:0, total:0, category:ratingCat, isCustom:true, isWaived:false };
+
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
-    const isAdminRole = ['state_admin','admin','core_admin'].includes(currentUserProfile.role);
-    const base = isAdminRole ? 200 : 300;
-    return { base, perPlayer, total: base + (perPlayer * pax), category:ratingCat, isCustom:false };
+    const base = currentUserProfile.role === 'state_admin' ? 200 : 300;
+    return { base, perPlayer, total: base + (perPlayer * pax), category:ratingCat, isCustom:false, isWaived:false };
 }
 
 document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
@@ -1052,6 +1099,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
         if (document.getElementById('chkFideAffiliateEvent')?.checked) directTitles.push('FIDE affiliate event');
         const titleNormsChecked = document.getElementById('chkTitleNorms')?.checked;
         const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcRaw = document.getElementById('tcInput')?.value.trim() || '';
+        const isMcfOrCore = ['admin','core_admin'].includes(currentUserProfile.role);
         const payload = {
             action:'submitDossier', eventName:document.getElementById('eventName')?.value.trim() || '', venue:document.getElementById('venue')?.value.trim() || '',
             state:document.getElementById('orgState')?.value || currentUserProfile.state || 'Selangor', orgCategory:document.getElementById('orgCategory')?.value || 'Independent Organizer',
@@ -1069,9 +1117,11 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             pairingArbiter:document.getElementById('pairingArbiter')?.value.trim() || '', pairingArbiterFide:document.getElementById('pairingArbiterFide')?.value.trim() || '',
             chiefOrg:document.getElementById('chiefOrg')?.value.trim() || currentUserProfile.name || '', chiefOrgFide:document.getElementById('chiefOrgFide')?.value.trim() || currentUserProfile.mcfId || '',
             maxRating:document.getElementById('maxRatingCond')?.value.trim() || 'No limit', ageLimit:document.getElementById('ageLimit')?.value.trim() || 'None',
-            totalFee:computeFee().total, paymentRef:document.getElementById('paymentRef')?.value.trim() || '',
+            totalFee:computeFee().total,
+            paymentRef: isMcfOrCore ? 'MCF-WAIVED' : (document.getElementById('paymentRef')?.value.trim() || ''),
             contactEmail:currentUserProfile.email || '', organizerEmail:currentUserProfile.email || '',
-            fileData:receiptFile.data, fileName:receiptFile.name, posterData:posterFile.data, posterFileName:posterFile.name,
+            fileData: isMcfOrCore ? '' : receiptFile.data, fileName: isMcfOrCore ? '' : receiptFile.name,
+            posterData:posterFile.data, posterFileName:posterFile.name,
             affiliateLetterData:"", affiliateLetterName:"",
             obj1:document.getElementById('obj1')?.value.trim() || '', signName:document.getElementById('signName')?.value.trim() || '', signDate:getTodayMalaysiaDate()
         };
@@ -1388,7 +1438,7 @@ window.openDrawer = function(id) {
         <div style="display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; background:white; padding:16px; border-radius:var(--radius-sm); border:1px solid var(--border);">
             <div><span style="color:var(--text-muted); font-size:10px; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Calculated Fee</span><b style="font-size:22px; color:var(--text-main); font-weight:800;">RM ${t.fee || 0}</b><div style="font-size:12px; color:var(--text-muted); margin-top:3px;">Ref: ${t.paymentRef || '-'}</div></div>
             <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
-                ${t.receiptUrl && t.receiptUrl.startsWith('http') ? `<a href="${t.receiptUrl}" target="_blank" class="btn btn-ghost" style="padding:8px 14px; font-size:12px;"><span class="material-symbols-outlined">open_in_new</span> Open Receipt</a>` : `<span style="font-size:12px; color:var(--text-muted); font-style:italic;">No Receipt</span>`}
+                ${t.receiptUrl && t.receiptUrl.startsWith('http') ? `<a href="${t.receiptUrl}" target="_blank" class="btn btn-ghost" style="padding:8px 14px; font-size:12px;"><span class="material-symbols-outlined">open_in_new</span> Open Receipt</a>` : `<span style="font-size:12px; color:var(--text-muted); font-style:italic;">${t.paymentRef === 'MCF-WAIVED' ? 'No Receipt Required (MCF Waived)' : 'No Receipt'}</span>`}
             </div>
         </div>
         ${t.receiptUrl && t.receiptUrl.startsWith('http') ? `<div style="margin-top:16px;"><span style="color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase; display:block; margin-bottom:8px;">Receipt Preview</span><div style="background:white; border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; padding:10px; text-align:center;"><img src="${previewUrl}" alt="Payment Receipt" style="max-width:100%; max-height:240px; object-fit:contain; border-radius:6px;" onerror="this.onerror=null; this.src='https://placehold.co/600x400?text=Preview+Not+Available';"></div></div>` : ''}
