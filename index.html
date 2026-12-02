@@ -384,7 +384,13 @@
                 <div class="combo-opt" onclick="selectVenue('Kuala Lumpur')">Kuala Lumpur</div><div class="combo-opt" onclick="selectVenue('Putrajaya')">Putrajaya</div><div class="combo-opt" onclick="selectVenue('Georgetown, Penang')">Georgetown, Penang</div><div class="combo-opt" onclick="selectVenue('Johor Bahru, Johor')">Johor Bahru, Johor</div><div class="combo-opt" onclick="selectVenue('Ipoh, Perak')">Ipoh, Perak</div><div class="combo-opt" onclick="selectVenue('Shah Alam, Selangor')">Shah Alam, Selangor</div><div class="combo-opt" onclick="selectVenue('Melaka City, Melaka')">Melaka City, Melaka</div><div class="combo-opt" onclick="selectVenue('Kota Kinabalu, Sabah')">Kota Kinabalu, Sabah</div><div class="combo-opt" onclick="selectVenue('Kuching, Sarawak')">Kuching, Sarawak</div><div class="combo-opt" onclick="selectVenue('Kuantan, Pahang')">Kuantan, Pahang</div><div class="combo-opt" onclick="selectVenue('Alor Setar, Kedah')">Alor Setar, Kedah</div><div class="combo-opt" onclick="selectVenue('Seremban, Negeri Sembilan')">Seremban, Negeri Sembilan</div><div class="combo-opt" onclick="selectVenue('Kuala Terengganu, Terengganu')">Kuala Terengganu, Terengganu</div><div class="combo-opt" onclick="selectVenue('Kota Bharu, Kelantan')">Kota Bharu, Kelantan</div><div class="combo-opt" onclick="selectVenue('Kangar, Perlis')">Kangar, Perlis</div><div class="combo-opt" onclick="selectVenue('Labuan')">Labuan</div>
               </div>
             </div>
-            <div class="field"><label>Expected players (Pax) *</label><input type="number" id="pax" min="1" placeholder="Expected players" required oninput="updateDossier()"></div>
+            <div class="field">
+              <label>Expected players (Pax) *</label>
+              <input type="number" id="pax" min="1" placeholder="Expected players" required oninput="updateDossier()">
+              <div id="lowPaxNotice" style="display:none; margin-top:6px; background:#FFFBEB; border:1px solid #FCD34D; color:#92400E; padding:10px 12px; border-radius:var(--radius-xs); font-size:12px; font-weight:600; line-height:1.45;">
+                ⚠️ <b>Below 32 Players:</b> You may proceed with your application (fee will be calculated for actual players), but this event requires <b>additional Admin approval</b>.
+              </div>
+            </div>
             <div class="field full">
               <label>Rating Category (Determines Fee &amp; Deadline) *</label>
               <select id="ratingCategory" required onchange="validateDates(); updateDossier();">
@@ -495,7 +501,7 @@
         </section>
 
         <section class="step" data-step="5">
-          <div class="step-head"><p class="step-eyebrow">Section E</p><h2>Payment & Fee</h2><p>Review the computed MCF registration deposit (Swiss min. 32 pax) and upload proof of transfer.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section E</p><h2>Payment & Fee</h2><p>Review the computed MCF registration deposit based on your expected players and upload proof of transfer.</p></div>
           <div class="fee-box" id="feeCalc">
             <p class="fee-box-label">MCF Registration Fee Due (Clause 3.2 – 3.3)</p>
             <div class="fee-row"><span>Base Registration fee</span><span id="feeBase">RM 0</span></div>
@@ -1096,11 +1102,13 @@ function generateReviewSummary() {
     const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcVal = document.getElementById('tcInput')?.value.trim() || '-';
     const extraArbiters = getAdditionalArbitersList();
     const fpFide = document.getElementById('fairPlayFide')?.value.trim() || '';
+    const paxVal = parseInt(document.getElementById('pax')?.value, 10) || 0;
+    const lowPaxBadge = (paxVal > 0 && paxVal < 32) ? ` <span style="color:#92400E; background:#FFFBEB; border:1px solid #FCD34D; padding:2px 7px; border-radius:99px; font-size:11px; margin-left:6px;">Requires Admin Approval</span>` : '';
     reviewOut.innerHTML = `<div style="background:var(--surface-hover); padding:22px 24px; border-radius:var(--radius); font-size:13px; display:flex; flex-direction:column; gap:12px; border:1px solid var(--border);">
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Event Name</span><b>${document.getElementById('eventName')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Venue</span><b>${document.getElementById('venue')?.value || '-'}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Rating Category / TC</span><b>[${ratingCat}] ${tcVal}</b></div>
-        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Expected Players</span><b>${document.getElementById('pax')?.value || 0} pax</b></div>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Expected Players</span><b>${paxVal} pax${lowPaxBadge}</b></div>
         <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Chief Arbiter FIDE ID</span><b>${document.getElementById('chiefArbiterFide')?.value.trim() || '-'}</b></div>
         ${fpFide ? `<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Fair Play Officer FIDE ID</span><b>${fpFide}</b></div>` : ''}
         ${extraArbiters ? `<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-soft); padding-bottom:10px;"><span style="color:var(--text-muted);">Additional Arbiters</span><b>${extraArbiters}</b></div>` : ''}
@@ -1115,17 +1123,22 @@ function updateDossier() {
     const st = document.getElementById('dateStart')?.value || '', en = document.getElementById('dateEnd')?.value || '';
     const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcRaw = document.getElementById('tcInput')?.value.trim() || '';
     const caFide = document.getElementById('chiefArbiterFide')?.value.trim() || '';
+    const paxVal = parseInt(document.getElementById('pax')?.value, 10) || 0;
+    const lowPaxNotice = document.getElementById('lowPaxNotice');
+    if (lowPaxNotice) lowPaxNotice.style.display = (paxVal > 0 && paxVal < 32) ? 'block' : 'none';
+
     if (document.getElementById('dEventName')) document.getElementById('dEventName').textContent = document.getElementById('eventName')?.value || 'Untitled event';
     if (document.getElementById('dVenue')) document.getElementById('dVenue').textContent = document.getElementById('venue')?.value || '—';
     if (document.getElementById('dDates')) document.getElementById('dDates').textContent = (st && en) ? `${formatLocalDate(st)} - ${formatLocalDate(en)}` : '—';
     if (document.getElementById('dSystem')) document.getElementById('dSystem').textContent = document.getElementById('system')?.value || '—';
     if (document.getElementById('dTC')) document.getElementById('dTC').textContent = tcRaw ? `[${ratingCat}] ${tcRaw}` : ratingCat;
     if (document.getElementById('dArbiter')) document.getElementById('dArbiter').textContent = caFide ? `FIDE ID: ${caFide}` : '—';
+
     const feeObj = computeFee();
     if (document.getElementById('feeRateLabel')) {
         document.getElementById('feeRateLabel').textContent = feeObj.isWaived
             ? `${feeObj.category} — Waived`
-            : (feeObj.isCustom ? `${feeObj.category} — Custom` : `${feeObj.category} — RM${feeObj.perPlayer}/pax`);
+            : (feeObj.isCustom ? `${feeObj.category} — Custom` : `${feeObj.category} — RM${feeObj.perPlayer}/pax × ${feeObj.pax} pax`);
     }
     if (feeObj.isWaived) {
         if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM 0 (No Charge)';
@@ -1137,7 +1150,7 @@ function updateDossier() {
     } else {
         if (document.getElementById('dFee')) document.getElementById('dFee').textContent = 'RM ' + feeObj.total;
         if (document.getElementById('feeBase')) document.getElementById('feeBase').textContent = 'RM ' + feeObj.base;
-        if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'RM ' + (feeObj.perPlayer * Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32));
+        if (document.getElementById('feePerPlayer')) document.getElementById('feePerPlayer').textContent = 'RM ' + (feeObj.perPlayer * feeObj.pax);
         if (document.getElementById('feeTotal')) document.getElementById('feeTotal').textContent = 'RM ' + feeObj.total;
     }
 }
@@ -1146,17 +1159,17 @@ function computeFee() {
     const sys = document.getElementById('system')?.value || "", notice = document.getElementById('nonSwissNotice');
     if (notice) notice.style.display = ["Round Robin","Double RR","Scheveningen","Schiller","Skalitza"].includes(sys) ? 'block' : 'none';
     const ratingCat = document.getElementById('ratingCategory')?.value || "Standard";
+    const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 0);
 
     if (['admin', 'core_admin'].includes(currentUserProfile.role)) {
-        return { base: 0, perPlayer: 0, total: 0, category: ratingCat, isCustom: false, isWaived: true };
+        return { base: 0, perPlayer: 0, pax, total: 0, category: ratingCat, isCustom: false, isWaived: true };
     }
 
     const perPlayer = (ratingCat === "Rapid" || ratingCat === "Blitz") ? 3 : 10;
-    if (sys && sys !== "Swiss") return { base:0, perPlayer:0, total:0, category:ratingCat, isCustom:true, isWaived:false };
+    if (sys && sys !== "Swiss") return { base:0, perPlayer:0, pax, total:0, category:ratingCat, isCustom:true, isWaived:false };
 
-    const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
     const base = currentUserProfile.role === 'state_admin' ? 200 : 300;
-    return { base, perPlayer, total: base + (perPlayer * pax), category:ratingCat, isCustom:false, isWaived:false };
+    return { base, perPlayer, pax, total: base + (perPlayer * pax), category:ratingCat, isCustom:false, isWaived:false };
 }
 
 document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
@@ -1206,6 +1219,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             const extraContainer = document.getElementById('additionalArbitersList');
             if (extraContainer) extraContainer.innerHTML = '';
             if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
+            if (document.getElementById('lowPaxNotice')) document.getElementById('lowPaxNotice').style.display = 'none';
             showView('organizer-dash'); fetchDossiers();
         } else alert("Submission error: " + (result.message || 'Unknown error'));
     } catch (err) { alert("Connection Error: " + err.message); }
@@ -1239,6 +1253,10 @@ function getStatusIcon(status) {
 function renderStatusBadges(app) {
     let html = `<div style="display:flex; flex-direction:column; gap:5px; align-items:flex-start;">`;
     html += `<span class="status-pill" style="${getBadgeStyle(app.status)}"><span class="material-symbols-outlined" style="font-size:14px;">${getStatusIcon(app.status)}</span> ${app.status}</span>`;
+
+    if (Number(app.pax) > 0 && Number(app.pax) < 32 && app.status !== 'APPROVED' && app.status !== 'REJECTED') {
+        html += `<span class="status-pill" style="background:#FFFBEB; color:#92400E; border:1px solid #FCD34D; font-size:10px; padding:3px 9px;"><span class="material-symbols-outlined" style="font-size:13px;">gavel</span> &lt;32 Pax (Admin Approval Req.)</span>`;
+    }
 
     if (app.status === 'REJECTED' && app.rejectReason) {
         html += `<div style="font-size:11px; color:#991B1B; background:#FEF2F2; border:1px solid #FECACA; padding:5px 8px; border-radius:6px; max-width:260px; line-height:1.4;"><b>Reason:</b> ${app.rejectReason}<br><span style="color:#B91C1C; font-weight:600;">Please resubmit a new application.</span></div>`;
@@ -1505,8 +1523,15 @@ window.openDrawer = function(id) {
         <p style="margin:0; font-size:12px; color:#991B1B; font-weight:600;">Please address the issue above and submit a new application.</p>
     </div>` : '';
 
+    const lowPaxBannerHtml = (Number(t.pax) > 0 && Number(t.pax) < 32) ? `
+    <div style="background:#FFFBEB; border:1px solid #FCD34D; border-left:4px solid var(--warning); border-radius:var(--radius); padding:14px 18px; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:8px; color:#92400E; font-weight:800; font-size:13px; margin-bottom:4px;"><span class="material-symbols-outlined" style="font-size:18px;">gavel</span> Below 32 Players (${t.pax} pax) — Additional Admin Approval Required</div>
+        <p style="margin:0; font-size:12px; color:#78350F; line-height:1.5;">Fee is calculated based on actual ${t.pax} expected players. Admin confirmation is required to approve this exception.</p>
+    </div>` : '';
+
     document.getElementById('drawerContent').innerHTML = `
     ${rejectBannerHtml}
+    ${lowPaxBannerHtml}
     <div style="background:var(--surface-hover); padding:20px; border:1px solid var(--border); border-radius:var(--radius); margin-bottom:28px; position:relative; overflow:hidden;">
         <div style="position:absolute; top:0; left:0; width:4px; height:100%; background:var(--primary);"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;"><span style="font-size:11px; text-transform:uppercase; color:var(--text-muted); font-weight:700; letter-spacing:0.08em; display:flex; align-items:center; gap:6px;"><span class="material-symbols-outlined" style="font-size:16px;">receipt_long</span> Payment Audit</span><span class="status-pill" style="${getBadgeStyle(t.status)}">${t.status}</span></div>
@@ -1697,6 +1722,10 @@ window.promptRejectFinance = async function(id) {
 
 window.changeStatus = async function(newStatus, reason = '') {
     if (!selectedId) { showToast("Error: No application selected."); return; }
+    const targetItem = applications.find(x => x.id === selectedId);
+    if (targetItem && (newStatus === 'APPROVED' || newStatus === 'PENDING MCF ADMIN APPROVAL') && Number(targetItem.pax) > 0 && Number(targetItem.pax) < 32) {
+        if (!confirm(`⚠️ This tournament has fewer than 32 players (${targetItem.pax} pax).\n\nConfirm additional Admin approval for this exception?`)) return;
+    }
     const footerBtns = document.querySelectorAll('#drawerFooter button');
     footerBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
     showToast("Saving status...");
@@ -1704,9 +1733,9 @@ window.changeStatus = async function(newStatus, reason = '') {
         const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'updateDossierStatus', id:selectedId, status:newStatus, reason }) })).json();
         footerBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
         if (res && res.status === 'success') {
-            logActivity('DOSSIER', 'UPDATE_STATUS', selectedId, newStatus === 'REJECTED' ? `Rejected — Reason: ${reason}` : `Changed status to ${newStatus}`);
-            const item = applications.find(x => x.id === selectedId);
-            if (item) { item.status = newStatus; item.rejectReason = newStatus === 'REJECTED' ? reason : ''; }
+            const extraNote = (targetItem && Number(targetItem.pax) > 0 && Number(targetItem.pax) < 32 && newStatus !== 'REJECTED') ? ' (<32 pax exception approved)' : '';
+            logActivity('DOSSIER', 'UPDATE_STATUS', selectedId, newStatus === 'REJECTED' ? `Rejected — Reason: ${reason}` : `Changed status to ${newStatus}${extraNote}`);
+            if (targetItem) { targetItem.status = newStatus; targetItem.rejectReason = newStatus === 'REJECTED' ? reason : ''; }
             updateAdminCounts(); renderAdminTable(); updateOrgCounts(); renderOrgTable();
             closeDrawer(); showToast("✓ Status updated to " + newStatus); fetchDossiers();
         } else showToast("Error: " + (res.message || "Unknown error"));
@@ -1725,7 +1754,7 @@ window.generateDossierPDF = function(id) {
     drawSection("1. Compliance & General Details");
     printRow("Application ID", app.id); printRow("Approval Status", app.status); if (app.status === 'REJECTED' && app.rejectReason) printRow("Rejection Reason", app.rejectReason); printRow("Event Name", app.eventName); printRow("Venue & State", `${app.venue || '-'}, ${app.state || '-'}`); printRow("Organizer Category", app.orgCategory); printRow("FIDE Laws Followed", app.fideLaws); printRow("National Championship (1.43a)", app.natChampionship); printRow("Title Norms Available", `${app.titleNorms} (${app.normAvailable || 'No'})`); printRow("Players >2700 / Female >2500", app.highRatedPlayers || 'No'); printRow("Direct Title Events", app.directTitle); printRow("Tournament Type", app.tourneyType); printRow("Start Date", formatLocalDate(app.startDate)); printRow("End Date", formatLocalDate(app.endDate));
     drawSection("2. Format & Technical Specifications");
-    printRow("Expected Players", app.pax); printRow("Total Prize Fund", app.prizeFund); printRow("Tournament System", app.system); printRow("Number of Rounds Reported", app.rounds); printRow("Multiple Round Days", app.multiRoundDays); printRow("Time Control Category", app.timeControl); printRow("Pairing Software", app.software); printRow("1st Tiebreak Method", app.tb1); printRow("2nd Tiebreak Method", app.tb2); printRow("3rd Tiebreak Method", app.tb3 || '-');
+    printRow("Expected Players", app.pax + (Number(app.pax) > 0 && Number(app.pax) < 32 ? " (<32 Pax - Admin Approval Required)" : "")); printRow("Total Prize Fund", app.prizeFund); printRow("Tournament System", app.system); printRow("Number of Rounds Reported", app.rounds); printRow("Multiple Round Days", app.multiRoundDays); printRow("Time Control Category", app.timeControl); printRow("Pairing Software", app.software); printRow("1st Tiebreak Method", app.tb1); printRow("2nd Tiebreak Method", app.tb2); printRow("3rd Tiebreak Method", app.tb3 || '-');
     drawSection("3. Officials & Arbiters");
     printRow("Chief Arbiter (FIDE ID)", formatArbiterField(app.chiefArbiter, app.chiefArbiterFide)); printRow("Deputy Chief Arbiter (FIDE ID)", formatArbiterField(app.deputyArbiter, app.deputyArbiterFide)); printRow("Pairing Arbiter (FIDE ID)", formatArbiterField(app.pairingArbiter, app.pairingArbiterFide)); printRow("Fair Play Officer (FIDE ID)", formatArbiterField(app.fairPlay, app.fairPlayFide)); printRow("Additional Arbiters (FIDE IDs)", app.otherArbiters || 'None'); printRow("Chief Organizer / Association", app.chiefOrg || '-'); printRow("Organizing Body", `${app.orgBody || '-'} (FIDE ID: ${app.orgBodyFide || '-'})`);
     drawSection("4. Additional Info, Payment & Declaration");
