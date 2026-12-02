@@ -360,7 +360,7 @@
     <div class="stage-inner">
       <form id="wizard" novalidate>
         <section class="step active" data-step="1">
-          <div class="step-head"><p class="step-eyebrow">Section A</p><h2>Compliance & General Details</h2><p>Confirm FIDE compliance flags and core tournament identity.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section A</p><h2>Compliance & General Details</h2><p>Confirm FIDE compliance flags, rating category, and core tournament dates.</p></div>
           <div class="field-grid" style="display:flex; flex-direction:column; gap:16px;">
             <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkFideLaws" checked required><label for="chkFideLaws" style="font-size:13px; font-weight:500; cursor:pointer;">FIDE Laws to be followed *</label></div>
             <div class="field full" style="flex-direction:row; align-items:center; gap:10px;"><input type="checkbox" id="chkNatChampionship"><label for="chkNatChampionship" style="font-size:13px; font-weight:500; cursor:pointer;">National Championship 1.43a (Check if National Championship)</label></div>
@@ -385,6 +385,14 @@
               </div>
             </div>
             <div class="field"><label>Expected players (Pax) *</label><input type="number" id="pax" min="1" placeholder="Expected players" required oninput="updateDossier()"></div>
+            <div class="field full">
+              <label>Rating Category (Determines Fee &amp; Deadline) *</label>
+              <select id="ratingCategory" required onchange="validateDates(); updateDossier();">
+                <option value="Standard">Standard (RM10/player &bull; 14-day advance deadline)</option>
+                <option value="Rapid">Rapid (RM3/player &bull; 7-day advance deadline)</option>
+                <option value="Blitz">Blitz (RM3/player &bull; 7-day advance deadline)</option>
+              </select>
+            </div>
             <div class="field-grid">
               <div class="field"><label>Start date *</label><input type="date" id="dateStart" required onchange="validateDates(); updateDossier();"></div>
               <div class="field"><label>End date *</label><input type="date" id="dateEnd" required onchange="validateDates(); updateDossier();"></div>
@@ -398,15 +406,10 @@
           <div class="field-grid">
             <div class="field full">
               <label>Organizer Category (Fee Schedule - Clause 3.3) *</label>
-              <select id="orgCategory" required onchange="toggleAffiliateLetter(); updateDossier();">
+              <select id="orgCategory" required onchange="updateDossier()">
                 <option value="Independent Organizer">Independent Organizer (Reg Fee: RM300)</option>
-                <option value="State Affiliate Organizer">State Affiliate Organizer (RM200 for State/MCF Admin accounts only; RM300 for Organizers)</option>
+                <option value="State Affiliate Organizer" id="optStateAffiliate">State Affiliate Organizer (Reg Fee: RM200 — State/MCF Account Only)</option>
               </select>
-            </div>
-            <div class="field full" id="affiliateLetterField" style="display:none; background:var(--primary-light); padding:18px 20px; border-radius:var(--radius); border:1px solid var(--primary-border);">
-              <label style="font-weight:600; color:var(--primary-hover); margin-bottom:6px;">State Affiliate Endorsement / Authorization Letter *</label>
-              <input type="file" id="affiliateLetterUpload" accept="image/*,.pdf" style="background:#FFF;">
-              <p style="font-size:12px; color:var(--text-muted); margin:6px 0 0;">Please attach the official endorsement letter from the State Chess Association. <b>Note:</b> Standard Organizer accounts are still charged the RM300 base registration fee; the RM200 rate applies exclusively to verified State Admin and MCF Admin accounts.</p>
             </div>
             <div class="field full">
               <label>Tournament System *</label>
@@ -453,16 +456,8 @@
         </section>
 
         <section class="step" data-step="4">
-          <div class="step-head"><p class="step-eyebrow">Section D</p><h2>Time Control & Settings</h2><p>Select the FIDE rating category, clock specification, pairing engine, and player limits.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section D</p><h2>Time Control & Settings</h2><p>Specify clock settings, pairing engine, and player eligibility limits.</p></div>
           <div class="field-grid" style="display:flex; flex-direction:column; gap:18px;">
-            <div class="field full">
-              <label>Rating Category (Determines Fee &amp; Deadline) *</label>
-              <select id="ratingCategory" required onchange="validateDates(); updateDossier();">
-                <option value="Standard">Standard (RM10/player &bull; 14-day advance deadline)</option>
-                <option value="Rapid">Rapid (RM3/player &bull; 7-day advance deadline)</option>
-                <option value="Blitz">Blitz (RM3/player &bull; 7-day advance deadline)</option>
-              </select>
-            </div>
             <div class="field full combo"><label>Time Control Specification *</label><input type="text" id="tcInput" class="combo-input" placeholder="e.g. 90 mins + 30 sec increment, or 15+10..." required oninput="updateDossier()"></div>
             <div class="field full"><label>Pairing Software *</label><select id="software"><option value="ChessManager">ChessManager</option><option value="Swiss Manager">Swiss Manager</option><option value="Vega">Vega</option><option value="Tornelo">Tornelo</option><option value="Other">Other</option></select></div>
             <div class="field full"><label>Max Rating Limit (optional)</label><input type="text" id="maxRatingCond" placeholder="No limit"></div>
@@ -493,10 +488,9 @@
         </section>
 
         <section class="step" data-step="8">
-          <div class="step-head"><p class="step-eyebrow">Section H</p><h2>Declaration</h2><p>Sign and date your submission to certify accuracy under MCF regulations.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section H</p><h2>Declaration</h2><p>Type your full name to certify accuracy under MCF regulations. The submission date is recorded automatically.</p></div>
           <div class="field-grid">
-            <div class="field"><label>Signed Name *</label><input type="text" id="signName" placeholder="Full name" required></div>
-            <div class="field"><label>Date *</label><input type="date" id="signDate" required></div>
+            <div class="field full"><label>Signed Name *</label><input type="text" id="signName" placeholder="Full name" required></div>
           </div>
         </section>
 
@@ -698,6 +692,10 @@ function formatLogTime(log) {
     } catch (e) { return "—"; }
 }
 
+function getTodayMalaysiaDate() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
+}
+
 function listenForLogs() {
     db.collection("activity_logs").orderBy("createdAt", "desc").limit(200).onSnapshot((snapshot) => {
         activityLogs = [];
@@ -805,12 +803,14 @@ function toggleNormFields() {
     if (chk && wrap) wrap.style.display = chk.checked ? 'block' : 'none';
 }
 
-function toggleAffiliateLetter() {
-    const orgCat = document.getElementById('orgCategory')?.value || '';
-    const field = document.getElementById('affiliateLetterField'), fileInput = document.getElementById('affiliateLetterUpload');
-    const isStateAffiliate = orgCat.includes('State Affiliate');
-    if (field) field.style.display = isStateAffiliate ? 'block' : 'none';
-    if (fileInput) fileInput.required = isStateAffiliate;
+function syncOrgCategoryByRole() {
+    const orgCatSel = document.getElementById('orgCategory');
+    const optState = document.getElementById('optStateAffiliate');
+    if (!orgCatSel || !optState) return;
+    const isStateOrMcfAdmin = ['state_admin', 'admin', 'core_admin'].includes(currentUserProfile.role);
+    optState.style.display = isStateOrMcfAdmin ? '' : 'none';
+    optState.disabled = !isStateOrMcfAdmin;
+    orgCatSel.value = isStateOrMcfAdmin ? 'State Affiliate Organizer' : 'Independent Organizer';
 }
 
 function showView(viewId) {
@@ -913,7 +913,7 @@ document.getElementById('btnGoAdminView')?.addEventListener('click', () => showV
 document.getElementById('btnNewAppDash')?.addEventListener('click', () => {
     currentStepIndex = 0;
     if (currentUserProfile.state && document.getElementById('orgState')) document.getElementById('orgState').value = currentUserProfile.state;
-    toggleAffiliateLetter(); updateWizardView(); updateDossier(); showView('organizer-wizard');
+    syncOrgCategoryByRole(); updateWizardView(); updateDossier(); showView('organizer-wizard');
 });
 document.getElementById('btnCancelWizard')?.addEventListener('click', () => showView('organizer-dash'));
 
@@ -1028,7 +1028,9 @@ function computeFee() {
     const perPlayer = (ratingCat === "Rapid" || ratingCat === "Blitz") ? 3 : 10;
     if (sys && sys !== "Swiss") return { base:0, perPlayer:0, total:0, category:ratingCat, isCustom:true };
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
-    const base = ['state_admin','admin','core_admin'].includes(currentUserProfile.role) ? 200 : 300;
+    const isAdminRole = ['state_admin','admin','core_admin'].includes(currentUserProfile.role);
+    const orgCat = document.getElementById('orgCategory')?.value || 'Independent Organizer';
+    const base = (isAdminRole && orgCat.includes('State Affiliate')) ? 200 : 300;
     return { base, perPlayer, total: base + (perPlayer * pax), category:ratingCat, isCustom:false };
 }
 
@@ -1036,7 +1038,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
     showToast("Uploading files & submitting dossier...");
     const btn = document.getElementById('submitAppBtn'); btn.disabled = true; btn.innerHTML = `<span class="material-symbols-outlined">hourglass_top</span> Submitting...`;
     try {
-        const [receiptFile, posterFile, affiliateFile] = await Promise.all([readFileAsDataURL('receiptUpload'), readFileAsDataURL('posterUpload'), readFileAsDataURL('affiliateLetterUpload')]);
+        const [receiptFile, posterFile] = await Promise.all([readFileAsDataURL('receiptUpload'), readFileAsDataURL('posterUpload')]);
         const directTitles = [];
         if (document.getElementById('chkWorldEvent')?.checked) directTitles.push('World event');
         if (document.getElementById('chkAsianEvent')?.checked) directTitles.push('Asian event');
@@ -1063,14 +1065,14 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             totalFee:computeFee().total, paymentRef:document.getElementById('paymentRef')?.value.trim() || '',
             contactEmail:currentUserProfile.email || '', organizerEmail:currentUserProfile.email || '',
             fileData:receiptFile.data, fileName:receiptFile.name, posterData:posterFile.data, posterFileName:posterFile.name,
-            affiliateLetterData:affiliateFile.data, affiliateLetterName:affiliateFile.name,
-            obj1:document.getElementById('obj1')?.value.trim() || '', signName:document.getElementById('signName')?.value.trim() || '', signDate:document.getElementById('signDate')?.value || ''
+            affiliateLetterData:"", affiliateLetterName:"",
+            obj1:document.getElementById('obj1')?.value.trim() || '', signName:document.getElementById('signName')?.value.trim() || '', signDate:getTodayMalaysiaDate()
         };
         const result = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) })).json();
         if (result && result.status === 'success') {
             logActivity('DOSSIER', 'SUBMIT_DOSSIER', result.id, `${payload.eventName} (${payload.state}, ${ratingCat}, ${payload.pax} pax)`);
             showToast("✓ Application successfully submitted!");
-            document.getElementById('wizard')?.reset(); toggleNormFields(); toggleAffiliateLetter();
+            document.getElementById('wizard')?.reset(); toggleNormFields(); syncOrgCategoryByRole();
             if (document.getElementById('deadlineWarning')) document.getElementById('deadlineWarning').style.display = 'none';
             showView('organizer-dash'); fetchDossiers();
         } else alert("Submission error: " + (result.message || 'Unknown error'));
@@ -1380,7 +1382,6 @@ window.openDrawer = function(id) {
             <div><span style="color:var(--text-muted); font-size:10px; font-weight:700; text-transform:uppercase; display:block; margin-bottom:4px;">Calculated Fee</span><b style="font-size:22px; color:var(--text-main); font-weight:800;">RM ${t.fee || 0}</b><div style="font-size:12px; color:var(--text-muted); margin-top:3px;">Ref: ${t.paymentRef || '-'}</div></div>
             <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
                 ${t.receiptUrl && t.receiptUrl.startsWith('http') ? `<a href="${t.receiptUrl}" target="_blank" class="btn btn-ghost" style="padding:8px 14px; font-size:12px;"><span class="material-symbols-outlined">open_in_new</span> Open Receipt</a>` : `<span style="font-size:12px; color:var(--text-muted); font-style:italic;">No Receipt</span>`}
-                ${t.affiliateLetterUrl && t.affiliateLetterUrl.startsWith('http') ? `<a href="${t.affiliateLetterUrl}" target="_blank" class="btn btn-ghost" style="padding:6px 12px; font-size:11px;"><span class="material-symbols-outlined" style="font-size:15px;">verified_user</span> Affiliate Letter</a>` : ''}
             </div>
         </div>
         ${t.receiptUrl && t.receiptUrl.startsWith('http') ? `<div style="margin-top:16px;"><span style="color:var(--text-muted); font-size:11px; font-weight:700; text-transform:uppercase; display:block; margin-bottom:8px;">Receipt Preview</span><div style="background:white; border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; padding:10px; text-align:center;"><img src="${previewUrl}" alt="Payment Receipt" style="max-width:100%; max-height:240px; object-fit:contain; border-radius:6px;" onerror="this.onerror=null; this.src='https://placehold.co/600x400?text=Preview+Not+Available';"></div></div>` : ''}
