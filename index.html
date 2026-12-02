@@ -402,14 +402,15 @@
         </section>
 
         <section class="step" data-step="2">
-          <div class="step-head"><p class="step-eyebrow">Section B</p><h2>Format & Organizer Category</h2><p>Specify organizer classification, playing system, prize fund, and round count.</p></div>
+          <div class="step-head"><p class="step-eyebrow">Section B</p><h2>Format & Organizer Category</h2><p>Verify your auto-assigned organizer classification, then specify playing system, prize fund, and round count.</p></div>
           <div class="field-grid">
             <div class="field full">
-              <label>Organizer Category (Fee Schedule - Clause 3.3) *</label>
-              <select id="orgCategory" required onchange="updateDossier()">
-                <option value="Independent Organizer">Independent Organizer (Reg Fee: RM300)</option>
-                <option value="State Affiliate Organizer" id="optStateAffiliate">State Affiliate Organizer (Reg Fee: RM200 — State/MCF Account Only)</option>
-              </select>
+              <label>Organizer Category (Auto-Assigned by Account Role — Clause 3.3)</label>
+              <input type="hidden" id="orgCategory" value="Independent Organizer">
+              <div id="orgCategoryDisplay" style="background:var(--surface-hover); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span id="orgCategoryLabel" style="font-size:14px; font-weight:700; color:var(--text-main);">Independent Organizer</span>
+                <span id="orgCategoryFeeBadge" class="status-pill" style="background:#EFF6FF; color:#1E40AF; border:1px solid #BFDBFE;">Base Reg Fee: RM300</span>
+              </div>
             </div>
             <div class="field full">
               <label>Tournament System *</label>
@@ -804,13 +805,20 @@ function toggleNormFields() {
 }
 
 function syncOrgCategoryByRole() {
-    const orgCatSel = document.getElementById('orgCategory');
-    const optState = document.getElementById('optStateAffiliate');
-    if (!orgCatSel || !optState) return;
-    const isStateOrMcfAdmin = ['state_admin', 'admin', 'core_admin'].includes(currentUserProfile.role);
-    optState.style.display = isStateOrMcfAdmin ? '' : 'none';
-    optState.disabled = !isStateOrMcfAdmin;
-    orgCatSel.value = isStateOrMcfAdmin ? 'State Affiliate Organizer' : 'Independent Organizer';
+    const isAdminRole = ['state_admin', 'admin', 'core_admin'].includes(currentUserProfile.role);
+    const categoryValue = isAdminRole ? 'State Affiliate Organizer' : 'Independent Organizer';
+    const hiddenInput = document.getElementById('orgCategory');
+    const labelEl = document.getElementById('orgCategoryLabel');
+    const badgeEl = document.getElementById('orgCategoryFeeBadge');
+
+    if (hiddenInput) hiddenInput.value = categoryValue;
+    if (labelEl) labelEl.textContent = categoryValue;
+    if (badgeEl) {
+        badgeEl.textContent = isAdminRole ? 'Base Reg Fee: RM200' : 'Base Reg Fee: RM300';
+        badgeEl.style.background = isAdminRole ? '#ECFDF5' : '#EFF6FF';
+        badgeEl.style.color = isAdminRole ? '#065F46' : '#1E40AF';
+        badgeEl.style.borderColor = isAdminRole ? '#6EE7B7' : '#BFDBFE';
+    }
 }
 
 function showView(viewId) {
@@ -1029,8 +1037,7 @@ function computeFee() {
     if (sys && sys !== "Swiss") return { base:0, perPlayer:0, total:0, category:ratingCat, isCustom:true };
     const pax = Math.max(parseInt(document.getElementById('pax')?.value, 10) || 0, 32);
     const isAdminRole = ['state_admin','admin','core_admin'].includes(currentUserProfile.role);
-    const orgCat = document.getElementById('orgCategory')?.value || 'Independent Organizer';
-    const base = (isAdminRole && orgCat.includes('State Affiliate')) ? 200 : 300;
+    const base = isAdminRole ? 200 : 300;
     return { base, perPlayer, total: base + (perPlayer * pax), category:ratingCat, isCustom:false };
 }
 
