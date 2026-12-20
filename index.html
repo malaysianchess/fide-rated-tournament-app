@@ -791,7 +791,6 @@ const steps = ["1","2","3","4","5","6","7","8","review"];
 window.renderStateAnalytics = function() {
     const scope = document.getElementById('analyticsStateScope')?.value || 'active';
 
-    // Map state admins by state
     const adminsByState = {};
     ALL_STATES.forEach(s => { adminsByState[s] = []; });
     const stateAdmins = usersList.filter(u => u.role === 'state_admin');
@@ -801,7 +800,6 @@ window.renderStateAnalytics = function() {
         adminsByState[st].push(u.name || u.email);
     });
 
-    // Aggregate applications by state
     const statsByState = {};
     ALL_STATES.forEach(s => { statsByState[s] = { approved: 0, pending: 0, rejected: 0, total: 0 }; });
     applications.forEach(app => {
@@ -836,7 +834,6 @@ window.renderStateAnalytics = function() {
     const pendingData = labels.map(st => statsByState[st].pending);
     const rejectedData = labels.map(st => statsByState[st].rejected);
 
-    // 1. Stacked Bar Chart
     const barCanvas = document.getElementById('stateBarChart');
     if (barCanvas && typeof Chart !== 'undefined') {
         if (stateBarChartInstance) stateBarChartInstance.destroy();
@@ -862,7 +859,6 @@ window.renderStateAnalytics = function() {
         });
     }
 
-    // 2. Doughnut Chart
     const doughnutCanvas = document.getElementById('stateDoughnutChart');
     if (doughnutCanvas && typeof Chart !== 'undefined') {
         if (stateDoughnutChartInstance) stateDoughnutChartInstance.destroy();
@@ -886,7 +882,6 @@ window.renderStateAnalytics = function() {
         });
     }
 
-    // 3. Breakdown Table
     const tbody = document.getElementById('tableBodyAnalytics');
     if (tbody) {
         tbody.innerHTML = '';
@@ -1386,9 +1381,24 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
         const titleNormsChecked = document.getElementById('chkTitleNorms')?.checked;
         const ratingCat = document.getElementById('ratingCategory')?.value || 'Standard', tcRaw = document.getElementById('tcInput')?.value.trim() || '';
         const isMcfOrCore = ['admin','core_admin'].includes(currentUserProfile.role);
+        const targetState = document.getElementById('orgState')?.value || currentUserProfile.state || 'Selangor';
+
+        let stateAdminEmails = [];
+        try {
+            const snap = await db.collection('users')
+                .where('role', '==', 'state_admin')
+                .where('state', '==', targetState)
+                .get();
+            snap.forEach(d => { if (d.data().email) stateAdminEmails.push(d.data().email); });
+        } catch (e) { console.log("State admin lookup error:", e); }
+
         const payload = {
-            action:'submitDossier', eventName:document.getElementById('eventName')?.value.trim() || '', venue:document.getElementById('venue')?.value.trim() || '',
-            state:document.getElementById('orgState')?.value || currentUserProfile.state || 'Selangor', orgCategory:document.getElementById('orgCategory')?.value || 'Independent Organizer',
+            action:'submitDossier',
+            notifyEmails: stateAdminEmails,
+            submittedByName: currentUserProfile.name || currentUserProfile.email || '',
+            portalUrl: window.location.origin + window.location.pathname,
+            eventName:document.getElementById('eventName')?.value.trim() || '', venue:document.getElementById('venue')?.value.trim() || '',
+            state:targetState, orgCategory:document.getElementById('orgCategory')?.value || 'Independent Organizer',
             fideLaws:document.getElementById('chkFideLaws')?.checked ? 'Yes' : 'No', natChampionship:document.getElementById('chkNatChampionship')?.checked ? 'Yes' : 'No',
             titleNorms:titleNormsChecked ? 'Yes' : 'No', normAvailable:titleNormsChecked ? (document.getElementById('normAvailable')?.value || '') : '',
             highRatedPlayers:document.getElementById('chkHighRated')?.checked ? 'Yes' : 'No', directTitle:directTitles.length ? directTitles.join(', ') : 'None',
@@ -1941,8 +1951,33 @@ window.changeStatus = async function(newStatus, reason = '') {
     const footerBtns = document.querySelectorAll('#drawerFooter button');
     footerBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
     showToast("Saving status...");
+
+    let mcfAdminEmails = [];
+    if (newStatus === 'PENDING MCF ADMIN APPROVAL') {
+        try {
+            const snap = await db.collection('users')
+                .where('role', 'in', ['admin', 'core_admin'])
+                .get();
+            snap.forEach(d => { if (d.data().email) mcfAdminEmails.push(d.data().email); });
+        } catch (e) { console.log("MCF admin lookup error:", e); }
+        if (!mcfAdminEmails.includes(CORE_ADMIN_EMAIL)) mcfAdminEmails.push(CORE_ADMIN_EMAIL);
+    }
+
     try {
-        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'updateDossierStatus', id:selectedId, status:newStatus, reason }) })).json();
+        const res = await (await fetch(SCRIPT_URL, {
+            method:'POST',
+            headers:{"Content-Type":"text/plain;charset=utf-8"},
+            body:JSON.stringify({
+                action:'updateDossierStatus',
+                id:selectedId,
+                status:newStatus,
+                reason,
+                notifyEmails: mcfAdminEmails,
+                actorName: currentUserProfile.name || currentUserProfile.email || '',
+                actorEmail: currentUserProfile.email || '',
+                portalUrl: window.location.origin + window.location.pathname
+            })
+        })).json();
         footerBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
         if (res && res.status === 'success') {
             const extraNote = (targetItem && Number(targetItem.pax) > 0 && Number(targetItem.pax) < 32 && newStatus !== 'REJECTED') ? ' (<32 pax exception approved)' : '';
