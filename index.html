@@ -787,6 +787,20 @@ let currentUserProfile = { uid:"", email:"", role:"", name:"", phone:"", state:"
 let currentStepIndex = 0;
 const steps = ["1","2","3","4","5","6","7","8","review"];
 
+function getPortalUrl() {
+    return window.location.origin + window.location.pathname;
+}
+
+async function getMcfAdminEmails() {
+    let emails = [];
+    try {
+        const snap = await db.collection('users').where('role', 'in', ['admin', 'core_admin']).get();
+        snap.forEach(d => { if (d.data().email) emails.push(d.data().email); });
+    } catch (e) { console.log("MCF admin lookup error:", e); }
+    if (!emails.includes(CORE_ADMIN_EMAIL)) emails.push(CORE_ADMIN_EMAIL);
+    return emails;
+}
+
 // ================= STATE ADMIN ANALYTICS (CHARTS) =================
 window.renderStateAnalytics = function() {
     const scope = document.getElementById('analyticsStateScope')?.value || 'active';
@@ -1396,7 +1410,7 @@ document.getElementById('submitAppBtn')?.addEventListener('click', async () => {
             action:'submitDossier',
             notifyEmails: stateAdminEmails,
             submittedByName: currentUserProfile.name || currentUserProfile.email || '',
-            portalUrl: window.location.origin + window.location.pathname,
+            portalUrl: getPortalUrl(),
             eventName:document.getElementById('eventName')?.value.trim() || '', venue:document.getElementById('venue')?.value.trim() || '',
             state:targetState, orgCategory:document.getElementById('orgCategory')?.value || 'Independent Organizer',
             fideLaws:document.getElementById('chkFideLaws')?.checked ? 'Yes' : 'No', natChampionship:document.getElementById('chkNatChampionship')?.checked ? 'Yes' : 'No',
@@ -1833,9 +1847,23 @@ window.uploadTunFile = async function(id) {
     const fileInput = document.getElementById('tunUploadInput');
     if (!fileInput || fileInput.files.length === 0) { showToast("Please select a file first."); return; }
     showToast("Uploading tournament report...");
-    const tunFile = await readFileAsDataURL('tunUploadInput');
+    const [tunFile, mcfAdminEmails] = await Promise.all([
+        readFileAsDataURL('tunUploadInput'),
+        getMcfAdminEmails()
+    ]);
     try {
-        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'submitTunFile', id, fileData:tunFile.data, fileName:tunFile.name }) })).json();
+        const res = await (await fetch(SCRIPT_URL, {
+            method:'POST',
+            headers:{"Content-Type":"text/plain;charset=utf-8"},
+            body:JSON.stringify({
+                action:'submitTunFile',
+                id,
+                fileData:tunFile.data,
+                fileName:tunFile.name,
+                notifyEmails: mcfAdminEmails,
+                portalUrl: getPortalUrl()
+            })
+        })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'UPLOAD_REPORT', id, `Uploaded ${tunFile.name}`);
             showToast("✓ Tournament report uploaded successfully!");
@@ -1850,7 +1878,11 @@ window.promptRejectTun = async function(id) {
     if (reason === null) return; if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
     showToast("Submitting rejection comment...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'updateTunStatus', id, status:'REJECTED', reason }) })).json();
+        const res = await (await fetch(SCRIPT_URL, {
+            method:'POST',
+            headers:{"Content-Type":"text/plain;charset=utf-8"},
+            body:JSON.stringify({ action:'updateTunStatus', id, status:'REJECTED', reason, portalUrl: getPortalUrl() })
+        })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'REJECT_REPORT', id, `Reason: ${reason}`);
             showToast("✓ Report rejected with comments.");
@@ -1872,7 +1904,11 @@ window.promptFinanceAdjustment = function(id) {
 window.submitFinanceActionToSheet = async function(id, actionType, comment) {
     showToast("Saving adjustment...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'submitFinanceAdjustment', id, actionType, comment }) })).json();
+        const res = await (await fetch(SCRIPT_URL, {
+            method:'POST',
+            headers:{"Content-Type":"text/plain;charset=utf-8"},
+            body:JSON.stringify({ action:'submitFinanceAdjustment', id, actionType, comment, portalUrl: getPortalUrl() })
+        })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'FINANCE_' + actionType, id, comment || 'No comment');
             showToast("✓ Adjustment recorded successfully!");
@@ -1917,7 +1953,11 @@ window.toggleFinanceApproval = async function(id, isChecked) {
     const newStatus = isChecked ? 'APPROVED' : 'PENDING';
     showToast(isChecked ? "Approving balance adjustment..." : "Reverting adjustment to pending...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'approveFinanceAdjustment', id, financeStatus:newStatus }) })).json();
+        const res = await (await fetch(SCRIPT_URL, {
+            method:'POST',
+            headers:{"Content-Type":"text/plain;charset=utf-8"},
+            body:JSON.stringify({ action:'approveFinanceAdjustment', id, financeStatus:newStatus, portalUrl: getPortalUrl() })
+        })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'FINANCE_' + newStatus, id, isChecked ? 'Approved balance adjustment' : 'Reverted to pending');
             showToast(isChecked ? "✓ Balance adjustment approved!" : "Adjustment marked as pending.");
@@ -1932,7 +1972,11 @@ window.promptRejectFinance = async function(id) {
     if (reason === null) return; if (!reason.trim()) { alert("Rejection reason cannot be empty."); return; }
     showToast("Submitting rejection comment...");
     try {
-        const res = await (await fetch(SCRIPT_URL, { method:'POST', headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({ action:'approveFinanceAdjustment', id, financeStatus:'REJECTED', reason:reason.trim() }) })).json();
+        const res = await (await fetch(SCRIPT_URL, {
+            method:'POST',
+            headers:{"Content-Type":"text/plain;charset=utf-8"},
+            body:JSON.stringify({ action:'approveFinanceAdjustment', id, financeStatus:'REJECTED', reason:reason.trim(), portalUrl: getPortalUrl() })
+        })).json();
         if (res && res.status === 'success') {
             logActivity('REPORT', 'FINANCE_REJECTED', id, `Reason: ${reason.trim()}`);
             showToast("✓ Balance submission rejected with comment.");
@@ -1954,13 +1998,7 @@ window.changeStatus = async function(newStatus, reason = '') {
 
     let mcfAdminEmails = [];
     if (newStatus === 'PENDING MCF ADMIN APPROVAL') {
-        try {
-            const snap = await db.collection('users')
-                .where('role', 'in', ['admin', 'core_admin'])
-                .get();
-            snap.forEach(d => { if (d.data().email) mcfAdminEmails.push(d.data().email); });
-        } catch (e) { console.log("MCF admin lookup error:", e); }
-        if (!mcfAdminEmails.includes(CORE_ADMIN_EMAIL)) mcfAdminEmails.push(CORE_ADMIN_EMAIL);
+        mcfAdminEmails = await getMcfAdminEmails();
     }
 
     try {
@@ -1975,7 +2013,7 @@ window.changeStatus = async function(newStatus, reason = '') {
                 notifyEmails: mcfAdminEmails,
                 actorName: currentUserProfile.name || currentUserProfile.email || '',
                 actorEmail: currentUserProfile.email || '',
-                portalUrl: window.location.origin + window.location.pathname
+                portalUrl: getPortalUrl()
             })
         })).json();
         footerBtns.forEach(b => { b.disabled = false; b.style.opacity = '1'; });
